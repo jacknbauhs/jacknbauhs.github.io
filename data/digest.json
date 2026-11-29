@@ -1,39 +1,39 @@
 {
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "daily": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "movers": [
       {
         "name": "Shinx - 43/99 (Cracked Ice Holo)",
         "set": "Blister Exclusives",
-        "change_pct": 45.9,
+        "change_pct": 48.8,
         "label": "UNCONFIRMED",
         "price": 32.33,
-        "observed": "2026-11-27"
-      },
-      {
-        "name": "Xatu - 059 (Prerelease) [Staff]",
-        "set": "SV: Scarlet & Violet Promo Cards",
-        "change_pct": 40.0,
-        "label": "UNCONFIRMED",
-        "price": 31.48,
-        "observed": "2026-11-27"
+        "observed": "2026-11-28"
       },
       {
         "name": "Giratina (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 35.9,
+        "change_pct": 32.8,
         "label": "UNCONFIRMED",
-        "price": 58.49,
-        "observed": "2026-11-27"
+        "price": 62.58,
+        "observed": "2026-11-28"
       },
       {
-        "name": "Giratina (9)",
-        "set": "Platinum",
-        "change_pct": 31.7,
+        "name": "Zarude (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 30.2,
         "label": "UNCONFIRMED",
-        "price": 64.95,
-        "observed": "2026-11-27"
+        "price": 74.35,
+        "observed": "2026-11-28"
+      },
+      {
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 27.7,
+        "label": "UNCONFIRMED",
+        "price": 41.66,
+        "observed": "2026-11-28"
       },
       {
         "name": "Lugia",
@@ -41,49 +41,49 @@
         "change_pct": 25.8,
         "label": "UNCONFIRMED",
         "price": 34.46,
-        "observed": "2026-11-27"
+        "observed": "2026-11-28"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Latias & Latios GX (Alternate Full Art)",
-        "set": "SM - Team Up",
-        "change_pct": 21.8,
+        "name": "Kyogre (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 20.2,
         "label": "UNCONFIRMED",
-        "price": 4699.75,
-        "observed": "2026-11-27"
+        "price": 27.33,
+        "observed": "2026-11-28"
       },
       {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 20.1,
+        "name": "Mega Charizard Y ex - 022/217",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 12.2,
         "label": "UNCONFIRMED",
-        "price": 41.86,
-        "observed": "2026-11-27"
-      },
-      {
-        "name": "Charizard",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 14.6,
-        "label": "UNCONFIRMED",
-        "price": 119.99,
-        "observed": "2026-11-27"
+        "price": 30.89,
+        "observed": "2026-11-28"
       },
       {
         "name": "Pikachu ex - 109 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 13.4,
+        "change_pct": -8.9,
         "label": "UNCONFIRMED",
-        "price": 26.06,
-        "observed": "2026-11-27"
+        "price": 23.74,
+        "observed": "2026-11-28"
       },
       {
         "name": "Mew ex - 152/128",
         "set": "ME: 30th Celebration",
-        "change_pct": 12.9,
+        "change_pct": 8.4,
         "label": "UNCONFIRMED",
-        "price": 65.99,
-        "observed": "2026-11-27"
+        "price": 71.52,
+        "observed": "2026-11-28"
+      },
+      {
+        "name": "Magmortar - 112 [Staff]",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 8.2,
+        "label": "UNCONFIRMED",
+        "price": 22.38,
+        "observed": "2026-11-28"
       }
     ],
     "calls_due": [

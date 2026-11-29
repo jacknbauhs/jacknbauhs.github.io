@@ -1,154 +1,182 @@
 {
  "kind": "market",
- "date": "2026-12-05",
- "slot": "Sat build",
+ "date": "2026-11-09",
+ "slot": null,
  "stance": null,
- "as_of": "2026-11-13",
- "pulled": "2026-11-14",
- "title": "48 mornings, no gaps",
- "headline": "48 mornings, no gaps. The prices are a day old.",
- "dek": "The board has published every morning since Sep 28: 48 commits in 48 days, none missing. 47 landed within a minute of the 08:15 Central schedule (median 7 seconds); the first, the launch, took more than nine hours. The prices were exactly one day old when they went up on every one of the 47 mornings measured: the page says it was updated today, and its prices are yesterday's. The sales behind the flags run older, a median of 3 days. Every move is unconfirmed.",
- "why_now": "A board that says every number carries its source and its date should say how current it is. After seven weeks of running on its own, the board has a record to read, and the honest summary is steady, on time, and a day behind the market by design.",
- "risk": "A publish that lands on time proves the job ran, not that every number is right: the checks for that are the language rule, the feed contract and a person reading the Files. A commit every day also means the data changed every day, since a publish with nothing new commits nothing. The first morning is the manual launch, so \"on schedule\" is measured on the 47 mornings after it. The sales figure comes from only 12 mornings, since sales began to be dated on Nov 3. A missed or failed publish would show in our private daily report the same day. No sale was checked behind any of the moves here. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether the next 48 mornings are as steady, and whether the sales age comes down from its 2 to 5 days. Whether the prices stay exactly one day old; a morning with older ones would mean the nightly pull failed. And the label: the morning one of these cards has a checked sale, its row stops reading Unconfirmed.",
+ "as_of": "2026-11-08",
+ "pulled": "2026-11-09",
+ "title": "The week on TCGplayer",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 1 to Nov 8.",
+ "dek": "TCGplayer's market price for Umbreon ex - 110 (30th Celebration) fell 59.8% to $82.09 between Nov 1 and Nov 8. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
+ "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Tuesday, Nov 10.",
  "featured": null,
  "cards": [],
- "source": "The board repository's own commit history, Sep 28 to Nov 14, 2026 (\"Board data\" commits and each morning's meta.json); TCGplayer market prices via tcgcsv.com",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 1 to Nov 8, 2026, published Nov 9)",
  "hero": {
-  "title": "Mornings with a publish, Sep 28 to Nov 14",
-  "value": "48 of 48",
-  "note": "47 within a minute of 08:15 Central; the first, the launch, took 9 hours"
+  "title": "The biggest moves on the board's 7-day list, prices Nov 1 to Nov 8",
+  "value": "−59.8%",
+  "note": "in 7 days · Umbreon ex - 110 (30th Celebration)"
  },
  "stats": [
   {
-   "value": "1 day",
-   "label": "how old the prices were at publish, on every one of the 47 mornings measured"
+   "value": "0 up · 5 down",
+   "label": "of the 5 moves on this File, the biggest of the 10 on the board's 7-day list"
   },
   {
-   "value": "3 days",
-   "label": "the median age of the sales behind the flags (2 to 5), over the 12 mornings they have been dated"
+   "value": "Nov 8",
+   "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
   {
-   "id": 713256,
-   "name": "Pikachu ex - 109 (30th Celebration)",
+   "id": 713259,
+   "name": "Umbreon ex - 110 (30th Celebration)",
    "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 61,
-    "approx": true,
-    "date": "2026-11-06"
+    "price": 199.05,
+    "approx": false,
+    "date": "2026-11-01"
    },
    "last": {
-    "price": 27.15,
-    "date": "2026-11-13"
+    "price": 82.09,
+    "date": "2026-11-08"
    },
-   "change_pct": -55.3,
+   "change_pct": -59.8,
    "label": "UNCONFIRMED",
-   "note": "7 days, no checked sale · price last changed Nov 13: the day before the page's date",
-   "link": "https://www.tcgplayer.com/product/713256"
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/713259"
   },
   {
-   "id": 87430,
-   "name": "Mewtwo EX - BW45",
-   "set": "Black and White Promos",
+   "id": 726565,
+   "name": "Eevee - 114/103",
+   "set": "ME06: Delta Reign",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 47,
-    "approx": true,
-    "date": "2026-11-06"
+    "price": 46.5,
+    "approx": false,
+    "date": "2026-11-01"
    },
    "last": {
-    "price": 30.16,
-    "date": "2026-11-12"
+    "price": 28.06,
+    "date": "2026-11-08"
    },
-   "change_pct": -35.8,
+   "change_pct": -44.4,
    "label": "UNCONFIRMED",
-   "note": "7 days, no checked sale · price last changed Nov 12",
-   "link": "https://www.tcgplayer.com/product/87430"
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/726565"
   },
   {
-   "id": 85739,
-   "name": "Giratina (Team Plasma)",
-   "set": "Black and White Promos",
+   "id": 713287,
+   "name": "Ditto - 106 (30th Celebration)",
+   "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 348,
-    "approx": true,
-    "date": "2026-11-06"
+    "price": 39.19,
+    "approx": false,
+    "date": "2026-11-01"
    },
    "last": {
-    "price": 451.7,
-    "date": "2026-11-11"
+    "price": 25.11,
+    "date": "2026-11-08"
    },
-   "change_pct": 29.7,
+   "change_pct": -29.7,
    "label": "UNCONFIRMED",
-   "note": "7 days, no checked sale · price last changed Nov 11",
-   "link": "https://www.tcgplayer.com/product/85739"
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/713287"
   },
   {
-   "id": 89388,
-   "name": "Snorlax",
-   "set": "EX FireRed & LeafGreen",
+   "id": 726567,
+   "name": "Kecleon - 117/103",
+   "set": "ME06: Delta Reign",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 228,
-    "approx": true,
-    "date": "2026-11-06"
+    "price": 32.06,
+    "approx": false,
+    "date": "2026-11-01"
    },
    "last": {
-    "price": 286.31,
-    "date": "2026-11-11"
+    "price": 24.41,
+    "date": "2026-11-08"
    },
-   "change_pct": 25.7,
+   "change_pct": -26.9,
    "label": "UNCONFIRMED",
-   "note": "7 days, no checked sale · price last changed Nov 11",
-   "link": "https://www.tcgplayer.com/product/89388"
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/726567"
+  },
+  {
+   "id": 712954,
+   "name": "Pikachu ex - 150/128",
+   "set": "ME: 30th Celebration",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 55.2,
+    "approx": false,
+    "date": "2026-11-01"
+   },
+   "last": {
+    "price": 39.44,
+    "date": "2026-11-08"
+   },
+   "change_pct": -26.2,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/712954"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). The record: the board repository's commit history (git log), the 48 commits titled \"Board data <date>\" from 2026-09-28 to 2026-11-14, one for each of the 48 calendar days. Time: each commit's author time in Central time against 08:15; 47 landed 2 to 13 seconds after it (median 7); the first, on Sep 28, at 17:26 Central, was the launch. Price age: the day of each commit minus the tcgcsv as-of date in that morning's meta.json: exactly 1 day on all 47 mornings where it was dated (the launch morning had none). Sales age: the same against the sales as-of date, on the 12 mornings it was dated (Nov 3 to Nov 14): median 3 days, range 2 to 5. A row's own price date is the day TCGplayer's price last changed (tcgcsv stores a price only when it changes): on Nov 14's 7-day list, 7 of the 10 rows read Nov 13, one Nov 12 and two Nov 11. The table: four cards from that list, chosen to show those dates; start-of-week prices are worked back from the listed price and its rounded change, so within a dollar. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 1 against the same over the 3 days ending Nov 8; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Nov 9, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
-   "value": 4,
-   "of": 4,
-   "label": "moves on this File with no checked sale"
+   "value": 5,
+   "of": 5,
+   "label": "moves on this File with no checked sale, or with checked sales that were flagged"
   },
-  "text": "Mission Control hasn't checked a sale behind any of the 4 moves on this File. With no checked sales, a move shows only if it's 60% or less over 7 days, TCGplayer's lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades.",
-  "stat": "No sale checked behind any of the four. Not a read on whether these prices are high or low.",
+  "text": "Mission Control checked no sale behind 5 of the 5 moves on this File. With no checked sales, a move shows only if it's 60% or less over 7 days and TCGplayer's lowest listing moved the same way by at least a quarter as much.",
+  "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Pikachu ex - 109 (30th Celebration)",
-    "date": "2026-11-13",
-    "price": 27.15,
+    "card": "Umbreon ex - 110 (30th Celebration)",
+    "date": "2026-11-08",
+    "price": 82.09,
     "label": "UNCONFIRMED",
-    "why": "−55.3% in 7 days; no checked sale"
+    "why": "−59.8% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Mewtwo EX - BW45",
-    "date": "2026-11-12",
-    "price": 30.16,
+    "card": "Eevee - 114/103",
+    "date": "2026-11-08",
+    "price": 28.06,
     "label": "UNCONFIRMED",
-    "why": "−35.8% in 7 days; no checked sale"
+    "why": "−44.4% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Giratina (Team Plasma)",
-    "date": "2026-11-11",
-    "price": 451.7,
+    "card": "Ditto - 106 (30th Celebration)",
+    "date": "2026-11-08",
+    "price": 25.11,
     "label": "UNCONFIRMED",
-    "why": "+29.7% in 7 days; no checked sale"
+    "why": "−29.7% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Snorlax",
-    "date": "2026-11-11",
-    "price": 286.31,
+    "card": "Kecleon - 117/103",
+    "date": "2026-11-08",
+    "price": 24.41,
     "label": "UNCONFIRMED",
-    "why": "+25.7% in 7 days; no checked sale"
+    "why": "−26.9% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Pikachu ex - 150/128",
+    "date": "2026-11-08",
+    "price": 39.44,
+    "label": "UNCONFIRMED",
+    "why": "−26.2% in 7 days; no sales checked in this window"
    }
   ]
- }
+ },
+ "selection": "AUTO_SELECTED"
 }

@@ -2,7 +2,7 @@
 
 ## Four tiles (one Markdown block per column, or all four in one block)
 
-[![The File: The 5 biggest moves on the board's 7-day list, prices Nov 22 to Nov 29. +48.8%: The biggest moves on the board's 7-day list, prices Nov 22 to Nov 29, in 7 days · Shinx - 43/99 (Cracked Ice Holo). No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.](https://board.jacknbauhs.com/share/out/site/tile-file.png)](https://board.jacknbauhs.com)
+[![The File: The 5 biggest moves on the board's 7-day list, prices Nov 23 to Nov 30. +38.9%: The biggest moves on the board's 7-day list, prices Nov 23 to Nov 30, in 7 days · Kyogre (What's Your Favorite Stamp). No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.](https://board.jacknbauhs.com/share/out/site/tile-file.png)](https://board.jacknbauhs.com)
 
 [![What we couldn't confirm: 5 of 5 moves on this File with no checked sale, or with checked sales that were flagged, each labeled with the reason.](https://board.jacknbauhs.com/share/out/site/tile-flags.png)](https://board.jacknbauhs.com)
 

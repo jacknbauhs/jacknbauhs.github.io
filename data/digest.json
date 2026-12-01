@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "daily": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "movers": [
       {
-        "name": "Shinx - 43/99 (Cracked Ice Holo)",
-        "set": "Blister Exclusives",
-        "change_pct": 48.8,
+        "name": "Kyogre (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 38.9,
         "label": "UNCONFIRMED",
-        "price": 32.33,
-        "observed": "2026-11-29"
+        "price": 33.06,
+        "observed": "2026-11-30"
       },
       {
         "name": "Giratina (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 38.1,
+        "change_pct": 36.4,
         "label": "UNCONFIRMED",
-        "price": 65.45,
-        "observed": "2026-11-29"
+        "price": 70.02,
+        "observed": "2026-11-30"
       },
       {
         "name": "Lugia",
         "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 34.0,
+        "change_pct": 35.0,
         "label": "UNCONFIRMED",
-        "price": 150.76,
-        "observed": "2026-11-29"
+        "price": 153.0,
+        "observed": "2026-11-30"
+      },
+      {
+        "name": "Magmortar - 112 [Staff]",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 33.3,
+        "label": "UNCONFIRMED",
+        "price": 30.72,
+        "observed": "2026-11-30"
       },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 32.6,
+        "change_pct": 31.9,
         "label": "UNCONFIRMED",
-        "price": 43.38,
-        "observed": "2026-11-29"
-      },
-      {
-        "name": "Lillie's Clefairy ex - 280/217",
-        "set": "ME: Ascended Heroes",
-        "change_pct": 29.6,
-        "label": "UNCONFIRMED",
-        "price": 79.89,
-        "observed": "2026-11-29"
+        "price": 41.63,
+        "observed": "2026-11-30"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Pikachu (Collector Chest)",
-        "set": "XY Promos",
-        "change_pct": 10.8,
+        "name": "Mew - 040 (Trainer's Challenge Set)",
+        "set": "Nintendo Promos",
+        "change_pct": 34.6,
         "label": "UNCONFIRMED",
-        "price": 45.32,
-        "observed": "2026-11-29"
+        "price": 321.93,
+        "observed": "2026-11-30"
       },
       {
-        "name": "Pikachu ex - 149/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 8.6,
+        "name": "Mega Golurk ex - 137/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": 14.0,
         "label": "UNCONFIRMED",
-        "price": 39.94,
-        "observed": "2026-11-29"
+        "price": 37.13,
+        "observed": "2026-11-30"
       },
       {
-        "name": "Mewtwo ex - 151/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 8.1,
+        "name": "Magmortar - 112 [Staff]",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 12.7,
         "label": "UNCONFIRMED",
-        "price": 37.22,
-        "observed": "2026-11-29"
+        "price": 30.72,
+        "observed": "2026-11-30"
       },
       {
-        "name": "Rayquaza VMAX (Alternate Art Secret)",
-        "set": "SWSH07: Evolving Skies",
-        "change_pct": -6.1,
+        "name": "Plusle",
+        "set": "EX Dragon",
+        "change_pct": 9.5,
         "label": "UNCONFIRMED",
-        "price": 1053.62,
-        "observed": "2026-11-29"
+        "price": 111.64,
+        "observed": "2026-11-30"
       },
       {
-        "name": "Tatsugiri - 186/167",
-        "set": "SV06: Twilight Masquerade",
-        "change_pct": 5.9,
+        "name": "Mega Golisopod ex - 135/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": 9.3,
         "label": "UNCONFIRMED",
-        "price": 22.8,
-        "observed": "2026-11-29"
+        "price": 31.04,
+        "observed": "2026-11-30"
       }
     ],
     "calls_due": [],

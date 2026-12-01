@@ -1,23 +1,23 @@
 {
  "kind": "market",
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "slot": null,
  "stance": null,
- "as_of": "2026-11-29",
- "pulled": "2026-11-30",
+ "as_of": "2026-11-30",
+ "pulled": "2026-12-01",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 22 to Nov 29.",
- "dek": "TCGplayer's market price for Shinx - 43/99 (Cracked Ice Holo) rose 48.8% to $32.33 between Nov 22 and Nov 29. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 23 to Nov 30.",
+ "dek": "TCGplayer's market price for Kyogre (What's Your Favorite Stamp) rose 38.9% to $33.06 between Nov 23 and Nov 30. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Tuesday, Dec 1.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 22 to Nov 29, 2026, published Nov 30)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 23 to Nov 30, 2026, published Dec 1)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Nov 22 to Nov 29",
-  "value": "+48.8%",
-  "note": "in 7 days · Shinx - 43/99 (Cracked Ice Holo)"
+  "title": "The biggest moves on the board's 7-day list, prices Nov 23 to Nov 30",
+  "value": "+38.9%",
+  "note": "in 7 days · Kyogre (What's Your Favorite Stamp)"
  },
  "stats": [
   {
@@ -25,30 +25,30 @@
    "label": "of the 5 moves on this File, the biggest of the 10 on the board's 7-day list"
   },
   {
-   "value": "Nov 29",
+   "value": "Nov 30",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
   {
-   "id": 234309,
-   "name": "Shinx - 43/99 (Cracked Ice Holo)",
-   "set": "Blister Exclusives",
+   "id": 728528,
+   "name": "Kyogre (What's Your Favorite Stamp)",
+   "set": "Miscellaneous Cards & Products",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 21.72,
+    "price": 22.75,
     "approx": false,
-    "date": "2026-11-22"
+    "date": "2026-11-23"
    },
    "last": {
-    "price": 32.33,
-    "date": "2026-11-27"
+    "price": 33.06,
+    "date": "2026-11-30"
    },
-   "change_pct": 48.8,
+   "change_pct": 38.9,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/234309"
+   "link": "https://www.tcgplayer.com/product/728528"
   },
   {
    "id": 728590,
@@ -57,15 +57,15 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 45.3,
+    "price": 47.99,
     "approx": false,
-    "date": "2026-11-22"
+    "date": "2026-11-23"
    },
    "last": {
-    "price": 65.45,
-    "date": "2026-11-29"
+    "price": 70.02,
+    "date": "2026-11-30"
    },
-   "change_pct": 38.1,
+   "change_pct": 36.4,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/728590"
@@ -79,16 +79,36 @@
    "prev": {
     "price": 112.53,
     "approx": false,
-    "date": "2026-11-22"
+    "date": "2026-11-23"
    },
    "last": {
-    "price": 150.76,
-    "date": "2026-11-29"
+    "price": 153.0,
+    "date": "2026-11-30"
    },
-   "change_pct": 34.0,
+   "change_pct": 35.0,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/714386"
+  },
+  {
+   "id": 730454,
+   "name": "Magmortar - 112 [Staff]",
+   "set": "ME: Mega Evolution Promo",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 20.44,
+    "approx": false,
+    "date": "2026-11-23"
+   },
+   "last": {
+    "price": 30.72,
+    "date": "2026-11-30"
+   },
+   "change_pct": 33.3,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/730454"
   },
   {
    "id": 713258,
@@ -99,39 +119,19 @@
    "prev": {
     "price": 31.58,
     "approx": false,
-    "date": "2026-11-22"
+    "date": "2026-11-23"
    },
    "last": {
-    "price": 43.38,
-    "date": "2026-11-29"
+    "price": 41.63,
+    "date": "2026-11-30"
    },
-   "change_pct": 32.6,
+   "change_pct": 31.9,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/713258"
-  },
-  {
-   "id": 676092,
-   "name": "Lillie's Clefairy ex - 280/217",
-   "set": "ME: Ascended Heroes",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 60.89,
-    "approx": false,
-    "date": "2026-11-22"
-   },
-   "last": {
-    "price": 79.89,
-    "date": "2026-11-29"
-   },
-   "change_pct": 29.6,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/676092"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 22 against the same over the 3 days ending Nov 29; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Nov 30, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 23 against the same over the 3 days ending Nov 30; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 1, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,39 +142,39 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Shinx - 43/99 (Cracked Ice Holo)",
-    "date": "2026-11-27",
-    "price": 32.33,
+    "card": "Kyogre (What's Your Favorite Stamp)",
+    "date": "2026-11-30",
+    "price": 33.06,
     "label": "UNCONFIRMED",
-    "why": "+48.8% in 7 days; no sales checked in this window"
+    "why": "+38.9% in 7 days; no sales checked in this window"
    },
    {
     "card": "Giratina (What's Your Favorite Stamp)",
-    "date": "2026-11-29",
-    "price": 65.45,
+    "date": "2026-11-30",
+    "price": 70.02,
     "label": "UNCONFIRMED",
-    "why": "+38.1% in 7 days; no sales checked in this window"
+    "why": "+36.4% in 7 days; no sales checked in this window"
    },
    {
     "card": "Lugia",
-    "date": "2026-11-29",
-    "price": 150.76,
+    "date": "2026-11-30",
+    "price": 153.0,
     "label": "UNCONFIRMED",
-    "why": "+34.0% in 7 days; no sales checked in this window"
+    "why": "+35.0% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Magmortar - 112 [Staff]",
+    "date": "2026-11-30",
+    "price": 30.72,
+    "label": "UNCONFIRMED",
+    "why": "+33.3% in 7 days; no sales checked in this window"
    },
    {
     "card": "Espeon ex - 108 (30th Celebration)",
-    "date": "2026-11-29",
-    "price": 43.38,
+    "date": "2026-11-30",
+    "price": 41.63,
     "label": "UNCONFIRMED",
-    "why": "+32.6% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Lillie's Clefairy ex - 280/217",
-    "date": "2026-11-29",
-    "price": 79.89,
-    "label": "UNCONFIRMED",
-    "why": "+29.6% in 7 days; no sales checked in this window"
+    "why": "+31.9% in 7 days; no sales checked in this window"
    }
   ]
  },

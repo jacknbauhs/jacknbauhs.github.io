@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "daily": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "movers": [
       {
         "name": "Kyogre (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 38.9,
+        "change_pct": 52.6,
         "label": "UNCONFIRMED",
-        "price": 33.06,
-        "observed": "2026-11-30"
+        "price": 33.59,
+        "observed": "2026-12-01"
+      },
+      {
+        "name": "Magmortar - 112 [Staff]",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 50.3,
+        "label": "UNCONFIRMED",
+        "price": 32.53,
+        "observed": "2026-12-01"
+      },
+      {
+        "name": "Empoleon LV.X - DP11",
+        "set": "Diamond and Pearl Promos",
+        "change_pct": 41.4,
+        "label": "UNCONFIRMED",
+        "price": 163.28,
+        "observed": "2026-12-01"
       },
       {
         "name": "Giratina (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 36.4,
+        "change_pct": 41.4,
         "label": "UNCONFIRMED",
-        "price": 70.02,
-        "observed": "2026-11-30"
+        "price": 71.65,
+        "observed": "2026-12-01"
       },
       {
-        "name": "Lugia",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 35.0,
+        "name": "Swampert - 11/106 (EX Emerald)",
+        "set": "Deck Exclusives",
+        "change_pct": 35.1,
         "label": "UNCONFIRMED",
-        "price": 153.0,
-        "observed": "2026-11-30"
-      },
-      {
-        "name": "Magmortar - 112 [Staff]",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 33.3,
-        "label": "UNCONFIRMED",
-        "price": 30.72,
-        "observed": "2026-11-30"
-      },
-      {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 31.9,
-        "label": "UNCONFIRMED",
-        "price": 41.63,
-        "observed": "2026-11-30"
+        "price": 34.32,
+        "observed": "2026-12-01"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Mew - 040 (Trainer's Challenge Set)",
-        "set": "Nintendo Promos",
-        "change_pct": 34.6,
+        "name": "Blaziken FB",
+        "set": "Supreme Victors",
+        "change_pct": 39.5,
         "label": "UNCONFIRMED",
-        "price": 321.93,
-        "observed": "2026-11-30"
+        "price": 60.09,
+        "observed": "2026-12-01"
       },
       {
-        "name": "Mega Golurk ex - 137/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": 14.0,
+        "name": "Latias & Latios GX (Alternate Full Art)",
+        "set": "SM - Team Up",
+        "change_pct": 21.3,
         "label": "UNCONFIRMED",
-        "price": 37.13,
-        "observed": "2026-11-30"
+        "price": 4766.24,
+        "observed": "2026-12-01"
       },
       {
-        "name": "Magmortar - 112 [Staff]",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 12.7,
+        "name": "Dragonite - 151/236 (Cracked Ice Holo)",
+        "set": "Deck Exclusives",
+        "change_pct": 10.8,
         "label": "UNCONFIRMED",
-        "price": 30.72,
-        "observed": "2026-11-30"
+        "price": 59.97,
+        "observed": "2026-12-01"
       },
       {
-        "name": "Plusle",
-        "set": "EX Dragon",
-        "change_pct": 9.5,
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 9.2,
         "label": "UNCONFIRMED",
-        "price": 111.64,
-        "observed": "2026-11-30"
+        "price": 50.2,
+        "observed": "2026-12-01"
       },
       {
-        "name": "Mega Golisopod ex - 135/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": 9.3,
+        "name": "Mew ex - 158/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 7.1,
         "label": "UNCONFIRMED",
-        "price": 31.04,
-        "observed": "2026-11-30"
+        "price": 34.61,
+        "observed": "2026-12-01"
       }
     ],
     "calls_due": [],

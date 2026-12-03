@@ -1,23 +1,23 @@
 {
  "kind": "market",
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-01",
- "pulled": "2026-12-02",
+ "as_of": "2026-12-02",
+ "pulled": "2026-12-03",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 24 to Dec 1.",
- "dek": "TCGplayer's market price for Kyogre (What's Your Favorite Stamp) rose 52.6% to $33.59 between Nov 24 and Dec 1. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 25 to Dec 2.",
+ "dek": "TCGplayer's market price for Magmortar - 112 [Staff] rose 57.1% to $32.99 between Nov 25 and Dec 2. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Thursday, Dec 3.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 24 to Dec 1, 2026, published Dec 2)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 25 to Dec 2, 2026, published Dec 3)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Nov 24 to Dec 1",
-  "value": "+52.6%",
-  "note": "in 7 days · Kyogre (What's Your Favorite Stamp)"
+  "title": "The biggest moves on the board's 7-day list, prices Nov 25 to Dec 2",
+  "value": "+57.1%",
+  "note": "in 7 days · Magmortar - 112 [Staff]"
  },
  "stats": [
   {
@@ -25,31 +25,11 @@
    "label": "of the 5 moves on this File, the biggest of the 10 on the board's 7-day list"
   },
   {
-   "value": "Dec 1",
+   "value": "Dec 2",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
-  {
-   "id": 728528,
-   "name": "Kyogre (What's Your Favorite Stamp)",
-   "set": "Miscellaneous Cards & Products",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 21.67,
-    "approx": false,
-    "date": "2026-11-24"
-   },
-   "last": {
-    "price": 33.59,
-    "date": "2026-12-01"
-   },
-   "change_pct": 52.6,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/728528"
-  },
   {
    "id": 730454,
    "name": "Magmortar - 112 [Staff]",
@@ -57,38 +37,38 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 20.44,
+    "price": 20.71,
     "approx": false,
-    "date": "2026-11-24"
+    "date": "2026-11-25"
    },
    "last": {
-    "price": 32.53,
-    "date": "2026-12-01"
+    "price": 32.99,
+    "date": "2026-12-02"
    },
-   "change_pct": 50.3,
+   "change_pct": 57.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/730454"
   },
   {
-   "id": 85207,
-   "name": "Empoleon LV.X - DP11",
-   "set": "Diamond and Pearl Promos",
+   "id": 234309,
+   "name": "Shinx - 43/99 (Cracked Ice Holo)",
+   "set": "Blister Exclusives",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 115.49,
+    "price": 21.72,
     "approx": false,
-    "date": "2026-11-24"
+    "date": "2026-11-25"
    },
    "last": {
-    "price": 163.28,
-    "date": "2026-11-30"
+    "price": 33.04,
+    "date": "2026-12-02"
    },
-   "change_pct": 41.4,
+   "change_pct": 48.8,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/85207"
+   "link": "https://www.tcgplayer.com/product/234309"
   },
   {
    "id": 728590,
@@ -97,41 +77,61 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 49.51,
+    "price": 50.58,
     "approx": false,
-    "date": "2026-11-24"
+    "date": "2026-11-25"
    },
    "last": {
-    "price": 71.65,
-    "date": "2026-12-01"
+    "price": 72.08,
+    "date": "2026-12-02"
    },
-   "change_pct": 41.4,
+   "change_pct": 41.7,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/728590"
   },
   {
-   "id": 89678,
-   "name": "Swampert - 11/106 (EX Emerald)",
-   "set": "Deck Exclusives",
-   "tier": "Raw · TCGplayer market price",
+   "id": 727592,
+   "name": "Mega Golisopod ex - 135/103",
+   "set": "ME06: Delta Reign",
+   "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 25.41,
+    "price": 27.31,
     "approx": false,
-    "date": "2026-11-24"
+    "date": "2026-11-25"
    },
    "last": {
-    "price": 34.32,
-    "date": "2026-11-30"
+    "price": 42.5,
+    "date": "2026-12-02"
    },
-   "change_pct": 35.1,
+   "change_pct": 40.5,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/89678"
+   "link": "https://www.tcgplayer.com/product/727592"
+  },
+  {
+   "id": 85207,
+   "name": "Empoleon LV.X - DP11",
+   "set": "Diamond and Pearl Promos",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 118.03,
+    "approx": false,
+    "date": "2026-11-25"
+   },
+   "last": {
+    "price": 163.28,
+    "date": "2026-11-30"
+   },
+   "change_pct": 38.3,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/85207"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 24 against the same over the 3 days ending Dec 1; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 2, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 25 against the same over the 3 days ending Dec 2; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 3, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,39 +142,39 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Kyogre (What's Your Favorite Stamp)",
-    "date": "2026-12-01",
-    "price": 33.59,
+    "card": "Magmortar - 112 [Staff]",
+    "date": "2026-12-02",
+    "price": 32.99,
     "label": "UNCONFIRMED",
-    "why": "+52.6% in 7 days; no sales checked in this window"
+    "why": "+57.1% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Magmortar - 112 [Staff]",
-    "date": "2026-12-01",
-    "price": 32.53,
+    "card": "Shinx - 43/99 (Cracked Ice Holo)",
+    "date": "2026-12-02",
+    "price": 33.04,
     "label": "UNCONFIRMED",
-    "why": "+50.3% in 7 days; no sales checked in this window"
+    "why": "+48.8% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Giratina (What's Your Favorite Stamp)",
+    "date": "2026-12-02",
+    "price": 72.08,
+    "label": "UNCONFIRMED",
+    "why": "+41.7% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Mega Golisopod ex - 135/103",
+    "date": "2026-12-02",
+    "price": 42.5,
+    "label": "UNCONFIRMED",
+    "why": "+40.5% in 7 days; no sales checked in this window"
    },
    {
     "card": "Empoleon LV.X - DP11",
     "date": "2026-11-30",
     "price": 163.28,
     "label": "UNCONFIRMED",
-    "why": "+41.4% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Giratina (What's Your Favorite Stamp)",
-    "date": "2026-12-01",
-    "price": 71.65,
-    "label": "UNCONFIRMED",
-    "why": "+41.4% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Swampert - 11/106 (EX Emerald)",
-    "date": "2026-11-30",
-    "price": 34.32,
-    "label": "UNCONFIRMED",
-    "why": "+35.1% in 7 days; no sales checked in this window"
+    "why": "+38.3% in 7 days; no sales checked in this window"
    }
   ]
  },

@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "daily": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "movers": [
-      {
-        "name": "Magmortar - 112 [Staff]",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 57.1,
-        "label": "UNCONFIRMED",
-        "price": 32.99,
-        "observed": "2026-12-02"
-      },
-      {
-        "name": "Shinx - 43/99 (Cracked Ice Holo)",
-        "set": "Blister Exclusives",
-        "change_pct": 48.8,
-        "label": "UNCONFIRMED",
-        "price": 33.04,
-        "observed": "2026-12-02"
-      },
-      {
-        "name": "Giratina (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 41.7,
-        "label": "UNCONFIRMED",
-        "price": 72.08,
-        "observed": "2026-12-02"
-      },
       {
         "name": "Mega Golisopod ex - 135/103",
         "set": "ME06: Delta Reign",
-        "change_pct": 40.5,
+        "change_pct": 59.2,
         "label": "UNCONFIRMED",
-        "price": 42.5,
-        "observed": "2026-12-02"
+        "price": 42.29,
+        "observed": "2026-12-03"
       },
       {
-        "name": "Empoleon LV.X - DP11",
-        "set": "Diamond and Pearl Promos",
-        "change_pct": 38.3,
+        "name": "Blaziken FB",
+        "set": "Supreme Victors",
+        "change_pct": 44.9,
         "label": "UNCONFIRMED",
-        "price": 163.28,
-        "observed": "2026-12-02"
-      }
-    ],
-    "one_day_movers": [
+        "price": 62.39,
+        "observed": "2026-12-03"
+      },
       {
-        "name": "Mew - B/RGB",
-        "set": "ME: 30th Celebration",
-        "change_pct": -15.0,
+        "name": "Yanma (17)",
+        "set": "Neo Discovery",
+        "change_pct": 37.2,
         "label": "UNCONFIRMED",
-        "price": 3503.42,
-        "observed": "2026-12-02"
+        "price": 38.53,
+        "observed": "2026-12-03"
       },
       {
         "name": "Charizard",
         "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -12.1,
+        "change_pct": 33.2,
         "label": "UNCONFIRMED",
-        "price": 129.02,
-        "observed": "2026-12-02"
+        "price": 139.51,
+        "observed": "2026-12-03"
       },
       {
-        "name": "Pikachu ex - 149/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -10.4,
-        "label": "UNCONFIRMED",
-        "price": 37.06,
-        "observed": "2026-12-02"
-      },
-      {
-        "name": "Zinnia's Trust - 140/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -7.7,
-        "label": "UNCONFIRMED",
-        "price": 32.17,
-        "observed": "2026-12-02"
-      },
-      {
-        "name": "Magikarp",
+        "name": "Lugia",
         "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -7.6,
+        "change_pct": 30.8,
         "label": "UNCONFIRMED",
-        "price": 64.38,
-        "observed": "2026-12-02"
+        "price": 145.55,
+        "observed": "2026-12-03"
+      }
+    ],
+    "one_day_movers": [
+      {
+        "name": "Pheromosa - SM115 (Prerelease) [Staff]",
+        "set": "SM Promos",
+        "change_pct": 20.0,
+        "label": "UNCONFIRMED",
+        "price": 60.0,
+        "observed": "2026-12-03"
+      },
+      {
+        "name": "Mega Golurk ex - 137/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": -12.0,
+        "label": "UNCONFIRMED",
+        "price": 30.83,
+        "observed": "2026-12-03"
+      },
+      {
+        "name": "Umbreon V - 094/203",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 10.8,
+        "label": "UNCONFIRMED",
+        "price": 118.04,
+        "observed": "2026-12-03"
+      },
+      {
+        "name": "Umbreon ex - 110 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -10.5,
+        "label": "UNCONFIRMED",
+        "price": 59.7,
+        "observed": "2026-12-03"
+      },
+      {
+        "name": "Mew ex - 152/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 6.7,
+        "label": "UNCONFIRMED",
+        "price": 73.55,
+        "observed": "2026-12-03"
       }
     ],
     "calls_due": [],

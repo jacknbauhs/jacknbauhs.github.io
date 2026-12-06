@@ -2,7 +2,7 @@
 
 ## Four tiles (one Markdown block per column, or all four in one block)
 
-[![The File: The 5 biggest moves on the board's 7-day list, prices Nov 27 to Dec 4. +59.4%: The biggest moves on the board's 7-day list, prices Nov 27 to Dec 4, in 7 days · Magmortar - 112 [Staff]. No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.](https://board.jacknbauhs.com/share/out/site/tile-file.png)](https://board.jacknbauhs.com)
+[![The File: The 5 biggest moves on the board's 7-day list, prices Nov 28 to Dec 5. +44.7%: The biggest moves on the board's 7-day list, prices Nov 28 to Dec 5, in 7 days · Mega Golisopod ex - 135/103. No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.](https://board.jacknbauhs.com/share/out/site/tile-file.png)](https://board.jacknbauhs.com)
 
 [![What we couldn't confirm: 5 of 5 moves on this File with no checked sale, or with checked sales that were flagged, each labeled with the reason.](https://board.jacknbauhs.com/share/out/site/tile-flags.png)](https://board.jacknbauhs.com)
 

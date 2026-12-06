@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "daily": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "movers": [
-      {
-        "name": "Magmortar - 112 [Staff]",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 59.4,
-        "label": "UNCONFIRMED",
-        "price": 33.28,
-        "observed": "2026-12-04"
-      },
       {
         "name": "Mega Golisopod ex - 135/103",
         "set": "ME06: Delta Reign",
-        "change_pct": 59.2,
+        "change_pct": 44.7,
         "label": "UNCONFIRMED",
-        "price": 39.05,
-        "observed": "2026-12-04"
+        "price": 36.04,
+        "observed": "2026-12-05"
       },
       {
         "name": "Blaziken FB",
         "set": "Supreme Victors",
-        "change_pct": 44.9,
+        "change_pct": 44.5,
         "label": "UNCONFIRMED",
         "price": 62.23,
-        "observed": "2026-12-04"
-      },
-      {
-        "name": "Giratina (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 31.6,
-        "label": "UNCONFIRMED",
-        "price": 71.89,
-        "observed": "2026-12-04"
-      },
-      {
-        "name": "Charizard",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 31.0,
-        "label": "UNCONFIRMED",
-        "price": 137.92,
-        "observed": "2026-12-04"
-      }
-    ],
-    "one_day_movers": [
-      {
-        "name": "Lucario GX - SM100",
-        "set": "SM Promos",
-        "change_pct": 15.7,
-        "label": "UNCONFIRMED",
-        "price": 25.95,
-        "observed": "2026-12-04"
-      },
-      {
-        "name": "Alolan Raichu - SM72 (Prerelease)",
-        "set": "SM Promos",
-        "change_pct": 15.0,
-        "label": "UNCONFIRMED",
-        "price": 51.53,
-        "observed": "2026-12-04"
-      },
-      {
-        "name": "Mega Golurk ex - 137/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -14.0,
-        "label": "UNCONFIRMED",
-        "price": 26.5,
-        "observed": "2026-12-04"
+        "observed": "2026-12-05"
       },
       {
         "name": "Umbreon ex - 110 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -9.9,
+        "change_pct": -28.2,
         "label": "UNCONFIRMED",
-        "price": 53.8,
-        "observed": "2026-12-04"
+        "price": 52.13,
+        "observed": "2026-12-05"
       },
       {
-        "name": "Pikachu ex - 109 (30th Celebration)",
+        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -8.6,
+        "change_pct": 23.6,
         "label": "UNCONFIRMED",
-        "price": 22.53,
-        "observed": "2026-12-04"
+        "price": 62.9,
+        "observed": "2026-12-05"
+      },
+      {
+        "name": "Mew ex - 158/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 23.0,
+        "label": "UNCONFIRMED",
+        "price": 38.57,
+        "observed": "2026-12-05"
+      }
+    ],
+    "one_day_movers": [
+      {
+        "name": "Mew - B/RGB",
+        "set": "ME: 30th Celebration",
+        "change_pct": 33.5,
+        "label": "UNCONFIRMED",
+        "price": 4121.87,
+        "observed": "2026-12-05"
+      },
+      {
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -10.7,
+        "label": "UNCONFIRMED",
+        "price": 32.38,
+        "observed": "2026-12-05"
+      },
+      {
+        "name": "Mega Golisopod ex - 135/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": -7.7,
+        "label": "UNCONFIRMED",
+        "price": 36.04,
+        "observed": "2026-12-05"
+      },
+      {
+        "name": "Mewtwo ex - 151/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -6.9,
+        "label": "UNCONFIRMED",
+        "price": 38.81,
+        "observed": "2026-12-05"
+      },
+      {
+        "name": "Charizard",
+        "set": "Base Set",
+        "change_pct": 5.9,
+        "label": "UNCONFIRMED",
+        "price": 961.06,
+        "observed": "2026-12-05"
       }
     ],
     "calls_due": [],

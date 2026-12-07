@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "daily": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "movers": [
       {
-        "name": "Mega Golisopod ex - 135/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": 44.7,
+        "name": "Magmortar - 112 [Staff]",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 51.8,
         "label": "UNCONFIRMED",
-        "price": 36.04,
-        "observed": "2026-12-05"
+        "price": 34.73,
+        "observed": "2026-12-06"
       },
       {
         "name": "Blaziken FB",
@@ -17,86 +17,86 @@
         "change_pct": 44.5,
         "label": "UNCONFIRMED",
         "price": 62.23,
-        "observed": "2026-12-05"
+        "observed": "2026-12-06"
       },
       {
         "name": "Umbreon ex - 110 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -28.2,
+        "change_pct": -29.1,
         "label": "UNCONFIRMED",
-        "price": 52.13,
-        "observed": "2026-12-05"
+        "price": 53.63,
+        "observed": "2026-12-06"
       },
       {
         "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 23.6,
+        "change_pct": 24.3,
         "label": "UNCONFIRMED",
-        "price": 62.9,
-        "observed": "2026-12-05"
+        "price": 66.17,
+        "observed": "2026-12-06"
       },
       {
-        "name": "Mew ex - 158/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 23.0,
+        "name": "Kyogre (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 24.1,
         "label": "UNCONFIRMED",
-        "price": 38.57,
-        "observed": "2026-12-05"
+        "price": 33.91,
+        "observed": "2026-12-06"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Mew - B/RGB",
-        "set": "ME: 30th Celebration",
-        "change_pct": 33.5,
+        "name": "Pikachu - SM86 (Build-A-Bear Workshop Exclusive)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 13.4,
         "label": "UNCONFIRMED",
-        "price": 4121.87,
-        "observed": "2026-12-05"
+        "price": 113.22,
+        "observed": "2026-12-06"
       },
       {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -10.7,
+        "name": "Reshiram ex - 166/086",
+        "set": "SV: White Flare",
+        "change_pct": -7.8,
         "label": "UNCONFIRMED",
-        "price": 32.38,
-        "observed": "2026-12-05"
+        "price": 141.17,
+        "observed": "2026-12-06"
       },
       {
-        "name": "Mega Golisopod ex - 135/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -7.7,
+        "name": "Magikarp",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": -7.5,
         "label": "UNCONFIRMED",
-        "price": 36.04,
-        "observed": "2026-12-05"
+        "price": 64.65,
+        "observed": "2026-12-06"
       },
       {
-        "name": "Mewtwo ex - 151/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -6.9,
+        "name": "Lugia",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": -5.9,
         "label": "UNCONFIRMED",
-        "price": 38.81,
-        "observed": "2026-12-05"
+        "price": 140.17,
+        "observed": "2026-12-06"
       },
       {
-        "name": "Charizard",
-        "set": "Base Set",
-        "change_pct": 5.9,
+        "name": "Mew ex - 205/165",
+        "set": "SV: Scarlet & Violet 151",
+        "change_pct": -5.8,
         "label": "UNCONFIRMED",
-        "price": 961.06,
-        "observed": "2026-12-05"
+        "price": 24.16,
+        "observed": "2026-12-06"
       }
     ],
     "calls_due": [],
     "flags_headline": {
-      "value": 0.0,
-      "label": "of sold dollar volume flagged, week of Nov 23"
+      "value": null,
+      "label": "no sales checked last week"
     }
   },
   "weekly": {
-    "week_of": "2026-11-23",
+    "week_of": "2026-11-30",
     "flags_headline": {
-      "value": 0.0,
-      "label": "of sold dollar volume flagged, week of Nov 23"
+      "value": null,
+      "label": "no sales checked last week"
     },
     "flagged_cards": 0,
     "rip_ev": []

@@ -1,23 +1,23 @@
 {
  "kind": "market",
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-05",
- "pulled": "2026-12-06",
+ "as_of": "2026-12-06",
+ "pulled": "2026-12-07",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 28 to Dec 5.",
- "dek": "TCGplayer's market price for Mega Golisopod ex - 135/103 rose 44.7% to $36.04 and Umbreon ex - 110 (30th Celebration) fell 28.2% to $52.13 between Nov 28 and Dec 5. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Nov 29 to Dec 6.",
+ "dek": "TCGplayer's market price for Magmortar - 112 [Staff] rose 51.8% to $34.73 and Umbreon ex - 110 (30th Celebration) fell 29.1% to $53.63 between Nov 29 and Dec 6. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
  "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Tuesday, Dec 8.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 28 to Dec 5, 2026, published Dec 6)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Nov 29 to Dec 6, 2026, published Dec 7)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Nov 28 to Dec 5",
-  "value": "+44.7%",
-  "note": "in 7 days · Mega Golisopod ex - 135/103"
+  "title": "The biggest moves on the board's 7-day list, prices Nov 29 to Dec 6",
+  "value": "+51.8%",
+  "note": "in 7 days · Magmortar - 112 [Staff]"
  },
  "stats": [
   {
@@ -25,30 +25,30 @@
    "label": "of the 5 moves on this File, the biggest of the 10 on the board's 7-day list"
   },
   {
-   "value": "Dec 5",
+   "value": "Dec 6",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
   {
-   "id": 727592,
-   "name": "Mega Golisopod ex - 135/103",
-   "set": "ME06: Delta Reign",
+   "id": 730454,
+   "name": "Magmortar - 112 [Staff]",
+   "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 26.98,
+    "price": 22.38,
     "approx": false,
-    "date": "2026-11-28"
+    "date": "2026-11-29"
    },
    "last": {
-    "price": 36.04,
-    "date": "2026-12-05"
+    "price": 34.73,
+    "date": "2026-12-06"
    },
-   "change_pct": 44.7,
+   "change_pct": 51.8,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/727592"
+   "link": "https://www.tcgplayer.com/product/730454"
   },
   {
    "id": 83914,
@@ -59,7 +59,7 @@
    "prev": {
     "price": 43.06,
     "approx": false,
-    "date": "2026-11-28"
+    "date": "2026-11-29"
    },
    "last": {
     "price": 62.23,
@@ -77,15 +77,15 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 74.96,
+    "price": 75.61,
     "approx": false,
-    "date": "2026-11-28"
+    "date": "2026-11-29"
    },
    "last": {
-    "price": 52.13,
-    "date": "2026-12-05"
+    "price": 53.63,
+    "date": "2026-12-06"
    },
-   "change_pct": -28.2,
+   "change_pct": -29.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/713259"
@@ -97,41 +97,41 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 49.3,
+    "price": 50.59,
     "approx": false,
-    "date": "2026-11-28"
+    "date": "2026-11-29"
    },
    "last": {
-    "price": 62.9,
-    "date": "2026-12-05"
+    "price": 66.17,
+    "date": "2026-12-06"
    },
-   "change_pct": 23.6,
+   "change_pct": 24.3,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/713261"
   },
   {
-   "id": 696688,
-   "name": "Mew ex - 158/128",
-   "set": "ME: 30th Celebration",
+   "id": 728528,
+   "name": "Kyogre (What's Your Favorite Stamp)",
+   "set": "Miscellaneous Cards & Products",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 31.35,
+    "price": 27.33,
     "approx": false,
-    "date": "2026-11-28"
+    "date": "2026-11-29"
    },
    "last": {
-    "price": 38.57,
-    "date": "2026-12-05"
+    "price": 33.91,
+    "date": "2026-12-06"
    },
-   "change_pct": 23.0,
+   "change_pct": 24.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/696688"
+   "link": "https://www.tcgplayer.com/product/728528"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 28 against the same over the 3 days ending Dec 5; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 6, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Nov 29 against the same over the 3 days ending Dec 6; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 7, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,11 +142,11 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Mega Golisopod ex - 135/103",
-    "date": "2026-12-05",
-    "price": 36.04,
+    "card": "Magmortar - 112 [Staff]",
+    "date": "2026-12-06",
+    "price": 34.73,
     "label": "UNCONFIRMED",
-    "why": "+44.7% in 7 days; no sales checked in this window"
+    "why": "+51.8% in 7 days; no sales checked in this window"
    },
    {
     "card": "Blaziken FB",
@@ -157,24 +157,24 @@
    },
    {
     "card": "Umbreon ex - 110 (30th Celebration)",
-    "date": "2026-12-05",
-    "price": 52.13,
+    "date": "2026-12-06",
+    "price": 53.63,
     "label": "UNCONFIRMED",
-    "why": "−28.2% in 7 days; no sales checked in this window"
+    "why": "−29.1% in 7 days; no sales checked in this window"
    },
    {
     "card": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-    "date": "2026-12-05",
-    "price": 62.9,
+    "date": "2026-12-06",
+    "price": 66.17,
     "label": "UNCONFIRMED",
-    "why": "+23.6% in 7 days; no sales checked in this window"
+    "why": "+24.3% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Mew ex - 158/128",
-    "date": "2026-12-05",
-    "price": 38.57,
+    "card": "Kyogre (What's Your Favorite Stamp)",
+    "date": "2026-12-06",
+    "price": 33.91,
     "label": "UNCONFIRMED",
-    "why": "+23.0% in 7 days; no sales checked in this window"
+    "why": "+24.1% in 7 days; no sales checked in this window"
    }
   ]
  },

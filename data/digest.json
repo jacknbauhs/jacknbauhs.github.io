@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "daily": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "movers": [
       {
-        "name": "Magmortar - 112 [Staff]",
+        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 51.8,
+        "change_pct": 29.7,
         "label": "UNCONFIRMED",
-        "price": 34.73,
-        "observed": "2026-12-06"
-      },
-      {
-        "name": "Blaziken FB",
-        "set": "Supreme Victors",
-        "change_pct": 44.5,
-        "label": "UNCONFIRMED",
-        "price": 62.23,
-        "observed": "2026-12-06"
+        "price": 69.55,
+        "observed": "2026-12-07"
       },
       {
         "name": "Umbreon ex - 110 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
         "change_pct": -29.1,
         "label": "UNCONFIRMED",
-        "price": 53.63,
-        "observed": "2026-12-06"
+        "price": 54.35,
+        "observed": "2026-12-07"
       },
       {
-        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
+        "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 24.3,
+        "change_pct": -24.7,
         "label": "UNCONFIRMED",
-        "price": 66.17,
-        "observed": "2026-12-06"
+        "price": 30.48,
+        "observed": "2026-12-07"
       },
       {
-        "name": "Kyogre (What's Your Favorite Stamp)",
+        "name": "Armarouge (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 24.1,
+        "change_pct": 21.8,
         "label": "UNCONFIRMED",
-        "price": 33.91,
-        "observed": "2026-12-06"
+        "price": 105.11,
+        "observed": "2026-12-07"
+      },
+      {
+        "name": "Alolan Vulpix - 21/145 (Build-A-Bear Workshop Exclusive)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 20.9,
+        "label": "UNCONFIRMED",
+        "price": 132.99,
+        "observed": "2026-12-07"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Pikachu - SM86 (Build-A-Bear Workshop Exclusive)",
+        "name": "Groudon - XY52",
+        "set": "XY Promos",
+        "change_pct": 10.8,
+        "label": "UNCONFIRMED",
+        "price": 38.94,
+        "observed": "2026-12-07"
+      },
+      {
+        "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 13.4,
+        "change_pct": 8.1,
         "label": "UNCONFIRMED",
-        "price": 113.22,
-        "observed": "2026-12-06"
+        "price": 50.9,
+        "observed": "2026-12-07"
       },
       {
-        "name": "Reshiram ex - 166/086",
-        "set": "SV: White Flare",
-        "change_pct": -7.8,
+        "name": "Gyarados",
+        "set": "Base Set",
+        "change_pct": -6.5,
         "label": "UNCONFIRMED",
-        "price": 141.17,
-        "observed": "2026-12-06"
+        "price": 61.12,
+        "observed": "2026-12-07"
       },
       {
-        "name": "Magikarp",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -7.5,
+        "name": "Poliwrath",
+        "set": "Base Set",
+        "change_pct": -4.9,
         "label": "UNCONFIRMED",
-        "price": 64.65,
-        "observed": "2026-12-06"
+        "price": 33.42,
+        "observed": "2026-12-07"
       },
       {
-        "name": "Lugia",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -5.9,
+        "name": "Armarouge (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 3.7,
         "label": "UNCONFIRMED",
-        "price": 140.17,
-        "observed": "2026-12-06"
-      },
-      {
-        "name": "Mew ex - 205/165",
-        "set": "SV: Scarlet & Violet 151",
-        "change_pct": -5.8,
-        "label": "UNCONFIRMED",
-        "price": 24.16,
-        "observed": "2026-12-06"
+        "price": 105.11,
+        "observed": "2026-12-07"
       }
     ],
     "calls_due": [],

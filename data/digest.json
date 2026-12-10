@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "daily": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "movers": [
       {
         "name": "Jirachi",
@@ -9,81 +9,81 @@
         "change_pct": -56.9,
         "label": "UNCONFIRMED",
         "price": 172.37,
-        "observed": "2026-12-08"
-      },
-      {
-        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 29.6,
-        "label": "UNCONFIRMED",
-        "price": 72.93,
-        "observed": "2026-12-08"
-      },
-      {
-        "name": "Mega Golurk ex - 137/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -27.8,
-        "label": "UNCONFIRMED",
-        "price": 26.63,
-        "observed": "2026-12-08"
+        "observed": "2026-12-09"
       },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -26.8,
+        "change_pct": -28.9,
         "label": "UNCONFIRMED",
-        "price": 29.25,
-        "observed": "2026-12-08"
+        "price": 28.26,
+        "observed": "2026-12-09"
       },
       {
-        "name": "Armarouge (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 25.3,
+        "name": "Mega Golurk ex - 137/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": -28.0,
         "label": "UNCONFIRMED",
-        "price": 105.98,
-        "observed": "2026-12-08"
-      }
-    ],
-    "one_day_movers": [
-      {
-        "name": "Lugia GX (Full Art)",
-        "set": "SM - Lost Thunder",
-        "change_pct": 7.9,
-        "label": "UNCONFIRMED",
-        "price": 145.62,
-        "observed": "2026-12-08"
+        "price": 26.48,
+        "observed": "2026-12-09"
       },
       {
-        "name": "Meganium - 001",
+        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 7.3,
+        "change_pct": 27.3,
         "label": "UNCONFIRMED",
-        "price": 23.93,
-        "observed": "2026-12-08"
+        "price": 74.62,
+        "observed": "2026-12-09"
       },
       {
         "name": "Umbreon ex - 110 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -5.8,
+        "change_pct": -23.9,
         "label": "UNCONFIRMED",
-        "price": 51.19,
-        "observed": "2026-12-08"
+        "price": 49.7,
+        "observed": "2026-12-09"
+      }
+    ],
+    "one_day_movers": [
+      {
+        "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 13.6,
+        "label": "UNCONFIRMED",
+        "price": 60.74,
+        "observed": "2026-12-09"
       },
       {
-        "name": "Swampert",
-        "set": "Supreme Victors",
-        "change_pct": 5.6,
+        "name": "Hitmonchan",
+        "set": "Base Set",
+        "change_pct": 11.6,
         "label": "UNCONFIRMED",
-        "price": 29.0,
-        "observed": "2026-12-08"
+        "price": 25.82,
+        "observed": "2026-12-09"
       },
       {
-        "name": "Pikachu ex - 150/128",
+        "name": "Grass Energy - 88/95 (Play! Pokemon)",
+        "set": "League & Championship Cards",
+        "change_pct": 9.3,
+        "label": "UNCONFIRMED",
+        "price": 87.73,
+        "observed": "2026-12-09"
+      },
+      {
+        "name": "Greninja - XY24",
+        "set": "XY Promos",
+        "change_pct": -9.2,
+        "label": "UNCONFIRMED",
+        "price": 157.49,
+        "observed": "2026-12-09"
+      },
+      {
+        "name": "Mewtwo ex - 157/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -5.1,
+        "change_pct": -8.7,
         "label": "UNCONFIRMED",
-        "price": 43.96,
-        "observed": "2026-12-08"
+        "price": 21.99,
+        "observed": "2026-12-09"
       }
     ],
     "calls_due": [],

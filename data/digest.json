@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "daily": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "movers": [
-      {
-        "name": "Jirachi",
-        "set": "EX Deoxys",
-        "change_pct": -56.9,
-        "label": "UNCONFIRMED",
-        "price": 172.37,
-        "observed": "2026-12-09"
-      },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -28.9,
+        "change_pct": -26.4,
         "label": "UNCONFIRMED",
-        "price": 28.26,
-        "observed": "2026-12-09"
-      },
-      {
-        "name": "Mega Golurk ex - 137/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -28.0,
-        "label": "UNCONFIRMED",
-        "price": 26.48,
-        "observed": "2026-12-09"
+        "price": 27.84,
+        "observed": "2026-12-10"
       },
       {
         "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 27.3,
+        "change_pct": 26.0,
         "label": "UNCONFIRMED",
-        "price": 74.62,
-        "observed": "2026-12-09"
+        "price": 75.61,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 25.7,
+        "label": "UNCONFIRMED",
+        "price": 65.05,
+        "observed": "2026-12-10"
       },
       {
         "name": "Umbreon ex - 110 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -23.9,
+        "change_pct": -25.5,
         "label": "UNCONFIRMED",
-        "price": 49.7,
-        "observed": "2026-12-09"
+        "price": 48.22,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Mega Golisopod ex - 135/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": -24.6,
+        "label": "UNCONFIRMED",
+        "price": 30.53,
+        "observed": "2026-12-10"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 13.6,
-        "label": "UNCONFIRMED",
-        "price": 60.74,
-        "observed": "2026-12-09"
-      },
-      {
-        "name": "Hitmonchan",
-        "set": "Base Set",
-        "change_pct": 11.6,
-        "label": "UNCONFIRMED",
-        "price": 25.82,
-        "observed": "2026-12-09"
-      },
-      {
-        "name": "Grass Energy - 88/95 (Play! Pokemon)",
-        "set": "League & Championship Cards",
-        "change_pct": 9.3,
-        "label": "UNCONFIRMED",
-        "price": 87.73,
-        "observed": "2026-12-09"
-      },
-      {
-        "name": "Greninja - XY24",
-        "set": "XY Promos",
-        "change_pct": -9.2,
-        "label": "UNCONFIRMED",
-        "price": 157.49,
-        "observed": "2026-12-09"
-      },
-      {
-        "name": "Mewtwo ex - 157/128",
+        "name": "Sylveon ex - 153/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -8.7,
+        "change_pct": -9.4,
         "label": "UNCONFIRMED",
-        "price": 21.99,
-        "observed": "2026-12-09"
+        "price": 31.83,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Jirachi ex - 155/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -7.0,
+        "label": "UNCONFIRMED",
+        "price": 27.49,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -6.3,
+        "label": "UNCONFIRMED",
+        "price": 39.34,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Gengar VMAX",
+        "set": "SWSH08: Fusion Strike",
+        "change_pct": 6.0,
+        "label": "UNCONFIRMED",
+        "price": 45.49,
+        "observed": "2026-12-10"
+      },
+      {
+        "name": "Gengar (Prime)",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": -5.9,
+        "label": "UNCONFIRMED",
+        "price": 39.89,
+        "observed": "2026-12-10"
       }
     ],
     "calls_due": [],

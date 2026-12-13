@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "daily": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "movers": [
       {
         "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 35.2,
+        "change_pct": 39.6,
         "label": "UNCONFIRMED",
-        "price": 66.08,
-        "observed": "2026-12-11"
-      },
-      {
-        "name": "Mega Golisopod ex - 135/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -27.8,
-        "label": "UNCONFIRMED",
-        "price": 29.3,
-        "observed": "2026-12-11"
+        "price": 69.28,
+        "observed": "2026-12-12"
       },
       {
         "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 25.7,
+        "change_pct": 24.4,
         "label": "UNCONFIRMED",
-        "price": 75.84,
-        "observed": "2026-12-11"
+        "price": 76.54,
+        "observed": "2026-12-12"
+      },
+      {
+        "name": "Mega Golisopod ex - 135/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": -23.7,
+        "label": "UNCONFIRMED",
+        "price": 29.81,
+        "observed": "2026-12-12"
       },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -24.7,
+        "change_pct": -23.2,
         "label": "UNCONFIRMED",
-        "price": 28.53,
-        "observed": "2026-12-11"
+        "price": 27.42,
+        "observed": "2026-12-12"
       },
       {
         "name": "Kyogre (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 23.3,
+        "change_pct": 22.9,
         "label": "UNCONFIRMED",
-        "price": 41.64,
-        "observed": "2026-12-11"
+        "price": 41.63,
+        "observed": "2026-12-12"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Snorlax (27)",
-        "set": "Jungle",
-        "change_pct": 5.3,
+        "name": "Mimikyu - SM29",
+        "set": "SM Promos",
+        "change_pct": 14.1,
         "label": "UNCONFIRMED",
-        "price": 26.35,
-        "observed": "2026-12-11"
+        "price": 28.33,
+        "observed": "2026-12-12"
       },
       {
-        "name": "Gwynn - 119/084",
-        "set": "ME05: Pitch Black",
-        "change_pct": -4.9,
+        "name": "Umbreon - 120/214 (Cosmos Holo)",
+        "set": "Blister Exclusives",
+        "change_pct": 6.4,
         "label": "UNCONFIRMED",
-        "price": 22.98,
-        "observed": "2026-12-11"
+        "price": 47.83,
+        "observed": "2026-12-12"
       },
       {
-        "name": "Lugia",
+        "name": "Umbreon ex - 110 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -4.0,
+        "label": "UNCONFIRMED",
+        "price": 46.31,
+        "observed": "2026-12-12"
+      },
+      {
+        "name": "Gengar (Prime)",
         "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -4.7,
+        "change_pct": -3.5,
         "label": "UNCONFIRMED",
-        "price": 127.21,
-        "observed": "2026-12-11"
+        "price": 37.44,
+        "observed": "2026-12-12"
       },
       {
-        "name": "Mega Gengar ex - 056/094",
-        "set": "Prize Pack Series Cards",
-        "change_pct": -4.6,
+        "name": "Lucario C",
+        "set": "Supreme Victors",
+        "change_pct": 3.3,
         "label": "UNCONFIRMED",
-        "price": 33.87,
-        "observed": "2026-12-11"
-      },
-      {
-        "name": "Mewtwo - 056/172 (Brilliant Stars Stamped)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 4.3,
-        "label": "UNCONFIRMED",
-        "price": 58.15,
-        "observed": "2026-12-11"
+        "price": 26.17,
+        "observed": "2026-12-12"
       }
     ],
     "calls_due": [],

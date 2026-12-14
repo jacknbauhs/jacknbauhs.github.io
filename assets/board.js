@@ -780,17 +780,20 @@
         el("td", { class: "first" }, [el("span", { class: "name", text: m.name }), el("span", { class: "sub", text: bits })]),
         el("td", { "data-label": "Market price", class: "num" }, [stack(money(m.last && m.last.price), m.last && m.last.date ? fmtDate(m.last.date) : "")]),
         el("td", { "data-label": "Change", class: "num " + (m.change_pct >= 0 ? "up" : "down"), text: (m.change_pct >= 0 ? "▲ " : "▼ ") + pct(m.change_pct, 1) }),
+        // movers.json change_30d_pct (Mission Control, 2026-12-14): the same printing over 30 days, median to median; absent
+        // in older files and null for a card without 30 days of prices, both shown as a dash.
+        el("td", { "data-label": "30 days", class: "num", text: isNum(m.change_30d_pct) ? pct(m.change_30d_pct, 1) : "—" }),
         el("td", { "data-label": "Clean change", class: "num", text: isNum(m.clean_change_pct) ? pct(m.clean_change_pct, 1) : "—" }),
         el("td", { "data-label": "Label" }, [el("span", { class: "stack" }, [chip(m.label), m.label_note ? el("span", { class: "sub", text: sentence(m.label_note) }) : null])])
       ]));
     });
     wrap.appendChild(el("div", { class: "card table-card" }, [
       el("table", { class: "data" }, [
-        el("thead", {}, [el("tr", {}, ["Card", "Market price", "Change · " + win, "Clean change", "Label"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("thead", {}, [el("tr", {}, ["Card", "Market price", "Change · " + win, "30 days", "Clean change", "Label"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
         tb
       ]),
       el("div", { class: "table-foot", text: (items[0].source || "TCGplayer market prices") + ", as of " + fmtDateYear(movers.as_of || items[0].observed) +
-        ". Up to 10 cards, biggest move first. Clean change: the same move with flagged sales taken out. A dash means no sales were checked yet." })
+        ". Up to 10 rises and 10 falls, biggest move first. 30 days: the same printing's change over 30 days, between 3-day medians. Clean change: the same move with flagged sales taken out. A dash means no sales were checked yet." })
     ]));
     wrap.appendChild(el("p", { class: "movers-note", text: "Cards worth $" + WEEK.minPrice + " or more that moved " + WEEK.minPct + "% or more in a week; " + unbacked }));
   }

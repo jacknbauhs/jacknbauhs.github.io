@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+    <span class="eyebrow">{{ eyebrow }}</span>
+    <h1 class="title">{{ headline }}</h1>
+    <div class="sides">
+      {% for side in sides %}
+      <div class="side">
+        <div class="side-head {{ side.cls }}"><span>{{ side.title }}</span><span class="cols">7d · 30d</span></div>
+        {% for r in side.rows %}
+        <div class="mrow">
+          <span class="dot" style="background: {{ r.dot }}"></span>
+          <div class="who"><div class="n">{{ r.name }}</div><div class="s">{{ r.line2 }}</div></div>
+          <div class="fig"><div class="p {{ side.cls }}">{{ r.pct }}</div><div class="p30">{{ r.price }} · {{ r.pct30 }}</div></div>
+        </div>
+        {% else %}
+        <p class="none">{{ side.empty }}</p>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if legend %}<div class="legend">{% for l in legend %}<span><i style="background: {{ l.color }}"></i>{{ l.text }}</span>{% endfor %}</div>{% endif %}
+    <p class="mfoot">{{ foot }}</p>
+{% endblock %}

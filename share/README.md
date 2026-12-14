@@ -13,6 +13,7 @@ Turns the board's JSON into ready-to-post images. Same data the board reads, sam
 | `calls-<date>-cover.png` | Every call on the record, on one image. The "check me Oct 30" post. |
 | `call-<id>-<dated>.png` | One per call: the call, start, rule, and latest, or the verdict once it's hit or miss. |
 | `moving-<YYYY>-W<ww>.png` | "What's moving": up to eight TCGplayer movers from `movers.json` (name, set, price, change, label; Unconfirmed says no checked sales speak to the move). The 7-day list first; when it's empty, the since-yesterday list, said as such. Either way the footnote says the list's rule (a move with no checked sales is in it only up to 60% for the week or 40% for the day, on a card that trades, when TCGplayer's lowest listing agreed, and for the week only on a price from the last 2 days, so big unbacked jumps are left out; the 7-day change is between 3-day medians at each end, beside the latest price); when both are empty, nothing (the run says why). Named by the ISO week of the data, so the week's image is replaced as the nightly data moves. For the Thursday market post and the weekly video. |
+| `monday-<YYYY>-W<ww>.png` | The Monday tile, 1080x1080: the 7-day list's top 10 rises and top 10 falls side by side, each with its 7-day change, market price and 30-day change (`change_30d_pct`; a dash until a card has 30 days of prices), a dot in its label's colour and a legend for the colours shown. Mission Control keeps up to 10 each way in `movers.json` since 2026-12-14. Named by the ISO week of the data; the newest is also at `site/latest-monday.png`. For the Monday post: Jack posts it. |
 | `og-board.png` | The 1200x630 link preview. Copied to `assets/og.png`; the pages point at it, so links to the board unfurl on X, Facebook and Discord. Beside a market File's figure, its headline reads "every move labeled by the sales behind it" instead of "with the fake sales taken out". |
 | `site/tile-file.png`, `site/tile-flags.png`, `site/tile-calls.png`, `site/tile-drop.png` | Four 1080x1080 tiles, one number each, at names that never change. Image blocks on jacknbauhs.com point at them and show the newest render. A market File's two tiles are dated by the days their moves are from (`TCGplayer · Oct 2 to Oct 4`), and its flags tile reads "What we couldn't confirm". |
 | `site/latest-file.png`, `site/latest-flags.png`, `site/latest-calls.png`, `site/latest-moving.png` | The newest cover of each kind (and the newest What's moving image), at a stable name, for the same reason. |
@@ -35,7 +36,7 @@ Once: `pip install jinja2 playwright` then `playwright install chromium`.
 
 ```
 python share/render.py                # everything
-python share/render.py --only calls   # file, flags, calls, moving, og or site
+python share/render.py --only calls   # file, flags, calls, moving, monday, og or site
 python share/render.py --html-only    # fill the templates, skip the screenshots
 python share/render.py --changed-only # only images whose filled HTML changed
 python share/render.py --scale 2

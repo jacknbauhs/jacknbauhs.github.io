@@ -15,6 +15,7 @@ What it makes (share/out):
   calls-<date>-cover.png           every call on the record, on one image
   call-<id>-<dated>.png            one per call (open, hit or miss)
   moving-<YYYY>-W<ww>.png          what's moving: the TCGplayer movers, named by ISO week (the Thursday market post)
+  monday-<YYYY>-W<ww>.png          the Monday tile (1080x1080): the week's top 10 up and top 10 down, 7d and 30d change
   og-board.png                     1200x630 link preview, also copied to assets/og.png
   site/tile-*.png                  four 1080x1080 tiles at stable names (file, flags, calls, next drop)
   site/latest-*.png                the newest file, flags, calls and moving images at stable names
@@ -28,7 +29,7 @@ anyone touching the site. .github/workflows/render.yml runs this after every dat
 
 Setup (once):  pip install jinja2 playwright  &&  playwright install chromium
 Run:           python share/render.py                 (everything)
-               python share/render.py --only calls    (file, flags, calls, moving, og or site)
+               python share/render.py --only calls    (file, flags, calls, moving, monday, og or site)
                python share/render.py --html-only     (no screenshots, just the HTML)
                python share/render.py --scale 2       (2160x2700 images)
                python share/render.py --changed-only  (skip images whose filled HTML didn't change)
@@ -88,6 +89,9 @@ DAY_UNCONFIRMED_MAX_PCT = 40
 WEEK_UNCONFIRMED_MAX_PCT = 60
 UNCONFIRMED_MAX_PCT = {"7d": WEEK_UNCONFIRMED_MAX_PCT, "1d": DAY_UNCONFIRMED_MAX_PCT}
 MOVING_ROWS = 8
+# The Monday tile: the 7-day list's top rises and top falls, this many each, side by side on one 1080x1080 square
+# (Mission Control keeps up to 10 each way in movers.json items since 2026-12-14, config/board.py MOVERS_PER_SIDE).
+MONDAY_ROWS = 10
 UNCONFIRMED_RULE = {
     "1d": "Unconfirmed: no checked sales; shown only if {cap}% or less, actively traded and the lowest listing agreed.",
     "7d": "Unconfirmed: no checked sales; shown only if ≤{cap}%, actively traded, low listing agreed, priced within 2 days.",
@@ -108,7 +112,8 @@ TILE = 1080
 SITE_URL = f"https://{SITE}/share/out/site"
 # The newest render of each kind is copied to share/out/site/latest-<kind>.png, a name that never changes.
 LATEST = (("file", "file-*-cover.png", "file cover"), ("flags", "flags-*-cover.png", "flags cover"),
-          ("calls", "calls-*-cover.png", "calls cover"), ("moving", "moving-*.png", "What's moving image"))
+          ("calls", "calls-*-cover.png", "calls cover"), ("moving", "moving-*.png", "What's moving image"),
+          ("monday", "monday-*.png", "Monday movers tile"))
 
 
 # ---------- helpers ----------
@@ -639,7 +644,7 @@ class Kit:
             if (site / f"{name}.png").exists():
                 lines.append(f"[![{alts.get(name, name)}]({SITE_URL}/{name}.png)](https://{SITE})")
                 lines.append("")
-        lines += ["## The newest covers (4:5)", ""]
+        lines += ["## The newest covers (4:5) and the Monday tile (square)", ""]
         names = {kind: name for kind, _, name in LATEST}
         for kind, dest in stable.items():
             lines.append(f"[![The newest {names[kind]} from the Astronaut Time board]({SITE_URL}/{dest.name})](https://{SITE})")
@@ -1037,6 +1042,54 @@ class Kit:
             alt=f"What's moving: {listed}, {'each ' if len(shown) != 1 else ''}with its market price, its change and the label for what "
                 "checked sales show.")
 
+    # --- the Monday tile: the week's top rises and falls, for the Monday post ---
+    def build_monday(self):
+        mv = load("movers.json") or {}
+        items = [m for m in (mv.get("items") or []) if m and m.get("name") and isinstance(m.get("change_pct"), (int, float))]
+        as_of = mv.get("as_of") or (items[0].get("observed") if items else None)
+        if not items or not as_of:
+            print("movers.json: no 7-day movers" + ("" if items else " this week") + ", so no Monday tile")
+            return
+        window = items[0].get("window_label") or "7d"
+        days = re.fullmatch(r"(\d+)d", str(window))
+        span = f"{days.group(1)} days" if days else str(window)
+        ups = sorted((m for m in items if m["change_pct"] > 0), key=lambda m: -m["change_pct"])[:MONDAY_ROWS]
+        downs = sorted((m for m in items if m["change_pct"] < 0), key=lambda m: m["change_pct"])[:MONDAY_ROWS]
+        present = []
+
+        def row(m):
+            if m.get("label") and m["label"] not in present:
+                present.append(m["label"])
+            return {"name": m["name"], "line2": " · ".join(str(x) for x in (m.get("set"), m.get("variant")) if x),
+                    "pct": pct(m["change_pct"], 1), "pct30": "30d " + pct(m.get("change_30d_pct"), 1),
+                    "price": money((m.get("last") or {}).get("price")),
+                    "dot": label_info(m.get("label"))[3]}
+
+        sides = [{"title": "▲ Up", "cls": "up", "rows": [row(m) for m in ups], "empty": "No rise made the list this week."},
+                 {"title": "▼ Down", "cls": "down", "rows": [row(m) for m in downs], "empty": "No fall made the list this week."}]
+        year, week, _ = parse_date(as_of).isocalendar()
+        rule = MOVER_RULES.get(window)
+        headline = "The week on TCGplayer: biggest moves each way."
+        legend = " ".join(f"{label_info(k)[0]}: {MOVER_MEANINGS.get(k) or label_info(k)[4]}" for k in present)
+        source = items[0].get("source") or "TCGplayer market prices via tcgcsv.com"
+        foot = (f"{source}, as of {fmt_date_year(as_of)}. Cards worth ${rule[0]}+ that moved {rule[1]}%+ in {span}; "
+                if rule else f"{source}, as of {fmt_date_year(as_of)}. ")
+        foot += "7d and 30d: market price, median of 3 days at each end. "
+        cap = UNCONFIRMED_MAX_PCT.get(window)
+        if cap and "UNCONFIRMED" in present:
+            foot += UNCONFIRMED_RULE[window].format(cap=cap)
+        def said(rs):
+            return "; ".join(f"{r['name']} {r['price']}, {r['pct']} ({r['pct30']})" for r in rs) or "none"
+        self.page("monday.html", f"monday-{year}-W{week:02d}", {
+            "frame_class": "tile monday", "kicker": f"Monday movers · {fmt_date(as_of)}", "tag": f"TCGplayer · {fmt_date(as_of)}",
+            "eyebrow": f"TCGplayer · last {span}", "headline": headline, "sides": sides, "foot": foot,
+            "legend": [{"text": label_info(k)[0], "color": label_info(k)[3]} for k in present],
+        }, caption=(f"The week's biggest moves on TCGplayer, as of {fmt_date_year(as_of)}. "
+                    f"Up: {said(sides[0]['rows'])}. Down: {said(sides[1]['rows'])}. " + (f"{legend} " if legend else "") +
+                    f"Source: {source}. Not advice; every move is labeled by the sales behind it. {SITE}"),
+            alt=(f"Monday movers: the top {len(ups)} rises and top {len(downs)} falls among Pokémon cards on TCGplayer over the "
+                 f"last {span}, each with its 7-day and 30-day change."), w=TILE, h=TILE)
+
     # --- link preview ---
     def build_og(self):
         f = load("file.json") or {}
@@ -1165,7 +1218,8 @@ class Kit:
 
 def main():
     ap = argparse.ArgumentParser(description="Render the share kit from the board's JSON.")
-    ap.add_argument("--only", default="file,flags,calls,moving,og,site", help="comma list of file,flags,calls,moving,og,site")
+    ap.add_argument("--only", default="file,flags,calls,moving,monday,og,site",
+                    help="comma list of file,flags,calls,moving,monday,og,site")
     ap.add_argument("--out", default=str(SHARE / "out"))
     ap.add_argument("--scale", type=int, default=1, help="device scale factor: 2 gives 2160x2700")
     ap.add_argument("--html-only", action="store_true", help="write the HTML, skip the screenshots")
@@ -1183,6 +1237,8 @@ def main():
         kit.build_calls()
     if "moving" in wanted:
         kit.build_moving()
+    if "monday" in wanted:
+        kit.build_monday()
     if "og" in wanted:
         kit.build_og()
     if "site" in wanted:
@@ -1191,7 +1247,7 @@ def main():
     print(f"{len(kit.pages)} pages filled in {kit.html_dir.relative_to(ROOT)}")
     # Only the current set lives in out/: renders of the kinds being rendered whose name isn't in this set go
     # (a call that was withdrawn, the last File). Git history keeps them.
-    prefixes = {"file": ("file-",), "flags": ("flags-", "flag-"), "calls": ("calls-", "call-"), "moving": ("moving-",),
+    prefixes = {"file": ("file-",), "flags": ("flags-", "flag-"), "calls": ("calls-", "call-"), "moving": ("moving-",), "monday": ("monday-",),
                 "og": ("og-",), "site": ("site/tile-",)}
     keep = {pg["png"].resolve() for pg in kit.pages} | {pg["html"].resolve() for pg in kit.pages}
     for kind in wanted:

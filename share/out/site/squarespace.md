@@ -10,7 +10,7 @@
 
 [![Next drop: Mega Forces Tins (Pokémon), Sep 30. Three tin designs, retail wave.](https://board.jacknbauhs.com/share/out/site/tile-drop.png)](https://board.jacknbauhs.com)
 
-## The newest covers (4:5)
+## The newest covers (4:5) and the Monday tile (square)
 
 [![The newest file cover from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-file.png)](https://board.jacknbauhs.com)
 
@@ -19,3 +19,5 @@
 [![The newest calls cover from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-calls.png)](https://board.jacknbauhs.com)
 
 [![The newest What's moving image from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-moving.png)](https://board.jacknbauhs.com)
+
+[![The newest Monday movers tile from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-monday.png)](https://board.jacknbauhs.com)

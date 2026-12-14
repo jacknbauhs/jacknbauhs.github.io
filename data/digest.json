@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "daily": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "movers": [
+      {
+        "name": "Jirachi",
+        "set": "Call of Legends",
+        "change_pct": 49.8,
+        "label": "UNCONFIRMED",
+        "price": 67.7,
+        "observed": "2026-12-13"
+      },
       {
         "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 39.6,
+        "change_pct": 46.8,
         "label": "UNCONFIRMED",
-        "price": 69.28,
-        "observed": "2026-12-12"
+        "price": 70.02,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 24.4,
+        "name": "Mew ex - 158/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -21.0,
         "label": "UNCONFIRMED",
-        "price": 76.54,
-        "observed": "2026-12-12"
+        "price": 30.47,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Mega Golisopod ex - 135/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -23.7,
+        "name": "Mewtwo ex - 151/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -20.4,
         "label": "UNCONFIRMED",
-        "price": 29.81,
-        "observed": "2026-12-12"
+        "price": 30.88,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -23.2,
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -20.2,
         "label": "UNCONFIRMED",
-        "price": 27.42,
-        "observed": "2026-12-12"
-      },
-      {
-        "name": "Kyogre (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 22.9,
-        "label": "UNCONFIRMED",
-        "price": 41.63,
-        "observed": "2026-12-12"
+        "price": 38.21,
+        "observed": "2026-12-13"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Mimikyu - SM29",
-        "set": "SM Promos",
-        "change_pct": 14.1,
+        "name": "Radiant Eevee - SWSH230",
+        "set": "SWSH: Sword & Shield Promo Cards",
+        "change_pct": 7.6,
         "label": "UNCONFIRMED",
-        "price": 28.33,
-        "observed": "2026-12-12"
+        "price": 27.62,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Umbreon - 120/214 (Cosmos Holo)",
-        "set": "Blister Exclusives",
-        "change_pct": 6.4,
+        "name": "Bulbasaur (Pokemon Day 2026)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 5.5,
         "label": "UNCONFIRMED",
-        "price": 47.83,
-        "observed": "2026-12-12"
+        "price": 42.93,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Umbreon ex - 110 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -4.0,
+        "name": "Alakazam",
+        "set": "Base Set",
+        "change_pct": 5.3,
         "label": "UNCONFIRMED",
-        "price": 46.31,
-        "observed": "2026-12-12"
+        "price": 75.97,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Gengar (Prime)",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -3.5,
+        "name": "Armaldo - 1/100 (Prerelease)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 4.4,
         "label": "UNCONFIRMED",
-        "price": 37.44,
-        "observed": "2026-12-12"
+        "price": 103.36,
+        "observed": "2026-12-13"
       },
       {
-        "name": "Lucario C",
-        "set": "Supreme Victors",
-        "change_pct": 3.3,
+        "name": "Mewtwo - 2009 (David Cohen)",
+        "set": "World Championship Decks",
+        "change_pct": 4.0,
         "label": "UNCONFIRMED",
-        "price": 26.17,
-        "observed": "2026-12-12"
+        "price": 32.24,
+        "observed": "2026-12-13"
       }
     ],
     "calls_due": [],
@@ -93,7 +93,7 @@
     }
   },
   "weekly": {
-    "week_of": "2026-11-30",
+    "week_of": "2026-12-07",
     "flags_headline": {
       "value": null,
       "label": "no sales checked last week"

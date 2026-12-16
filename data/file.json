@@ -1,95 +1,35 @@
 {
  "kind": "market",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-14",
- "pulled": "2026-12-15",
+ "as_of": "2026-12-15",
+ "pulled": "2026-12-16",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 7 to Dec 14.",
- "dek": "TCGplayer's market price for Jirachi rose 49.8% to $67.70 and Mew ex - 158/128 fell 20.0% to $29.77 between Dec 7 and Dec 14. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 8 to Dec 15.",
+ "dek": "TCGplayer's market price for Cleffa - 202/197 rose 25.1% to $35.02 and Pikachu ex - 150/128 fell 17.5% to $36.20 between Dec 8 and Dec 15. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Thursday, Dec 17.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 7 to Dec 14, 2026, published Dec 15)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 8 to Dec 15, 2026, published Dec 16)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 7 to Dec 14",
-  "value": "+49.8%",
-  "note": "in 7 days · Jirachi"
+  "title": "The biggest moves on the board's 7-day list, prices Dec 8 to Dec 15",
+  "value": "+25.1%",
+  "note": "in 7 days · Cleffa - 202/197"
  },
  "stats": [
   {
-   "value": "4 up · 1 down",
+   "value": "3 up · 2 down",
    "label": "of the 5 moves on this File, the biggest of the 20 on the board's 7-day list"
   },
   {
-   "value": "Dec 14",
+   "value": "Dec 15",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
-  {
-   "id": 86331,
-   "name": "Jirachi",
-   "set": "Call of Legends",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 45.2,
-    "approx": false,
-    "date": "2026-12-07"
-   },
-   "last": {
-    "price": 67.7,
-    "date": "2026-12-12"
-   },
-   "change_pct": 49.8,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/86331"
-  },
-  {
-   "id": 705526,
-   "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
-   "set": "Miscellaneous Cards & Products",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 47.34,
-    "approx": false,
-    "date": "2026-12-07"
-   },
-   "last": {
-    "price": 71.38,
-    "date": "2026-12-14"
-   },
-   "change_pct": 47.9,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/705526"
-  },
-  {
-   "id": 230941,
-   "name": "Psyduck - 28/149 (Build-A-Bear Workshop Exclusive)",
-   "set": "Miscellaneous Cards & Products",
-   "tier": "Raw · TCGplayer market price",
-   "window_label": "7d",
-   "prev": {
-    "price": 141.2,
-    "approx": false,
-    "date": "2026-12-07"
-   },
-   "last": {
-    "price": 203.45,
-    "date": "2026-12-14"
-   },
-   "change_pct": 45.3,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/230941"
-  },
   {
    "id": 509949,
    "name": "Cleffa - 202/197",
@@ -97,18 +37,78 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 29.79,
+    "price": 28.86,
     "approx": false,
-    "date": "2026-12-07"
+    "date": "2026-12-08"
    },
    "last": {
-    "price": 36.14,
-    "date": "2026-12-14"
+    "price": 35.02,
+    "date": "2026-12-15"
    },
-   "change_pct": 21.2,
+   "change_pct": 25.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/509949"
+  },
+  {
+   "id": 678169,
+   "name": "Bulbasaur (Pokemon Day 2026)",
+   "set": "Miscellaneous Cards & Products",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 40.55,
+    "approx": false,
+    "date": "2026-12-08"
+   },
+   "last": {
+    "price": 55.55,
+    "date": "2026-12-15"
+   },
+   "change_pct": 25.1,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/678169"
+  },
+  {
+   "id": 712954,
+   "name": "Pikachu ex - 150/128",
+   "set": "ME: 30th Celebration",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 46.33,
+    "approx": false,
+    "date": "2026-12-08"
+   },
+   "last": {
+    "price": 36.2,
+    "date": "2026-12-15"
+   },
+   "change_pct": -17.5,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/712954"
+  },
+  {
+   "id": 189158,
+   "name": "Dedenne GX (Full Art)",
+   "set": "SM - Unbroken Bonds",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 34.11,
+    "approx": false,
+    "date": "2026-12-08"
+   },
+   "last": {
+    "price": 39.93,
+    "date": "2026-12-13"
+   },
+   "change_pct": 17.1,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/189158"
   },
   {
    "id": 696688,
@@ -117,21 +117,21 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 37.64,
+    "price": 35.11,
     "approx": false,
-    "date": "2026-12-07"
+    "date": "2026-12-08"
    },
    "last": {
-    "price": 29.77,
-    "date": "2026-12-14"
+    "price": 29.69,
+    "date": "2026-12-15"
    },
-   "change_pct": -20.0,
+   "change_pct": -15.2,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/696688"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 7 against the same over the 3 days ending Dec 14; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 rises and 10 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 15, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 8 against the same over the 3 days ending Dec 15; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 rises and 10 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 16, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,39 +142,39 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Jirachi",
-    "date": "2026-12-12",
-    "price": 67.7,
-    "label": "UNCONFIRMED",
-    "why": "+49.8% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Primarina - 020/084 (What's Your Favorite Stamp)",
-    "date": "2026-12-14",
-    "price": 71.38,
-    "label": "UNCONFIRMED",
-    "why": "+47.9% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Psyduck - 28/149 (Build-A-Bear Workshop Exclusive)",
-    "date": "2026-12-14",
-    "price": 203.45,
-    "label": "UNCONFIRMED",
-    "why": "+45.3% in 7 days; no sales checked in this window"
-   },
-   {
     "card": "Cleffa - 202/197",
-    "date": "2026-12-14",
-    "price": 36.14,
+    "date": "2026-12-15",
+    "price": 35.02,
     "label": "UNCONFIRMED",
-    "why": "+21.2% in 7 days; no sales checked in this window"
+    "why": "+25.1% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Bulbasaur (Pokemon Day 2026)",
+    "date": "2026-12-15",
+    "price": 55.55,
+    "label": "UNCONFIRMED",
+    "why": "+25.1% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Pikachu ex - 150/128",
+    "date": "2026-12-15",
+    "price": 36.2,
+    "label": "UNCONFIRMED",
+    "why": "−17.5% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Dedenne GX (Full Art)",
+    "date": "2026-12-13",
+    "price": 39.93,
+    "label": "UNCONFIRMED",
+    "why": "+17.1% in 7 days; no sales checked in this window"
    },
    {
     "card": "Mew ex - 158/128",
-    "date": "2026-12-14",
-    "price": 29.77,
+    "date": "2026-12-15",
+    "price": 29.69,
     "label": "UNCONFIRMED",
-    "why": "−20.0% in 7 days; no sales checked in this window"
+    "why": "−15.2% in 7 days; no sales checked in this window"
    }
   ]
  },

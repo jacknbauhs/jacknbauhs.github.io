@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "daily": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "movers": [
-      {
-        "name": "Jirachi",
-        "set": "Call of Legends",
-        "change_pct": 49.8,
-        "label": "UNCONFIRMED",
-        "price": 67.7,
-        "observed": "2026-12-14"
-      },
-      {
-        "name": "Primarina - 020/084 (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 47.9,
-        "label": "UNCONFIRMED",
-        "price": 71.38,
-        "observed": "2026-12-14"
-      },
-      {
-        "name": "Psyduck - 28/149 (Build-A-Bear Workshop Exclusive)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 45.3,
-        "label": "UNCONFIRMED",
-        "price": 203.45,
-        "observed": "2026-12-14"
-      },
       {
         "name": "Cleffa - 202/197",
         "set": "SV03: Obsidian Flames",
-        "change_pct": 21.2,
+        "change_pct": 25.1,
         "label": "UNCONFIRMED",
-        "price": 36.14,
-        "observed": "2026-12-14"
+        "price": 35.02,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Bulbasaur (Pokemon Day 2026)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 25.1,
+        "label": "UNCONFIRMED",
+        "price": 55.55,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -17.5,
+        "label": "UNCONFIRMED",
+        "price": 36.2,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Dedenne GX (Full Art)",
+        "set": "SM - Unbroken Bonds",
+        "change_pct": 17.1,
+        "label": "UNCONFIRMED",
+        "price": 39.93,
+        "observed": "2026-12-15"
       },
       {
         "name": "Mew ex - 158/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -20.0,
+        "change_pct": -15.2,
         "label": "UNCONFIRMED",
-        "price": 29.77,
-        "observed": "2026-12-14"
+        "price": 29.69,
+        "observed": "2026-12-15"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Bulbasaur (Pokemon Day 2026)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 18.2,
-        "label": "UNCONFIRMED",
-        "price": 50.74,
-        "observed": "2026-12-14"
-      },
-      {
-        "name": "Magmortar - 112 [Staff]",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -7.6,
-        "label": "UNCONFIRMED",
-        "price": 33.39,
-        "observed": "2026-12-14"
-      },
-      {
-        "name": "Wartortle - 171/165",
-        "set": "SV: Scarlet & Violet 151",
-        "change_pct": 6.3,
-        "label": "UNCONFIRMED",
-        "price": 48.13,
-        "observed": "2026-12-14"
-      },
-      {
         "name": "Mega Charizard X ex - 109/094",
         "set": "ME02: Phantasmal Flames",
-        "change_pct": 4.5,
+        "change_pct": -5.6,
         "label": "UNCONFIRMED",
-        "price": 21.75,
-        "observed": "2026-12-14"
+        "price": 20.53,
+        "observed": "2026-12-15"
       },
       {
-        "name": "Dark Gyarados (25)",
-        "set": "Team Rocket",
+        "name": "Mewtwo ex - 157/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -4.3,
+        "label": "UNCONFIRMED",
+        "price": 21.74,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Mewtwo V - 030/078",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 3.9,
+        "label": "UNCONFIRMED",
+        "price": 65.16,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Mega Dragalge ex - 118/086",
+        "set": "ME04: Chaos Rising",
+        "change_pct": 3.9,
+        "label": "UNCONFIRMED",
+        "price": 22.48,
+        "observed": "2026-12-15"
+      },
+      {
+        "name": "Pikachu - SM98",
+        "set": "SM Promos",
         "change_pct": 3.8,
         "label": "UNCONFIRMED",
-        "price": 21.78,
-        "observed": "2026-12-14"
+        "price": 81.92,
+        "observed": "2026-12-15"
       }
     ],
     "calls_due": [],

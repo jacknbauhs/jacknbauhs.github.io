@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "daily": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "movers": [
-      {
-        "name": "Cleffa - 202/197",
-        "set": "SV03: Obsidian Flames",
-        "change_pct": 25.1,
-        "label": "UNCONFIRMED",
-        "price": 35.02,
-        "observed": "2026-12-15"
-      },
       {
         "name": "Bulbasaur (Pokemon Day 2026)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 25.1,
+        "change_pct": 34.7,
         "label": "UNCONFIRMED",
-        "price": 55.55,
-        "observed": "2026-12-15"
+        "price": 58.66,
+        "observed": "2026-12-16"
+      },
+      {
+        "name": "Mimikyu - SM29",
+        "set": "SM Promos",
+        "change_pct": 21.6,
+        "label": "UNCONFIRMED",
+        "price": 31.13,
+        "observed": "2026-12-16"
+      },
+      {
+        "name": "Cleffa - 202/197",
+        "set": "SV03: Obsidian Flames",
+        "change_pct": 21.3,
+        "label": "UNCONFIRMED",
+        "price": 34.55,
+        "observed": "2026-12-16"
+      },
+      {
+        "name": "Gyarados",
+        "set": "Base Set",
+        "change_pct": -17.9,
+        "label": "UNCONFIRMED",
+        "price": 49.99,
+        "observed": "2026-12-16"
       },
       {
         "name": "Pikachu ex - 150/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -17.5,
+        "change_pct": -17.7,
         "label": "UNCONFIRMED",
-        "price": 36.2,
-        "observed": "2026-12-15"
-      },
-      {
-        "name": "Dedenne GX (Full Art)",
-        "set": "SM - Unbroken Bonds",
-        "change_pct": 17.1,
-        "label": "UNCONFIRMED",
-        "price": 39.93,
-        "observed": "2026-12-15"
-      },
-      {
-        "name": "Mew ex - 158/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -15.2,
-        "label": "UNCONFIRMED",
-        "price": 29.69,
-        "observed": "2026-12-15"
+        "price": 34.26,
+        "observed": "2026-12-16"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Mega Charizard X ex - 109/094",
-        "set": "ME02: Phantasmal Flames",
-        "change_pct": -5.6,
-        "label": "UNCONFIRMED",
-        "price": 20.53,
-        "observed": "2026-12-15"
-      },
-      {
-        "name": "Mewtwo ex - 157/128",
+        "name": "Pikachu ex - 149/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -4.3,
+        "change_pct": -8.8,
         "label": "UNCONFIRMED",
-        "price": 21.74,
-        "observed": "2026-12-15"
+        "price": 31.48,
+        "observed": "2026-12-16"
       },
       {
-        "name": "Mewtwo V - 030/078",
-        "set": "Prize Pack Series Cards",
-        "change_pct": 3.9,
+        "name": "Mew ex - 152/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -8.0,
         "label": "UNCONFIRMED",
-        "price": 65.16,
-        "observed": "2026-12-15"
+        "price": 59.5,
+        "observed": "2026-12-16"
       },
       {
-        "name": "Mega Dragalge ex - 118/086",
-        "set": "ME04: Chaos Rising",
-        "change_pct": 3.9,
+        "name": "Lugia",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": -6.5,
         "label": "UNCONFIRMED",
-        "price": 22.48,
-        "observed": "2026-12-15"
+        "price": 109.67,
+        "observed": "2026-12-16"
       },
       {
-        "name": "Pikachu - SM98",
-        "set": "SM Promos",
-        "change_pct": 3.8,
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -5.4,
         "label": "UNCONFIRMED",
-        "price": 81.92,
-        "observed": "2026-12-15"
+        "price": 34.26,
+        "observed": "2026-12-16"
+      },
+      {
+        "name": "Kyogre (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": -5.4,
+        "label": "UNCONFIRMED",
+        "price": 38.54,
+        "observed": "2026-12-16"
       }
     ],
     "calls_due": [],

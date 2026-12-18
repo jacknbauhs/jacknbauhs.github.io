@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "daily": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "movers": [
       {
         "name": "Bulbasaur (Pokemon Day 2026)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 34.7,
+        "change_pct": 42.2,
         "label": "UNCONFIRMED",
-        "price": 58.66,
-        "observed": "2026-12-16"
+        "price": 60.85,
+        "observed": "2026-12-17"
       },
       {
         "name": "Mimikyu - SM29",
         "set": "SM Promos",
-        "change_pct": 21.6,
+        "change_pct": 25.4,
         "label": "UNCONFIRMED",
-        "price": 31.13,
-        "observed": "2026-12-16"
+        "price": 31.33,
+        "observed": "2026-12-17"
       },
       {
-        "name": "Cleffa - 202/197",
-        "set": "SV03: Obsidian Flames",
-        "change_pct": 21.3,
+        "name": "Lugia EX (Team Plasma)",
+        "set": "Plasma Storm",
+        "change_pct": 22.0,
         "label": "UNCONFIRMED",
-        "price": 34.55,
-        "observed": "2026-12-16"
+        "price": 153.85,
+        "observed": "2026-12-17"
+      },
+      {
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -18.4,
+        "label": "UNCONFIRMED",
+        "price": 32.83,
+        "observed": "2026-12-17"
       },
       {
         "name": "Gyarados",
         "set": "Base Set",
-        "change_pct": -17.9,
+        "change_pct": -17.3,
         "label": "UNCONFIRMED",
-        "price": 49.99,
-        "observed": "2026-12-16"
-      },
-      {
-        "name": "Pikachu ex - 150/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -17.7,
-        "label": "UNCONFIRMED",
-        "price": 34.26,
-        "observed": "2026-12-16"
+        "price": 48.95,
+        "observed": "2026-12-17"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Pikachu ex - 149/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -8.8,
+        "name": "Garchomp EX - XY167",
+        "set": "XY Promos",
+        "change_pct": -16.9,
         "label": "UNCONFIRMED",
-        "price": 31.48,
-        "observed": "2026-12-16"
-      },
-      {
-        "name": "Mew ex - 152/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -8.0,
-        "label": "UNCONFIRMED",
-        "price": 59.5,
-        "observed": "2026-12-16"
-      },
-      {
-        "name": "Lugia",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": -6.5,
-        "label": "UNCONFIRMED",
-        "price": 109.67,
-        "observed": "2026-12-16"
-      },
-      {
-        "name": "Pikachu ex - 150/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -5.4,
-        "label": "UNCONFIRMED",
-        "price": 34.26,
-        "observed": "2026-12-16"
+        "price": 36.58,
+        "observed": "2026-12-17"
       },
       {
         "name": "Kyogre (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": -5.4,
+        "change_pct": -8.5,
         "label": "UNCONFIRMED",
-        "price": 38.54,
-        "observed": "2026-12-16"
+        "price": 35.25,
+        "observed": "2026-12-17"
+      },
+      {
+        "name": "Alolan Vulpix VSTAR - 034/195",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 6.0,
+        "label": "UNCONFIRMED",
+        "price": 23.36,
+        "observed": "2026-12-17"
+      },
+      {
+        "name": "______'s Pikachu",
+        "set": "Celebrations: Classic Collection",
+        "change_pct": -5.1,
+        "label": "UNCONFIRMED",
+        "price": 24.42,
+        "observed": "2026-12-17"
+      },
+      {
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -4.2,
+        "label": "UNCONFIRMED",
+        "price": 32.83,
+        "observed": "2026-12-17"
       }
     ],
     "calls_due": [],

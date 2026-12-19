@@ -1,23 +1,23 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "daily": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "movers": [
       {
         "name": "Bulbasaur (Pokemon Day 2026)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": 42.2,
+        "change_pct": 47.5,
         "label": "UNCONFIRMED",
-        "price": 60.85,
-        "observed": "2026-12-17"
+        "price": 63.61,
+        "observed": "2026-12-18"
       },
       {
         "name": "Mimikyu - SM29",
         "set": "SM Promos",
-        "change_pct": 25.4,
+        "change_pct": 25.7,
         "label": "UNCONFIRMED",
-        "price": 31.33,
-        "observed": "2026-12-17"
+        "price": 31.2,
+        "observed": "2026-12-18"
       },
       {
         "name": "Lugia EX (Team Plasma)",
@@ -25,65 +25,65 @@
         "change_pct": 22.0,
         "label": "UNCONFIRMED",
         "price": 153.85,
-        "observed": "2026-12-17"
+        "observed": "2026-12-18"
       },
       {
-        "name": "Pikachu ex - 150/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -18.4,
+        "name": "Bellossom - 2004 (Chris Fulop)",
+        "set": "World Championship Decks",
+        "change_pct": 17.3,
         "label": "UNCONFIRMED",
-        "price": 32.83,
-        "observed": "2026-12-17"
+        "price": 41.81,
+        "observed": "2026-12-18"
       },
       {
-        "name": "Gyarados",
-        "set": "Base Set",
-        "change_pct": -17.3,
+        "name": "Lugia",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": -17.1,
         "label": "UNCONFIRMED",
-        "price": 48.95,
-        "observed": "2026-12-17"
+        "price": 110.58,
+        "observed": "2026-12-18"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Garchomp EX - XY167",
-        "set": "XY Promos",
-        "change_pct": -16.9,
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -15.3,
         "label": "UNCONFIRMED",
-        "price": 36.58,
-        "observed": "2026-12-17"
+        "price": 22.07,
+        "observed": "2026-12-18"
       },
       {
-        "name": "Kyogre (What's Your Favorite Stamp)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": -8.5,
+        "name": "Steelix - 125/214 (Cosmos Holo)",
+        "set": "Blister Exclusives",
+        "change_pct": -8.4,
         "label": "UNCONFIRMED",
-        "price": 35.25,
-        "observed": "2026-12-17"
+        "price": 33.29,
+        "observed": "2026-12-18"
       },
       {
-        "name": "Alolan Vulpix VSTAR - 034/195",
-        "set": "Prize Pack Series Cards",
-        "change_pct": 6.0,
+        "name": "Typhlosion (Prime)",
+        "set": "HeartGold SoulSilver",
+        "change_pct": 4.5,
         "label": "UNCONFIRMED",
-        "price": 23.36,
-        "observed": "2026-12-17"
+        "price": 125.79,
+        "observed": "2026-12-18"
       },
       {
-        "name": "______'s Pikachu",
-        "set": "Celebrations: Classic Collection",
-        "change_pct": -5.1,
+        "name": "Blastoise - 14/100 (EX Crystal Guardians)",
+        "set": "Deck Exclusives",
+        "change_pct": -3.6,
         "label": "UNCONFIRMED",
-        "price": 24.42,
-        "observed": "2026-12-17"
+        "price": 57.41,
+        "observed": "2026-12-18"
       },
       {
-        "name": "Pikachu ex - 150/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -4.2,
+        "name": "Drowzee - 210/198",
+        "set": "SV01: Scarlet & Violet Base Set",
+        "change_pct": -3.6,
         "label": "UNCONFIRMED",
-        "price": 32.83,
-        "observed": "2026-12-17"
+        "price": 43.03,
+        "observed": "2026-12-18"
       }
     ],
     "calls_due": [],

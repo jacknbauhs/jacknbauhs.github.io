@@ -1,31 +1,31 @@
 {
  "kind": "market",
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-18",
- "pulled": "2026-12-19",
+ "as_of": "2026-12-19",
+ "pulled": "2026-12-20",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 11 to Dec 18.",
- "dek": "TCGplayer's market price for Bulbasaur (Pokemon Day 2026) rose 47.5% to $63.61 and Lugia fell 17.1% to $110.58 between Dec 11 and Dec 18. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 12 to Dec 19.",
+ "dek": "TCGplayer's market price for Bulbasaur (Pokemon Day 2026) rose 55.9% to $68.11 and Espeon ex - 108 (30th Celebration) fell 20.7% to $21.65 between Dec 12 and Dec 19. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Tuesday, Dec 22.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 11 to Dec 18, 2026, published Dec 19)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 12 to Dec 19, 2026, published Dec 20)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 11 to Dec 18",
-  "value": "+47.5%",
+  "title": "The biggest moves on the board's 7-day list, prices Dec 12 to Dec 19",
+  "value": "+55.9%",
   "note": "in 7 days · Bulbasaur (Pokemon Day 2026)"
  },
  "stats": [
   {
-   "value": "4 up · 1 down",
+   "value": "2 up · 3 down",
    "label": "of the 5 moves on this File, the biggest of the 20 on the board's 7-day list"
   },
   {
-   "value": "Dec 18",
+   "value": "Dec 19",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
@@ -37,15 +37,15 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 41.25,
+    "price": 40.79,
     "approx": false,
-    "date": "2026-12-11"
+    "date": "2026-12-12"
    },
    "last": {
-    "price": 63.61,
-    "date": "2026-12-18"
+    "price": 68.11,
+    "date": "2026-12-19"
    },
-   "change_pct": 47.5,
+   "change_pct": 55.9,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/678169"
@@ -59,7 +59,7 @@
    "prev": {
     "price": 24.83,
     "approx": false,
-    "date": "2026-12-11"
+    "date": "2026-12-12"
    },
    "last": {
     "price": 31.2,
@@ -71,67 +71,67 @@
    "link": "https://www.tcgplayer.com/product/129894"
   },
   {
-   "id": 86913,
-   "name": "Lugia EX (Team Plasma)",
-   "set": "Plasma Storm",
+   "id": 713258,
+   "name": "Espeon ex - 108 (30th Celebration)",
+   "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 126.09,
+    "price": 27.84,
     "approx": false,
-    "date": "2026-12-11"
+    "date": "2026-12-12"
    },
    "last": {
-    "price": 153.85,
-    "date": "2026-12-16"
+    "price": 21.65,
+    "date": "2026-12-19"
    },
-   "change_pct": 22.0,
+   "change_pct": -20.7,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/86913"
+   "link": "https://www.tcgplayer.com/product/713258"
   },
   {
-   "id": 477366,
-   "name": "Bellossom - 2004 (Chris Fulop)",
-   "set": "World Championship Decks",
-   "tier": "Raw · TCGplayer market price",
-   "window_label": "7d",
-   "prev": {
-    "price": 35.65,
-    "approx": false,
-    "date": "2026-12-11"
-   },
-   "last": {
-    "price": 41.81,
-    "date": "2026-12-16"
-   },
-   "change_pct": 17.3,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/477366"
-  },
-  {
-   "id": 714386,
-   "name": "Lugia",
-   "set": "ME: 30th Celebration Classic Collection",
+   "id": 86282,
+   "name": "Infernape LV.X - DP10",
+   "set": "Diamond and Pearl Promos",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 133.44,
+    "price": 253.33,
     "approx": false,
-    "date": "2026-12-11"
+    "date": "2026-12-12"
    },
    "last": {
-    "price": 110.58,
-    "date": "2026-12-18"
+    "price": 183.75,
+    "date": "2026-12-19"
+   },
+   "change_pct": -19.6,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/86282"
+  },
+  {
+   "id": 126562,
+   "name": "Garchomp EX - XY167",
+   "set": "XY Promos",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 44.11,
+    "approx": false,
+    "date": "2026-12-12"
+   },
+   "last": {
+    "price": 36.58,
+    "date": "2026-12-17"
    },
    "change_pct": -17.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/714386"
+   "link": "https://www.tcgplayer.com/product/126562"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 11 against the same over the 3 days ending Dec 18; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 rises and 10 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 19, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 12 against the same over the 3 days ending Dec 19; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 rises and 10 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 20, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -143,10 +143,10 @@
   "items": [
    {
     "card": "Bulbasaur (Pokemon Day 2026)",
-    "date": "2026-12-18",
-    "price": 63.61,
+    "date": "2026-12-19",
+    "price": 68.11,
     "label": "UNCONFIRMED",
-    "why": "+47.5% in 7 days; no sales checked in this window"
+    "why": "+55.9% in 7 days; no sales checked in this window"
    },
    {
     "card": "Mimikyu - SM29",
@@ -156,23 +156,23 @@
     "why": "+25.7% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Lugia EX (Team Plasma)",
-    "date": "2026-12-16",
-    "price": 153.85,
+    "card": "Espeon ex - 108 (30th Celebration)",
+    "date": "2026-12-19",
+    "price": 21.65,
     "label": "UNCONFIRMED",
-    "why": "+22.0% in 7 days; no sales checked in this window"
+    "why": "−20.7% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Bellossom - 2004 (Chris Fulop)",
-    "date": "2026-12-16",
-    "price": 41.81,
+    "card": "Infernape LV.X - DP10",
+    "date": "2026-12-19",
+    "price": 183.75,
     "label": "UNCONFIRMED",
-    "why": "+17.3% in 7 days; no sales checked in this window"
+    "why": "−19.6% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Lugia",
-    "date": "2026-12-18",
-    "price": 110.58,
+    "card": "Garchomp EX - XY167",
+    "date": "2026-12-17",
+    "price": 36.58,
     "label": "UNCONFIRMED",
     "why": "−17.1% in 7 days; no sales checked in this window"
    }

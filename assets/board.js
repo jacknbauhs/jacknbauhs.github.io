@@ -46,7 +46,7 @@
   var SLOTS = ["Tue story", "Thu market", "Sat build"];
   // A File Mission Control wrote from the nightly feed (file.json "selection"), between the hand-written ones. It is
   // labeled as such where a hand-written File shows its slot, and it doesn't count as the day's File.
-  var AUTO = "AUTO_SELECTED", AUTO_LABEL = "Mission Control, nightly";
+  var AUTO = "AUTO_SELECTED", AUTO_LABEL = "Astronaut Time, nightly";
   function isAuto(file) { return str(file && file.selection) === AUTO; }
   var FILE_DAYS = [2, 4, 6]; // The File runs Tue, Thu and Sat, Central time (0 is Sunday)
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -731,10 +731,10 @@
     head.innerHTML = "";
     head.appendChild(el("tr", {}, ["Card", words.head[0], words.head[1], "Change", "Label"].map(function (h) { return el("th", { scope: "col", text: h }); })));
     $("#file-sub").textContent = isAuto(file)
-      ? "Nightly from Mission Control between the hand-written Files (Tue · Thu · Sat) · TCGplayer market prices"
+      ? "Written nightly between the hand-written Files (Tue · Thu · Sat) · TCGplayer market prices"
       : "Tue · Thu · Sat · TCGplayer market prices";
     // Nothing in a market File need have a checked sale behind it, so the lede says what the labels mean instead.
-    $("#moving-lede").textContent = "The File, then the whole market from TCGplayer, each move labeled by the sales Mission Control checked: Unconfirmed when there were none.";
+    $("#moving-lede").textContent = "The File, then the whole market from TCGplayer, each move labeled by the sales we checked: Unconfirmed when there were none.";
     // Its flags are moves no checked sale backs yet, not sold records thrown out; the nightly feed below still is.
     var fLede = $("#flags-lede");
     if (fLede) fLede.textContent = "Sold lists are full of junk that bends every average. First, The File's moves that no checked sale backs yet; then what got thrown out across the market, and why.";

@@ -137,7 +137,7 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
     label = " ".join(x for x in (name, num) if x)
     title = f"{label} {printing + ' ' if printing else ''}price history · {set_} · Astronaut Time"
     desc = (f"{label}{' (' + printing + ')' if printing else ''} from {set_}: TCGplayer market price, "
-            f"7- and 30-day change and every stored price since Mission Control started tracking it.")
+            f"7- and 30-day change and every stored price since Astronaut Time started tracking it.")
     url = f"{SITE}/pokemon/{c['slug']}.html"
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{label} {set_}".strip(),
           "category": "Pokémon trading card", "url": url}
@@ -214,7 +214,7 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
 def search_page(cards: list, ch: dict) -> str:
     url = f"{SITE}/pokemon/"
     desc = ("Search Pokémon card prices: TCGplayer market price, 7- and 30-day change and release date for every "
-            "card Mission Control tracks, each with its full price history.")
+            "card Astronaut Time tracks, each with its full price history.")
     links = "\n".join(
         f'      <li><a href="/pokemon/{esc(c["slug"])}.html">{esc(display_name(c))} {esc(c.get("number") or "")}'
         f'{" · " + esc(c.get("printing")) if c.get("printing") else ""}</a> <span class="muted">{esc(c.get("set"))}</span></li>'

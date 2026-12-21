@@ -17,6 +17,7 @@
       $("px").textContent = C.money(f.price);
       $("conf").innerHTML = '<span class="conf conf-' + f.conf + '" title="' + CONF[f.conf][1] + '">' + CONF[f.conf][0] + '</span> <span class="s">' + CONF[f.conf][1] + "</span>";
       $("d1").innerHTML = C.chg(f.d1); $("d7").innerHTML = C.chg(f.d7); $("d30").innerHTML = C.chg(f.d30);
+      if (f.conf === "thin") { $("d30").classList.add("thin"); $("d30").title = "Thin price: this change may not be real"; }
       $("first").textContent = f.first ? C.fmtDay(f.first) : "—";
       C.mount(document.querySelector(".cp-main"), $("chart"), me.series, asOf, "all");
     }

@@ -31,6 +31,7 @@ INDEX = ROOT / "data/market/index.json"
 SETS = ROOT / "data/market/sets"
 OUT = ROOT / "index.html"
 
+THIN = ' thin" title="Thin price: this change may not be real'
 JUMP = 3.0             # one step this big (up or down) inside JUMP_DAYS marks a card thin
 JUMP_DAYS = 90
 STALE_DAYS = 14
@@ -38,7 +39,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21d"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21e"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -128,7 +129,7 @@ def row_html(i, r):
     return (f'<tr data-s="{E(r["s"])}"><td class="rank">{i}</td><td class="l"><div class="cn">{art(r)}<div>'
             f'<a class="t" href="/pokemon/{E(r["s"])}.html">{E(r["t"])}</a><span class="s">{E(r["set"])} · {E(r["n"])}</span></div></div></td>'
             f'<td class="n">{money(r["p"])}</td><td class="n hm">{chg(r["d1"])}</td><td class="n">{chg(r["d7"])}</td>'
-            f'<td class="n hm">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
+            f'<td class="n hm{THIN if r["c"] == "thin" else ""}">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
 
 
 def page(as_of: date, rows: list, og_v: str = "") -> str:

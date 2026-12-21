@@ -27,7 +27,7 @@
     if (Math.abs(v) < 0.05) return '<span class="flat">0.0%</span>';
     return '<span class="' + (v > 0 ? "up" : "down") + '">' + (v > 0 ? "▲ " : "▼ ") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%</span>";
   }
-  function spark(vals, w, h) {
+  function spark(vals, w, h, thin) {
     w = w || 96; h = h || 28;
     var pts = [];
     vals.forEach(function (v, i) { if (v != null) pts.push([i, v]); });
@@ -36,7 +36,7 @@
     var rng = (hi - lo) || 1, n = vals.length - 1;
     var d = pts.map(function (p, k) { return (k ? "L" : "M") + (p[0] / n * w).toFixed(1) + "," + (h - 2 - (p[1] - lo) / rng * (h - 4)).toFixed(1); }).join(" ");
     var a = pts[0][1], b = pts[pts.length - 1][1];
-    return '<svg class="spark ' + (b > a ? "up" : b < a ? "down" : "flat") + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
+    return '<svg class="spark ' + (b > a ? "up" : b < a ? "down" : "flat") + (thin ? " thin" : "") + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   function conf(c) { return '<span class="conf conf-' + c + '" title="' + CONF[c][1] + '" aria-label="' + CONF[c][1] + '">' + CONF[c][0] + "</span>"; }
   function thumb(r, big) {
@@ -80,12 +80,13 @@
     return '<tr data-s="' + esc(r.s) + '"><td class="rank">' + (i + 1) + '</td><td class="l"><div class="cn">' + thumb(r) +
       '<div><a class="t" href="/pokemon/' + esc(r.s) + '.html">' + esc(r.t) + '</a><span class="s">' + esc(r.set) + " · " + esc(r.n) + "</span></div></div></td>" +
       '<td class="n">' + money(r.p) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
-      '</td><td class="hm sp">' + spark(r.k) + '</td><td class="cf">' + conf(r.c) + "</td></tr>";
+      '</td><td class="hm sp' + (isThin(r) ? ' thin" title="Thin price: this line may not be real' : "") + '">' + spark(r.k, 96, 28, isThin(r)) + '</td><td class="cf">' + conf(r.c) + "</td></tr>";
   }
+  function isThin(r) { return r.c === "thin" || r.c === "check"; }
   function cardHtml(r) {
     return '<div class="gc" data-s="' + esc(r.s) + '"><span class="art"><img src="' + esc(r.i.replace("_200w", "_400w")) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="ch">' + chg(r.d7) + "</span>" + conf(r.c) + '</span><div class="info"><div class="t">' + esc(r.t) + '</div><div class="s">' + esc(r.set) +
-      '</div><div class="row"><span class="p">' + money(r.p) + "</span>" + spark(r.k, 64, 20) + "</div></div></div>";
+      '</div><div class="row"><span class="p">' + money(r.p) + "</span>" + spark(r.k, 64, 20, isThin(r)) + "</div></div></div>";
   }
   function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : null; }
   /* Sets: a treemap. Area is the set's tracked value (the sum of its cards' prices on the board), colour its median

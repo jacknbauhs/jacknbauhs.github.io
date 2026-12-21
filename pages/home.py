@@ -46,6 +46,10 @@ MIN_HISTORY = 45       # days; a shorter series is thin
 STALE_DAYS = 7
 CHECK_RATIO = 0.9      # a 1st Edition under this share of a cheaper printing's price is marked `check`
 LOW_RATIO = 5.0        # ...and so is a card whose cheapest TCGplayer listing (`low`) is at least this many times its price
+# ...or whose price is at least LOW_RATIO times its cheapest listing, when the price is at
+# least LOW_MIN dollars. `low` counts damaged copies too, so the cut stays at 5x: at 4x it
+# mostly catches a beat-up copy listed cheap (measured on the 2026-12-20 board, from $5: 2 at 5x, 6 at 4x).
+LOW_MIN = 5.0
 SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
@@ -78,8 +82,8 @@ def edition_tier(c) -> int:
 
 def mismatched(cards) -> set:
     """Slugs whose price looks mismatched (see `check` above): under 90% of a printing that
-    should be cheaper, or 5x or more under the cheapest TCGplayer listing. Indexes
-    without `low` only get the first test."""
+    should be cheaper, or 5x or more away from the cheapest TCGplayer listing either way
+    (above it only from $5). Indexes without `low` only get the first test."""
     fam = {}
     for c in cards:
         key = (re.sub(r" \(Shadowless\)$", "", c["set"]), c.get("number") or "", c.get("title") or c["name"])
@@ -87,7 +91,8 @@ def mismatched(cards) -> set:
     out = set()
     for cs in fam.values():
         for c in cs:
-            if c.get("price") and c.get("low") and c["low"] >= LOW_RATIO * c["price"]:
+            if c.get("price") and c.get("low") and (c["low"] >= LOW_RATIO * c["price"]
+                                                    or (c["price"] >= LOW_MIN and c["price"] >= LOW_RATIO * c["low"])):
                 out.add(c["slug"])
             if c.get("price") and any(edition_tier(x) < edition_tier(c) and x.get("price") and c["price"] < CHECK_RATIO * x["price"] for x in cs):
                 out.add(c["slug"])

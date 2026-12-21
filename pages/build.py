@@ -58,7 +58,7 @@ def chrome() -> dict:
              "footer": block(r'<footer class="site-footer">.*?</footer>')}
     for k, v in parts.items():
         v = re.sub(r'href="\./"', 'href="/"', v)
-        v = re.sub(r'href="\./#', 'href="/#', v)
+        v = re.sub(r'href="\./#', 'href="/research.html#', v)
         v = re.sub(r'href="(assets/|how\.html|calls\.html|card\.html)', r'href="/\1', v)
         v = v.replace(' aria-current="page"', "")
         parts[k] = v
@@ -71,7 +71,7 @@ MC_BAR = """<div class="mc-bar">
     <strong>MISSION CONTROL</strong><span class="muted" style="font-size:13px">by Astronaut Time</span>
   </div>
   <nav class="mc-nav" aria-label="Mission Control">
-    <a href="/#today">Today</a><a href="/#moving">Market</a><a href="/pokemon/" class="is-active">Cards</a><a href="/#flags">Flags</a><a href="/#rip-ev">Rip EV</a><a href="/#calls">Calls</a><a href="/#drops">Drops</a>
+    <a href="/research.html#today">Today</a><a href="/">Market</a><a href="/pokemon/" class="is-active">Cards</a><a href="/research.html#flags">Flags</a><a href="/research.html#rip-ev">Rip EV</a><a href="/research.html#calls">Calls</a><a href="/research.html#drops">Drops</a>
   </nav>
   <span class="status" id="status"></span>
 </div>"""

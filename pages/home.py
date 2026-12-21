@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""The homepage: index.html, written from the market data so the first paint already carries today's prices.
+
+Reads data/market/index.json and data/market/sets/*.json (Mission Control's board_publish job writes both every
+night) and writes index.html: top bar, ticker, three tiles, chips, and the market table with its first rows as plain
+HTML. Every card's row is also embedded as JSON, so assets/home.js sorts, filters, searches and opens the side panel
+without another request. The panel fetches the card's set file for the full history.
+
+Confidence, per card (shown as an icon, explained on how.html#confidence):
+  ok      TCGplayer's market price, changed in the last 14 days
+  thin    one step of 3x or more, up or down, inside 90 days: one odd sale or a mismatched listing moved it.
+          Thin cards keep their price but never feed the ticker, the tiles or the Movers tab.
+  stale   no price change in over 14 days (or Mission Control marked it stale)
+
+Run:  python pages/home.py            (writes index.html when it changed; prints what it did)
+      python pages/home.py --check    (exit 1 when index.html would change; writes nothing)
+.github/workflows/render.yml runs it after every data push.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import statistics
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "data/market/index.json"
+SETS = ROOT / "data/market/sets"
+OUT = ROOT / "index.html"
+
+JUMP = 3.0             # one step this big (up or down) inside JUMP_DAYS marks a card thin
+JUMP_DAYS = 90
+STALE_DAYS = 14
+SPARK_DAYS = 30
+MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
+FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
+VINTAGE_TO, MODERN_FROM = 2003, 2017
+ASSET_V = "2026-12-21"  # bump when assets/home.css or assets/home.js change
+
+E = html.escape
+
+
+def price_on(pts, day):
+    """The last stored price on or before `day` (the data keeps a point only when the price changed)."""
+    out = None
+    for d, p in pts:
+        if d > day:
+            break
+        out = p
+    return out
+
+
+def pct(a, b):
+    return round((a / b - 1) * 100, 1) if a and b else None
+
+
+def build_rows(idx: dict, series: dict) -> tuple[date, list]:
+    as_of = date.fromisoformat(idx["as_of"])
+    rows = []
+    for c in idx.get("cards") or []:
+        pts = series.get(c["slug"], [])
+        start = as_of - timedelta(days=JUMP_DAYS)
+        steps = [p for d, p in pts if d >= start]
+        before = price_on(pts, start)
+        if before is not None:
+            steps.insert(0, before)
+        thin = any(max(a, b) / min(a, b) >= JUMP for a, b in zip(steps, steps[1:]) if a and b)
+        stale = bool(c.get("stale")) or (as_of - date.fromisoformat(c["price_date"])).days > STALE_DAYS
+        year = int(str(c.get("released") or "0")[:4] or 0)
+        spark = [price_on(pts, as_of - timedelta(days=i)) for i in range(SPARK_DAYS - 1, -1, -1)]
+        rows.append({
+            "s": c["slug"], "t": c.get("title") or c["name"], "set": c["set"], "ss": c.get("set_slug") or "",
+            "n": c.get("number") or "", "pr": c.get("printing") or "", "y": year,
+            "p": c["price"], "d1": pct(price_on(pts, as_of), price_on(pts, as_of - timedelta(days=1))),
+            "d7": c.get("ch7"), "d30": c.get("ch30"),
+            "c": "thin" if thin else ("stale" if stale else "ok"),
+            "e": "v" if 0 < year <= VINTAGE_TO else ("m" if year >= MODERN_FROM else ""),
+            "promo": 1 if "promo" in f'{c.get("rarity") or ""} {c["set"]}'.lower() else 0,
+            "i": c.get("image") or "", "tcg": c.get("tcgplayer") or "",
+            "k": [None if v is None else float(f"{v:.4g}") for v in spark],
+        })
+    rows.sort(key=lambda r: -r["p"])
+    return as_of, rows
+
+
+def money(v):
+    if v is None:
+        return "—"
+    return f"${v:,.0f}" if v >= 1000 else f"${v:,.2f}"
+
+
+def chg(v):
+    if v is None:
+        return '<span class="na">—</span>'
+    if abs(v) < 0.05:
+        return '<span class="flat">0.0%</span>'
+    return f'<span class="{"up" if v > 0 else "down"}">{"▲" if v > 0 else "▼"} {abs(v):,.1f}%</span>'
+
+
+def spark(vals, w=96, h=28):
+    pts = [(i, v) for i, v in enumerate(vals) if v is not None]
+    if len(pts) < 2:
+        return f'<svg class="spark" width="{w}" height="{h}" aria-hidden="true"><line x1="0" y1="{h / 2}" x2="{w}" y2="{h / 2}" class="nodata"/></svg>'
+    lo, hi = min(v for _, v in pts), max(v for _, v in pts)
+    rng, n = (hi - lo) or 1, len(vals) - 1
+    d = " ".join(f"{'M' if k == 0 else 'L'}{i / n * w:.1f},{h - 2 - (v - lo) / rng * (h - 4):.1f}" for k, (i, v) in enumerate(pts))
+    tone = "up" if pts[-1][1] > pts[0][1] else ("down" if pts[-1][1] < pts[0][1] else "flat")
+    return f'<svg class="spark {tone}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="{d}"/></svg>'
+
+
+CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: price jumped 3x in one step"),
+        "stale": ("◷", "Stale: unchanged 2+ weeks")}
+
+
+def conf(c):
+    icon, tip = CONF[c]
+    return f'<span class="conf conf-{c}" title="{tip}" aria-label="{tip}">{icon}</span>'
+
+
+def art(r, cls="thumb"):
+    return f'<span class="{cls}"><img src="{E(r["i"])}" alt="" loading="lazy" decoding="async" width="28" height="39"></span>'
+
+
+def row_html(i, r):
+    return (f'<tr data-s="{E(r["s"])}"><td class="rank">{i}</td><td class="l"><div class="cn">{art(r)}<div>'
+            f'<a class="t" href="/pokemon/{E(r["s"])}.html">{E(r["t"])}</a><span class="s">{E(r["set"])} · {E(r["n"])}</span></div></div></td>'
+            f'<td class="n">{money(r["p"])}</td><td class="n hm">{chg(r["d1"])}</td><td class="n">{chg(r["d7"])}</td>'
+            f'<td class="n hm">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
+
+
+def page(as_of: date, rows: list, og_v: str = "") -> str:
+    clean = [r for r in rows if r["c"] == "ok" and r["p"] >= MOVER_MIN_PRICE and r["d7"] is not None]
+    gainer = max(clean, key=lambda r: r["d7"], default=None)
+    loser = min(clean, key=lambda r: r["d7"], default=None)
+    by_set = {}
+    for r in rows:
+        if r["c"] == "ok" and r["d7"] is not None:
+            by_set.setdefault(r["set"], []).append(r)
+    hot = max(((s, rs) for s, rs in by_set.items() if len(rs) >= 4),
+              key=lambda t: statistics.median(r["d7"] for r in t[1]), default=None)
+    ticker = sorted(clean, key=lambda r: -abs(r["d7"]))[:16]
+
+    def tile(lbl, r, change, sp, name, href):
+        if r is None:
+            return f'<div class="tile"><div class="body"><div class="lbl">{lbl}</div><div class="big">—</div></div></div>'
+        return (f'<a class="tile" href="{href}">{art(r)}<div class="body"><div class="lbl">{lbl}</div>'
+                f'<div class="tt">{E(name)}</div><div class="big">{chg(change)}</div></div>{sp}</a>')
+
+    tiles = [tile("Top gainer · 7d", gainer, gainer and gainer["d7"], gainer and spark(gainer["k"], 90, 40), gainer and gainer["t"],
+                  gainer and f'#card={gainer["s"]}'),
+             tile("Top loser · 7d", loser, loser and loser["d7"], loser and spark(loser["k"], 90, 40), loser and loser["t"],
+                  loser and f'#card={loser["s"]}')]
+    if hot:
+        name, rs = hot
+        base = [[r["k"][i] / r["k"][-1] for r in rs if r["k"][i] and r["k"][-1]] for i in range(SPARK_DAYS)]
+        idx_line = [statistics.median(v) if v else None for v in base]
+        top = max(rs, key=lambda r: r["p"])
+        tiles.append(tile("Hottest set · 7d", top, statistics.median(r["d7"] for r in rs), spark(idx_line, 90, 40), name,
+                          f'#set={E(rs[0]["ss"])}'))
+    else:
+        tiles.append(tile("Hottest set · 7d", None, None, "", "", ""))
+    tick = "".join(f'<a class="tick" href="#card={E(r["s"])}">{art(r)}<span class="nm">{E(r["t"])}</span>'
+                   f'<span class="num">{money(r["p"])}</span>{chg(r["d7"])}</a>' for r in ticker)
+    sets = sorted({(r["set"], r["ss"]) for r in rows})
+    set_opts = "".join(f'<option value="{E(ss)}">{E(s)}</option>' for s, ss in sets)
+    first = "".join(row_html(i, r) for i, r in enumerate(rows[:FIRST_ROWS], 1))
+    data = json.dumps({"as_of": as_of.isoformat(), "rows": rows}, separators=(",", ":")).replace("</", "<\\/")
+    as_of_label = f"{as_of:%b} {as_of.day}, {as_of.year}"
+    n = len(rows)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control · Pokémon card market</title>
+<meta name="description" content="Pokémon card prices: {n} cards, 7 and 30 day moves, charts. TCGplayer market prices as of {as_of_label}.">
+<meta property="og:title" content="Mission Control · Astronaut Time">
+<meta property="og:description" content="Pokémon card prices, every day.">
+<meta property="og:url" content="https://board.jacknbauhs.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Astronaut Time">
+<meta property="og:image" content="https://board.jacknbauhs.com/assets/og.png?v={og_v or as_of}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mission Control by Astronaut Time: Pokémon card prices.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mission Control · Astronaut Time">
+<meta name="twitter:description" content="Pokémon card prices, every day.">
+<meta name="twitter:image" content="https://board.jacknbauhs.com/assets/og.png?v={og_v or as_of}">
+<meta name="theme-color" content="#0B0A14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com">
+<link rel="stylesheet" href="assets/home.css?v={ASSET_V}">
+</head>
+<body data-tab="market">
+<header class="top">
+  <a class="brand" href="/" aria-label="Mission Control home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="none" stroke="#C4B5FD" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#8B5CF6" stroke-width="1.6" transform="rotate(-20 16 16)"/></svg><span>MISSION CONTROL</span></a>
+  <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search {n} cards" autocomplete="off" aria-label="Search cards"><kbd>/</kbd></label>
+  <nav class="tabs" aria-label="Views"><a href="#" data-tab="market" class="on">Market</a><a href="#sets" data-tab="sets">Sets</a><a href="#movers" data-tab="movers">Movers</a><a href="research.html#rip-ev">Rip EV</a></nav>
+</header>
+<div class="ticker" aria-label="Biggest 7 day moves"><div class="track">{tick}{tick.replace('class="tick"', 'class="tick" aria-hidden="true" tabindex="-1"')}</div></div>
+<section class="tiles">{"".join(tiles)}</section>
+<div class="bar">
+  <div class="chips" role="group" aria-label="Filter"><button class="chip on" data-f="all">All</button><button class="chip" data-f="v">Vintage</button><button class="chip" data-f="m">Modern</button><button class="chip" data-f="promo">Promos</button><button class="chip" data-f="lt50">Under $50</button><button class="chip" data-f="gt100">$100+</button>
+  <select id="set" aria-label="Set"><option value="">All sets</option>{set_opts}</select></div>
+  <span class="count num" id="count">{n}</span>
+  <div class="view" role="group" aria-label="Layout"><button data-v="table" class="on" title="Table">▤</button><button data-v="grid" title="Grid">▦</button></div>
+</div>
+<main id="main">
+<table class="mkt" id="tbl">
+<thead><tr><th class="rank" data-k="rank">#</th><th class="l" data-k="t">Card</th><th data-k="p" class="sorted desc" title="TCGplayer market price">Price</th><th class="hm" data-k="d1">24h</th><th data-k="d7">7d</th><th class="hm" data-k="d30">30d</th><th class="hm sp">30 days</th><th class="cf" data-k="c" title="Confidence"><a href="how.html#confidence" aria-label="Confidence">◎</a></th></tr></thead>
+<tbody id="rows">{first}</tbody>
+</table>
+<div class="grid" id="grid" hidden></div>
+<div class="setview" id="setview" hidden></div>
+<p class="empty" id="empty" hidden>No cards</p>
+<button class="more" id="more" hidden>Show more</button>
+</main>
+<aside class="panel" id="panel" aria-hidden="true" aria-label="Card"><div class="panel-in" id="panel-in"></div></aside>
+<div class="scrim" id="scrim" hidden></div>
+<footer class="foot">
+  <span class="num">Prices as of {as_of_label}</span>
+  <nav><a href="research.html">Research</a><a href="how.html">How we price</a><a href="/pokemon/">All cards</a><a href="https://www.jacknbauhs.com/astronauttime">Astronaut Time</a></nav>
+  <span>Not financial advice</span>
+</footer>
+<script id="mkt-data" type="application/json">{data}</script>
+<script src="assets/home.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Write index.html from the market data.")
+    ap.add_argument("--check", action="store_true", help="exit 1 when index.html would change; write nothing")
+    args = ap.parse_args()
+    if not INDEX.exists():
+        print("no data/market/index.json; index.html left alone")
+        return 0
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    series = {}
+    for f in SETS.glob("*.json"):
+        for slug, v in (json.loads(f.read_text(encoding="utf-8")).get("cards") or {}).items():
+            series[slug] = [(date.fromisoformat(d), p) for d, p in v.get("series") or []]
+    as_of, rows = build_rows(idx, series)
+    meta = ROOT / "data/meta.json"
+    og_v = str(json.loads(meta.read_text(encoding="utf-8")).get("generated_at") or "")[:10] if meta.exists() else ""
+    text = page(as_of, rows, og_v)
+    old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    if text == old:
+        print("index.html unchanged")
+        return 0
+    if args.check:
+        print("index.html would change")
+        return 1
+    OUT.write_text(text, encoding="utf-8")
+    thin = sum(r["c"] == "thin" for r in rows)
+    print(f"index.html written: {len(rows)} cards as of {as_of}, {thin} thin, {sum(r['c'] == 'stale' for r in rows)} stale")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

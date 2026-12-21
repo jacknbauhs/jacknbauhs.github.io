@@ -1115,14 +1115,13 @@ class Kit:
             stat = {"name": f"{row['name']} {row['tier']}", "pct": pct(row.get("change_pct")),
                     "pct_class": "up" if (row.get("change_pct") or 0) >= 0 else "down",
                     "line2": f"{row.get('window_label', '')}. {row.get('sales')} sold records, {row.get('flagged')} kept out."}
-        # Beside a market File's stat (moves with no checked sale, some of them maybe real), "fake sales taken out" would
-        # call those moves fake, so a market File gets a headline that only says what the labels do.
+        # No headline claims fake sales are taken out (retired 2026-12-21): the sale checks reach a few cards only.
         if is_market(f):
             headline = "The card market, every move labeled by the sales behind it."
             lede = "Market moves with their sale labels, dated calls, release dates. Every number carries its source and its date."
         else:
-            headline = "The card market, with the fake sales taken out."
-            lede = "Sales checked one by one, dated calls, release dates. Every number carries its source and its date."
+            headline = "The card market, every number dated and sourced."
+            lede = "Prices, dated calls, release dates. Every number carries its source and its date."
         self.page("og.html", "og-board", {
             "frame_class": "og", "kicker": "Mission Control", "tag": f"Updated {fmt_date(updated)}",
             "headline": headline, "lede": lede, "stat": stat,

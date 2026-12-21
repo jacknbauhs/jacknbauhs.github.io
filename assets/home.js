@@ -79,7 +79,7 @@
   function rowHtml(r, i) {
     return '<tr data-s="' + esc(r.s) + '"><td class="rank">' + (i + 1) + '</td><td class="l"><div class="cn">' + thumb(r) +
       '<div><a class="t" href="/pokemon/' + esc(r.s) + '.html">' + esc(r.t) + '</a><span class="s">' + esc(r.set) + " · " + esc(r.n) + "</span></div></div></td>" +
-      '<td class="n">' + money(r.p) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
+      '<td class="n pr">' + money(r.p) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
       '</td><td class="hm sp' + (isThin(r) ? ' thin" title="Thin price: this line may not be real' : "") + '">' + spark(r.k, 96, 28, isThin(r)) + '</td><td class="cf">' + conf(r.c) + "</td></tr>";
   }
   function isThin(r) { return r.c === "thin" || r.c === "check"; }

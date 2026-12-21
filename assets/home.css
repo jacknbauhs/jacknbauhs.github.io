@@ -13,6 +13,7 @@ body{background:var(--bg);color:var(--text);font:14px/1.35 Geist,system-ui,-appl
 a{color:inherit;text-decoration:none}
 button,select,input{font:inherit;color:inherit}
 .num,td.n,.tick .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.pr{font-size:16.5px;font-weight:600;color:var(--text)}
 .thin .up,.thin .down{color:var(--muted)}.thin{cursor:help}
 .up{color:var(--up)}.down{color:var(--down)}.flat,.na{color:var(--muted)}
 
@@ -120,7 +121,7 @@ color:var(--text-2);font-weight:600;cursor:pointer}
 .gc .t{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc .s{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.gc .p{font:600 15px var(--mono)}
+.gc .p{font:600 17.5px var(--mono)}
 
 /* sets view: the heatmap */
 .setview{position:relative;margin-bottom:44px}
@@ -144,7 +145,7 @@ transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;box-sh
 .ph .art img{width:100%;height:100%;object-fit:cover;display:block}
 .ph h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;letter-spacing:.01em}
 .ph .s{color:var(--muted);font-size:12.5px;margin-top:2px}
-.ph .px{font:600 28px var(--mono);margin-top:10px}
+.ph .px{font:600 34px var(--mono);margin-top:10px}
 .x{margin-left:auto;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;color:var(--muted)}
 .x:hover{color:var(--text)}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
@@ -169,7 +170,7 @@ font:12px var(--mono);white-space:nowrap;transform:translateX(-50%)}
 .rel h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
 .rel .r{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .rel .r .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15.5px}
-.rel .r .num{font-size:12.5px}
+.rel .r .num{font-size:14.5px}
 
 /* footer */
 .foot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px 24px;color:var(--muted);
@@ -207,7 +208,7 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
 .cp h1{font-family:var(--display);font-weight:400;font-size:62px;line-height:1;letter-spacing:.01em}.cp h1 .num{color:var(--muted);font-size:18px;font-weight:500}
 .cp-meta{color:var(--muted);margin-top:4px}
 .cp-px{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
-.cp-px #px{font:600 36px var(--mono)}
+.cp-px #px{font:600 46px var(--mono)}
 .cp-px .s{color:var(--muted);font-size:12.5px}
 .kv.kv4{grid-template-columns:repeat(4,1fr)}
 .cp .chart{min-height:180px}
@@ -217,7 +218,7 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
  .cp{padding:12px 12px 6px}
  .cp-top{grid-template-columns:1fr;gap:16px}
  .cp-art{width:62%;margin:0 auto}
- .cp h1{font-size:48px}.cp-px #px{font-size:30px}
+ .cp h1{font-size:48px}.cp-px #px{font-size:38px}
  .kv.kv4{grid-template-columns:repeat(2,1fr)}
  .cp-rel .grid{grid-template-columns:repeat(2,1fr);padding:0}
 }

@@ -36,7 +36,7 @@ OUT = ROOT / "pokemon"
 OG = f"{SITE}/assets/og.png"
 STATIC_PAGES = ("", "how.html", "calls.html", "pokemon/")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,160}$")
-ASSET_V = "2026-12-22t"
+ASSET_V = "2026-12-22u"
 
 
 def esc(s) -> str:
@@ -116,13 +116,15 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-APP_V = "2026-12-22t"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+APP_V = "2026-12-22u"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
 ON = ' class="on"'
 
 
 def app_top() -> str:
     """The app's top bar on a card page: logo, a search that hands off to the homepage, the tabs."""
-    return ('<header class="top"><a class="brand" href="/" aria-label="Astronaut Time home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>ASTRONAUT TIME</span></a>'
+    # The jacknbauhs.com menu, as on the homepage (pages/home.py); keep the two in step.
+    return ('<header class="site"><a class="site-mark" href="https://www.jacknbauhs.com/">JACK BAUHS</a><nav class="site-links" aria-label="Site"><a href="https://www.jacknbauhs.com/">About</a><a href="https://www.jacknbauhs.com/astronauttime">Astronaut Time</a><a href="/" class="on">Card Market</a><a href="https://www.jacknbauhs.com/filmanddirecting">Film &amp; Directing</a><a href="https://www.jacknbauhs.com/salesandstrategy">Sales &amp; Strategy</a><a href="https://www.jacknbauhs.com/contact">Contact</a></nav></header>'
+            '<header class="top"><a class="brand" href="/" aria-label="Astronaut Time home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>ASTRONAUT TIME</span></a>'
             '<form class="search" action="/" method="get" role="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" '
             'fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
             '<input name="q" type="search" placeholder="Search cards" autocomplete="off" aria-label="Search cards"></form>'

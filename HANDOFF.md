@@ -1,6 +1,6 @@
 # HANDOFF: the board homepage rebuild (board.jacknbauhs.com)
 
-Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** Phase 2 (the card panel) is approved (2026-12-21). **Phase 3 (the Sets heatmap) is built and tested, and it's waiting for Jack's OK. Merging and deploying wait for his word.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** Phase 2 (the card panel) is approved (2026-12-21). Phase 3 (the Sets heatmap) is approved (2026-12-21). **All three phases are approved. Merging into `main`, which is the deploy, waits for Jack's word.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
 
 ## Phase 1: the homepage
 

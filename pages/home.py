@@ -45,11 +45,12 @@ BIG_30D = 100.0        # a 30-day change this big (in %, up or down) marks a car
 MIN_HISTORY = 45       # days; a shorter series is thin
 STALE_DAYS = 7
 CHECK_RATIO = 0.9      # a 1st Edition under this share of a cheaper printing's price is marked `check`
+LOW_RATIO = 5.0        # ...and so is a card whose cheapest TCGplayer listing (`low`) is at least this many times its price
 SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22q"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22r"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -76,7 +77,9 @@ def edition_tier(c) -> int:
 
 
 def mismatched(cards) -> set:
-    """Slugs whose price sits under 90% of a printing that should be cheaper (see `check` above)."""
+    """Slugs whose price looks mismatched (see `check` above): under 90% of a printing that
+    should be cheaper, or 5x or more under the cheapest TCGplayer listing. Indexes
+    without `low` only get the first test."""
     fam = {}
     for c in cards:
         key = (re.sub(r" \(Shadowless\)$", "", c["set"]), c.get("number") or "", c.get("title") or c["name"])
@@ -84,6 +87,8 @@ def mismatched(cards) -> set:
     out = set()
     for cs in fam.values():
         for c in cs:
+            if c.get("price") and c.get("low") and c["low"] >= LOW_RATIO * c["price"]:
+                out.add(c["slug"])
             if c.get("price") and any(edition_tier(x) < edition_tier(c) and x.get("price") and c["price"] < CHECK_RATIO * x["price"] for x in cs):
                 out.add(c["slug"])
     return out
@@ -149,7 +154,7 @@ def spark(vals, w=96, h=28, thin=False):
 
 CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: odd jumps or short history"),
         "stale": ("◷", "Stale: unchanged 7+ days"),
-        "check": ("?", "Check: under a cheaper printing")}
+        "check": ("?", "Check: price looks mismatched")}
 
 
 def conf(c):

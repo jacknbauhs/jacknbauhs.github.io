@@ -13,7 +13,7 @@
   ROWS.forEach(function (r, i) { r.rank = i + 1; BY[r.s] = r; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { tab: "market", f: "all", set: "", q: "", k: "p", dir: -1, view: store.get("mc.view") === "grid" ? "grid" : "table", limit: 100 };
-  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"], check: ["?", "Check: under a cheaper printing"] };
+  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"], check: ["?", "Check: price looks mismatched"] };
   var setCache = {};
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

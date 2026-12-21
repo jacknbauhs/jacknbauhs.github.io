@@ -70,7 +70,7 @@ MC_BAR = """<div class="mc-bar">
     <img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt="">
     <strong>ASTRONAUT TIME</strong><span class="muted" style="font-size:13px">Pokémon card market</span>
   </div>
-  <nav class="mc-nav" aria-label="Mission Control">
+  <nav class="mc-nav" aria-label="Astronaut Time">
     <a href="/research.html#today">Today</a><a href="/">Market</a><a href="/pokemon/" class="is-active">Cards</a><a href="/research.html#flags">Flags</a><a href="/research.html#rip-ev">Rip EV</a><a href="/research.html#calls">Calls</a><a href="/research.html#drops">Drops</a>
   </nav>
   <span class="status" id="status"></span>

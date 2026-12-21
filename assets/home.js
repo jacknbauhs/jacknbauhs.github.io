@@ -127,7 +127,7 @@
   }
   function heatColor(v) {
     if (v == null) return "var(--surface)";
-    if (Math.abs(v) < 0.05) return "#1C1938";
+    if (Math.abs(v) < 0.05) return "#1C1F4A";
     var t = Math.min(Math.abs(v) / 10, 1), a = (0.14 + 0.62 * t).toFixed(2);
     return v > 0 ? "rgba(52,211,153," + a + ")" : "rgba(248,113,113," + a + ")";
   }

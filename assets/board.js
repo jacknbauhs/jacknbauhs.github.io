@@ -15,9 +15,9 @@
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var SVGNS = "http://www.w3.org/2000/svg";
   var COLORS = {
-    text: "#ECEAF6", muted: "#9A96B8", grid: "rgba(236,234,246,0.08)", accent: "#A78BFA",
-    accentText: "#C4B5FD", flag: "#F472B6", flagText: "#F9A8D4", warn: "#FBBF24", neutral: "#9A96B8",
-    sealed: "#C98500", ev: "#8B5CF6", rip: "#34D399", surface: "#14122A", up: "#34D399", down: "#F87171"
+    text: "#FDEDD2", muted: "#A69C8E", grid: "rgba(253,237,210,0.08)", accent: "#9B6AD6",
+    accentText: "#DEAF6D", flag: "#F472B6", flagText: "#F9A8D4", warn: "#FBBF24", neutral: "#A69C8E",
+    sealed: "#C98500", ev: "#9B6AD6", rip: "#34D399", surface: "#14163A", up: "#34D399", down: "#F87171"
   };
   // Sale Integrity labels, in the order the legend shows them.
   var LABELS = {
@@ -284,7 +284,7 @@
     card.sales.forEach(function (s) {
       var cx = x(s.date), off = s.price < yMin, cy = off ? floorY : y(s.price);
       var color = s.label === "DATA_ERROR" ? COLORS.flag : s.label === "RELIST" ? COLORS.warn : s.label === "DUPLICATE" ? COLORS.neutral : COLORS.text;
-      var dot = svg("circle", { cx: cx, cy: cy, r: s.label === "ORGANIC" ? 4.5 : 6, fill: s.label === "ORGANIC" ? "#0B0A14" : color, stroke: color, "stroke-width": 2 });
+      var dot = svg("circle", { cx: cx, cy: cy, r: s.label === "ORGANIC" ? 4.5 : 6, fill: s.label === "ORGANIC" ? "#07081D" : color, stroke: color, "stroke-width": 2 });
       var title = svg("title", {}); title.textContent = fmtDate(s.date) + ": " + money(s.price) + (s.why ? " · " + s.why : "");
       dot.appendChild(title); root.appendChild(dot);
       if (off) {

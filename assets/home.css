@@ -103,7 +103,7 @@ text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-spac
 .spark.up path{stroke:var(--up)}.spark.down path{stroke:var(--down)}.spark.flat path{stroke:var(--muted)}
 .spark.thin path{stroke:var(--muted)}
 .spark .nodata{stroke:var(--line);stroke-dasharray:2 3}
-.conf{font-size:11px;cursor:help}.conf-ok{color:var(--muted)}.conf-thin,.conf-check{color:var(--warn)}.conf-check{font-weight:700}.conf-stale{color:var(--muted);opacity:.65}
+.conf{font-size:11px;cursor:help}.conf-ok{color:var(--muted)}.conf-thin,.conf-check{color:var(--warn)}.conf-check{font-weight:700}.conf-stale{color:var(--muted);opacity:.65}.conf-held{color:var(--warn)}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 .more{display:block;margin:16px auto;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
 color:var(--text-2);font-weight:600;cursor:pointer}

@@ -96,7 +96,7 @@ text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-spac
 .mkt tbody tr:hover,.mkt tbody tr.sel{background:var(--surface)}
 .mkt th.cf,.mkt td.cf{text-align:center;width:36px}
 .mkt th.sp,.mkt td.sp{width:112px}
-.rank{color:var(--muted);font-family:var(--mono);font-size:12px;width:36px}
+.rank{color:var(--muted);font-family:var(--mono);font-size:15.5px;font-weight:500;width:44px}
 .cn{display:flex;align-items:center;gap:10px}
 .cn .t{display:block;font-weight:600;font-size:16px;line-height:1.25}.cn .t:hover{color:var(--accent-text)}
 .cn .s{display:block;color:var(--muted);font-size:14.5px}

@@ -12,7 +12,9 @@ Confidence, per card (shown as an icon, explained on how.html#confidence):
           a 30-day change of 100% or more, up or down; under 45 days of history. One odd sale, a
           mismatched listing or a short series can move these, so the change may not be real.
   stale   no price change in over 7 days (or Mission Control marked it stale)
-  Thin and stale cards keep their price but never feed the ticker, the tiles or the Movers tab.
+  check   the price looks like a mismatched listing: a 1st Edition printing priced under 90% of a later
+          printing of the same card (Unlimited, or Shadowless for Base Set), which the market never does
+  Check, thin and stale cards keep their price but never feed the ticker, the tiles or the Movers tab.
 
 Run:  python pages/home.py            (writes index.html when it changed; prints what it did)
       python pages/home.py --check    (exit 1 when index.html would change; writes nothing)
@@ -23,6 +25,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import statistics
 import sys
 from datetime import date, timedelta
@@ -40,11 +43,12 @@ SWING = 0.5            # two or more steps of 50% or more inside JUMP_DAYS mark 
 BIG_30D = 100.0        # a 30-day change this big (in %, up or down) marks a card thin
 MIN_HISTORY = 45       # days; a shorter series is thin
 STALE_DAYS = 7
+CHECK_RATIO = 0.9      # a 1st Edition under this share of a cheaper printing's price is marked `check`
 SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21f"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21g"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -63,8 +67,30 @@ def pct(a, b):
     return round((a / b - 1) * 100, 1) if a and b else None
 
 
+def edition_tier(c) -> int:
+    """1st Edition above Shadowless above Unlimited/plain, within one card's printings."""
+    if (c.get("printing") or "").startswith("1st Edition"):
+        return 3
+    return 2 if c["set"].endswith("(Shadowless)") else 1
+
+
+def mismatched(cards) -> set:
+    """Slugs whose price sits under 90% of a printing that should be cheaper (see `check` above)."""
+    fam = {}
+    for c in cards:
+        key = (re.sub(r" \(Shadowless\)$", "", c["set"]), c.get("number") or "", c.get("title") or c["name"])
+        fam.setdefault(key, []).append(c)
+    out = set()
+    for cs in fam.values():
+        for c in cs:
+            if c.get("price") and any(edition_tier(x) < edition_tier(c) and x.get("price") and c["price"] < CHECK_RATIO * x["price"] for x in cs):
+                out.add(c["slug"])
+    return out
+
+
 def build_rows(idx: dict, series: dict) -> tuple[date, list]:
     as_of = date.fromisoformat(idx["as_of"])
+    check = mismatched(idx.get("cards") or [])
     rows = []
     for c in idx.get("cards") or []:
         pts = series.get(c["slug"], [])
@@ -85,7 +111,7 @@ def build_rows(idx: dict, series: dict) -> tuple[date, list]:
             "n": c.get("number") or "", "pr": c.get("printing") or "", "y": year,
             "p": c["price"], "d1": pct(price_on(pts, as_of), price_on(pts, as_of - timedelta(days=1))),
             "d7": c.get("ch7"), "d30": c.get("ch30"),
-            "c": "thin" if thin else ("stale" if stale else "ok"),
+            "c": "check" if c["slug"] in check else ("thin" if thin else ("stale" if stale else "ok")),
             "e": "v" if 0 < year <= VINTAGE_TO else ("m" if year >= MODERN_FROM else ""),
             "promo": 1 if "promo" in f'{c.get("rarity") or ""} {c["set"]}'.lower() else 0,
             "i": c.get("image") or "", "tcg": c.get("tcgplayer") or "",
@@ -121,7 +147,8 @@ def spark(vals, w=96, h=28):
 
 
 CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: odd jumps or short history"),
-        "stale": ("◷", "Stale: unchanged 7+ days")}
+        "stale": ("◷", "Stale: unchanged 7+ days"),
+        "check": ("?", "Check: under a cheaper printing")}
 
 
 def conf(c):
@@ -137,7 +164,7 @@ def row_html(i, r):
     return (f'<tr data-s="{E(r["s"])}"><td class="rank">{i}</td><td class="l"><div class="cn">{art(r)}<div>'
             f'<a class="t" href="/pokemon/{E(r["s"])}.html">{E(r["t"])}</a><span class="s">{E(r["set"])} · {E(r["n"])}</span></div></div></td>'
             f'<td class="n">{money(r["p"])}</td><td class="n hm">{chg(r["d1"])}</td><td class="n">{chg(r["d7"])}</td>'
-            f'<td class="n hm{THIN if r["c"] == "thin" else ""}">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
+            f'<td class="n hm{THIN if r["c"] in ("thin", "check") else ""}">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
 
 
 def page(as_of: date, rows: list, og_v: str = "") -> str:
@@ -270,7 +297,7 @@ def main():
         return 1
     OUT.write_text(text, encoding="utf-8")
     thin = sum(r["c"] == "thin" for r in rows)
-    print(f"index.html written: {len(rows)} cards as of {as_of}, {thin} thin, {sum(r['c'] == 'stale' for r in rows)} stale")
+    print(f"index.html written: {len(rows)} cards as of {as_of}, {thin} thin, {sum(r['c'] == 'stale' for r in rows)} stale, {sum(r['c'] == 'check' for r in rows)} check")
     return 0
 
 

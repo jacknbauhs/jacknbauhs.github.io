@@ -120,15 +120,17 @@ def build_rows(idx: dict, series: dict) -> tuple[date, list]:
         rows.append({
             "s": c["slug"], "t": c.get("title") or c["name"], "set": c["set"], "ss": c.get("set_slug") or "",
             "n": c.get("number") or "", "pr": c.get("printing") or "", "y": year,
-            "p": c["price"], "d1": pct(price_on(pts, as_of), price_on(pts, as_of - timedelta(days=1))),
+            "p": c["price"],
+            "d1": None if c.get("held") else pct(price_on(pts, as_of), price_on(pts, as_of - timedelta(days=1))),
             "d7": c.get("ch7"), "d30": c.get("ch30"),
-            "c": "check" if c["slug"] in check else ("thin" if thin else ("stale" if stale else "ok")),
+            "c": "held" if c.get("held") else ("check" if c["slug"] in check
+                                              else ("thin" if thin else ("stale" if stale else "ok"))),
             "e": "v" if 0 < year <= VINTAGE_TO else ("m" if year >= MODERN_FROM else ""),
             "promo": 1 if "promo" in f'{c.get("rarity") or ""} {c["set"]}'.lower() else 0,
             "i": c.get("image") or "", "tcg": c.get("tcgplayer") or "",
             "k": [None if v is None else float(f"{v:.4g}") for v in spark],
         })
-    rows.sort(key=lambda r: -r["p"])
+    rows.sort(key=lambda r: -(r["p"] or 0))
     return as_of, rows
 
 
@@ -159,7 +161,8 @@ def spark(vals, w=96, h=28, thin=False):
 
 CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: odd jumps or short history"),
         "stale": ("◷", "Stale: unchanged 7+ days"),
-        "check": ("?", "Check: price looks mismatched")}
+        "check": ("?", "Check: price looks mismatched"),
+        "held": ("◌", "On hold: TCGplayer's price looks wrong")}
 
 
 def conf(c):

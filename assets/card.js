@@ -4,7 +4,7 @@
   "use strict";
   var C = window.MCChart, D = JSON.parse(document.getElementById("card-data").textContent);
   var $ = function (id) { return document.getElementById(id); };
-  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: price jumped 3x in one step"], stale: ["◷", "Stale: unchanged 2+ weeks"] };
+  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: price jumped 3x in one step"], stale: ["◷", "Stale: unchanged 2+ weeks"], held: ["◌", "On hold: TCGplayer's price looks wrong"] };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   if (D.tcg) $("tcg").href = D.tcg;
 
@@ -14,6 +14,7 @@
     if (!me || !me.series || !me.series.length || !asOf) { $("gone").hidden = false; $("chart").innerHTML = '<p class="empty">—</p>'; }
     else {
       var f = C.facts(me.series, asOf);
+      if (me.held) { f.price = null; f.d1 = f.d7 = f.d30 = null; f.conf = "held"; }   // Mission Control's price hold
       $("px").textContent = C.money(f.price);
       $("conf").innerHTML = '<span class="conf conf-' + f.conf + '" title="' + CONF[f.conf][1] + '">' + CONF[f.conf][0] + '</span> <span class="s">' + CONF[f.conf][1] + "</span>";
       $("d1").innerHTML = C.chg(f.d1); $("d7").innerHTML = C.chg(f.d7); $("d30").innerHTML = C.chg(f.d30);
@@ -22,7 +23,7 @@
       C.mount(document.querySelector(".cp-main"), $("chart"), me.series, asOf, "all");
     }
     var rel = D.rel.map(function (x) {
-      var s = cards[x.s], f = s && s.series && s.series.length && asOf ? C.facts(s.series, asOf) : null;
+      var s = cards[x.s], f = s && !s.held && s.series && s.series.length && asOf ? C.facts(s.series, asOf) : null;
       return { x: x, f: f };
     }).sort(function (a, b) { return ((b.f && b.f.price) || 0) - ((a.f && a.f.price) || 0); }).slice(0, 12);
     $("rel").innerHTML = rel.map(function (o) {

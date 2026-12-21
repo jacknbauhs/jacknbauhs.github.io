@@ -13,7 +13,7 @@
   ROWS.forEach(function (r, i) { r.rank = i + 1; BY[r.s] = r; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { tab: "market", f: "all", set: "", q: "", k: "p", dir: -1, view: store.get("mc.view") === "grid" ? "grid" : "table", limit: 100 };
-  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"], check: ["?", "Check: price looks mismatched"] };
+  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"], check: ["?", "Check: price looks mismatched"], held: ["◌", "On hold: TCGplayer's price looks wrong"] };
   var setCache = {};
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -54,8 +54,8 @@
         case "v": if (r.e !== "v") return false; break;
         case "m": if (r.e !== "m") return false; break;
         case "promo": if (!r.promo) return false; break;
-        case "lt50": if (r.p >= 50) return false; break;
-        case "gt100": if (r.p < 100) return false; break;
+        case "lt50": if (r.p == null || r.p >= 50) return false; break;
+        case "gt100": if (r.p == null || r.p < 100) return false; break;
       }
       if (terms.length) {
         var hay = (r.t + " " + r.set + " " + r.n + " " + r.pr).toLowerCase();
@@ -66,7 +66,7 @@
     var k = S.k, dir = S.dir;
     out.sort(function (a, b) {
       var x = k === "rank" ? a.rank : a[k], y = k === "rank" ? b.rank : b[k];
-      if (k === "c") { x = { ok: 0, stale: 1, thin: 2 }[x]; y = { ok: 0, stale: 1, thin: 2 }[y]; }
+      if (k === "c") { x = { ok: 0, stale: 1, thin: 2, check: 3, held: 4 }[x]; y = { ok: 0, stale: 1, thin: 2, check: 3, held: 4 }[y]; }
       if (x == null && y == null) return a.rank - b.rank;
       if (x == null) return 1;
       if (y == null) return -1;

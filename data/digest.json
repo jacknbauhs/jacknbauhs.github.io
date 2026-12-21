@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "daily": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "movers": [
       {
-        "name": "Bulbasaur (Pokemon Day 2026)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 55.9,
+        "name": "Infernape LV.X - DP10",
+        "set": "Diamond and Pearl Promos",
+        "change_pct": -27.5,
         "label": "UNCONFIRMED",
-        "price": 68.11,
-        "observed": "2026-12-19"
+        "price": 183.75,
+        "observed": "2026-12-20"
       },
       {
-        "name": "Mimikyu - SM29",
-        "set": "SM Promos",
-        "change_pct": 25.7,
+        "name": "Plusle",
+        "set": "POP Series 3",
+        "change_pct": 21.5,
         "label": "UNCONFIRMED",
-        "price": 31.2,
-        "observed": "2026-12-19"
+        "price": 52.82,
+        "observed": "2026-12-20"
       },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": -20.7,
+        "change_pct": -21.0,
         "label": "UNCONFIRMED",
-        "price": 21.65,
-        "observed": "2026-12-19"
+        "price": 21.33,
+        "observed": "2026-12-20"
       },
       {
-        "name": "Infernape LV.X - DP10",
-        "set": "Diamond and Pearl Promos",
+        "name": "Banette GX (Full Art)",
+        "set": "SM - Celestial Storm",
+        "change_pct": 19.9,
+        "label": "UNCONFIRMED",
+        "price": 28.87,
+        "observed": "2026-12-20"
+      },
+      {
+        "name": "Kyogre (What's Your Favorite Stamp)",
+        "set": "Miscellaneous Cards & Products",
         "change_pct": -19.6,
         "label": "UNCONFIRMED",
-        "price": 183.75,
-        "observed": "2026-12-19"
-      },
-      {
-        "name": "Garchomp EX - XY167",
-        "set": "XY Promos",
-        "change_pct": -17.1,
-        "label": "UNCONFIRMED",
-        "price": 36.58,
-        "observed": "2026-12-19"
+        "price": 32.98,
+        "observed": "2026-12-20"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Banette GX (Full Art)",
-        "set": "SM - Celestial Storm",
-        "change_pct": 14.0,
+        "name": "Moltres (12)",
+        "set": "Fossil",
+        "change_pct": -6.3,
         "label": "UNCONFIRMED",
-        "price": 28.87,
-        "observed": "2026-12-19"
+        "price": 63.58,
+        "observed": "2026-12-20"
       },
       {
-        "name": "Bulbasaur (Pokemon Day 2026)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 7.1,
+        "name": "Magmortar",
+        "set": "Call of Legends",
+        "change_pct": 6.2,
         "label": "UNCONFIRMED",
-        "price": 68.11,
-        "observed": "2026-12-19"
+        "price": 23.63,
+        "observed": "2026-12-20"
       },
       {
-        "name": "Xurkitree GX (Full Art)",
-        "set": "SM - Ultra Prism",
-        "change_pct": 7.0,
+        "name": "Charizard - 20/149 (Cosmos Holo)",
+        "set": "Blister Exclusives",
+        "change_pct": -4.3,
         "label": "UNCONFIRMED",
-        "price": 23.34,
-        "observed": "2026-12-19"
+        "price": 73.42,
+        "observed": "2026-12-20"
       },
       {
-        "name": "Zinnia's Trust - 140/103",
-        "set": "ME06: Delta Reign",
-        "change_pct": -5.6,
+        "name": "Charmander - 044",
+        "set": "SV: Scarlet & Violet Promo Cards",
+        "change_pct": 3.9,
         "label": "UNCONFIRMED",
-        "price": 24.76,
-        "observed": "2026-12-19"
+        "price": 50.92,
+        "observed": "2026-12-20"
       },
       {
         "name": "Poliwhirl - 176/165",
         "set": "SV: Scarlet & Violet 151",
-        "change_pct": -5.2,
+        "change_pct": 3.9,
         "label": "UNCONFIRMED",
-        "price": 35.22,
-        "observed": "2026-12-19"
+        "price": 36.58,
+        "observed": "2026-12-20"
       }
     ],
     "calls_due": [],
@@ -93,7 +93,7 @@
     }
   },
   "weekly": {
-    "week_of": "2026-12-07",
+    "week_of": "2026-12-14",
     "flags_headline": {
       "value": null,
       "label": "no sales checked last week"

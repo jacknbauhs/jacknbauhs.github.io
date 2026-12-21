@@ -21,7 +21,8 @@ button,select,input{font:inherit;color:inherit}
 .site-mark{font-family:var(--display);font-size:20px;letter-spacing:.06em;line-height:1;white-space:nowrap}
 .site-links{display:flex;gap:22px;font-size:13px;overflow-x:auto;scrollbar-width:none}.site-links::-webkit-scrollbar{display:none}
 .site-links a{color:var(--muted);white-space:nowrap}.site-links a:hover,.site-links a.on{color:var(--text)}
-@media (max-width:720px){.site{padding:0 12px;gap:14px}.site-links{gap:16px}}
+.site{position:relative}.site-menu{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:720px){.site{padding:0 12px}.site-menu{display:inline-flex}.site-links{display:none;position:absolute;top:48px;left:0;right:0;z-index:30;flex-direction:column;gap:0;padding:6px 12px 10px;background:var(--bg);border-bottom:1px solid var(--line);font-size:16px}.site-links.open{display:flex}.site-links a{padding:12px 0}}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:var(--top);padding:0 20px;

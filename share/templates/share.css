@@ -21,8 +21,8 @@
   --flag-text: #F9A8D4;
   --info: #7DD3FC;
   --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --display: "Unbounded", "Geist", system-ui, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "abolition", "Bebas Neue", "Arial Narrow", Impact, sans-serif; /* Bebas Neue (self-hosted, OFL) stands in if the Adobe kit does not answer */
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +40,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 14px; }
 .brand svg { width: 40px; height: 40px; }
-.wordmark { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: 0.16em; white-space: nowrap; }
+.wordmark { font-family: var(--display); font-weight: 400; font-size: 32px; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
 .kicker { font-family: var(--mono); font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); white-space: nowrap; }
 .body { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin-top: 64px; }
 .bottom {
@@ -53,8 +53,8 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 
 /* Type */
 .eyebrow { font-family: var(--mono); font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.title { font-size: 52px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
-.title.xl { font-size: 58px; }
+.title { font-family: var(--display); font-size: 64px; font-weight: 400; letter-spacing: 0.01em; line-height: 0.94; margin: 0; }
+.title.xl { font-size: 76px; }
 .sub { font-size: 24px; line-height: 1.35; color: var(--muted); margin: 10px 0 0; }
 .hero { display: flex; align-items: baseline; gap: 28px; margin-top: 4px; }
 .hero .big { font-family: var(--mono); font-size: 190px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }

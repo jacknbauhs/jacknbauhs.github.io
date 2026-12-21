@@ -37,6 +37,10 @@ Run:           python share/render.py                 (everything)
 from __future__ import annotations
 
 import argparse
+import functools
+import http.server
+import os
+import threading
 import datetime as dt
 import hashlib
 import json
@@ -55,6 +59,9 @@ DATA = ROOT / "data"
 FONTS = SHARE / "fonts"
 SITE = "board.jacknbauhs.com"
 OG_URL = f"https://{SITE}/assets/og.png"
+# The renderer serves the board repo here while it screenshots: the Adobe Fonts kit (Abolition) only answers
+# pages on the domains it lists, and localhost:8765 is one of them; a file:// page gets the fallback face.
+RENDER_PORT = 8765
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -395,7 +402,7 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
     def y(v):
         return T + (y_max - v) * (H - T - B) / (y_max - y_min)
 
-    mono = 'font-family="Geist Mono, ui-monospace, monospace"'
+    mono = 'font-family="Roboto Mono, ui-monospace, monospace"'
     keys = list(card["monthly_clean"].keys())
     first, last = card["monthly_clean"][keys[0]], card["monthly_clean"][keys[-1]]
     alt = (f'{card["name"]} {card["tier"]}: every sold record from {fmt_date(card["window"]["start"])} with the clean '
@@ -467,6 +474,11 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
 
 
 # ---------- build the pages ----------
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
 class Kit:
     def __init__(self, out: Path, scale: int):
         self.out = out
@@ -476,19 +488,20 @@ class Kit:
         self.env = Environment(loader=FileSystemLoader(str(SHARE / "templates")),
                                autoescape=select_autoescape(["html"]))
         self.pages: list[dict] = []      # {name, html, png, w, h, caption, alt}
-        self.fonts_url = FONTS.resolve().as_uri()
 
     def page(self, template: str, name: str, ctx: dict, caption: str, alt: str, w=POST_W, h=POST_H):
         ctx = dict(ctx)
         ctx.setdefault("title", name)
-        ctx["fonts"] = self.fonts_url
-        ctx["sky"] = sky(w, h)
-        html = self.env.get_template(template).render(**ctx)
         html_path = self.html_dir / f"{name}.html"
         html_path.parent.mkdir(parents=True, exist_ok=True)
+        # Relative, so the filled HTML finds the fonts both from the local server and opened as a file.
+        fonts_rel = os.path.relpath(FONTS, html_path.parent).replace(os.sep, "/")
+        ctx["fonts"] = fonts_rel
+        ctx["sky"] = sky(w, h)
+        html = self.env.get_template(template).render(**ctx)
         html_path.write_text(html, encoding="utf-8")
         # The hash ignores the fonts path, so the same data renders to the same hash on any machine.
-        digest = hashlib.sha256(html.replace(self.fonts_url, "FONTS").encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(html.replace(fonts_rel, "FONTS").encode("utf-8")).hexdigest()
         self.pages.append({"name": name, "html": html_path, "png": self.out / f"{name}.png",
                            "w": w, "h": h, "caption": caption, "alt": alt, "hash": digest})
 
@@ -1164,6 +1177,13 @@ class Kit:
         skipped = len(self.pages) - len(todo)
         if skipped:
             print(f"{skipped} unchanged image{'s' if skipped != 1 else ''} kept as is")
+        handler = functools.partial(_QuietHandler, directory=str(ROOT))
+        try:
+            server = http.server.ThreadingHTTPServer(("127.0.0.1", RENDER_PORT), handler)
+        except OSError:  # the port is taken: any free one (the Adobe kit may then refuse, and headlines fall back)
+            server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://localhost:{server.server_address[1]}/"
         with sync_playwright() as p:
             browser = p.chromium.launch()
             ctx = browser.new_context(viewport={"width": POST_W, "height": POST_H}, device_scale_factor=self.scale)
@@ -1171,7 +1191,7 @@ class Kit:
             for pg in todo:
                 pg["png"].parent.mkdir(parents=True, exist_ok=True)
                 page.set_viewport_size({"width": pg["w"], "height": pg["h"]})
-                page.goto(pg["html"].as_uri())
+                page.goto(base + pg["html"].resolve().relative_to(ROOT).as_posix())
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(120)
                 report = page.evaluate("""() => {
@@ -1187,15 +1207,19 @@ class Kit:
                         if (r.right > frame.right - pad + 1) out.push('runs off the right edge: ' + el.className + ' "' + (el.textContent || '').trim().slice(0, 40) + '"');
                     });
                     const fonts = [...document.fonts].filter(f => f.status === 'error').map(f => f.family + ' ' + f.weight);
-                    return {out, fonts};
+                    const display = [...document.fonts].some(f => f.family.replace(/"/g, '') === 'abolition' && f.status === 'loaded');
+                    return {out, fonts, display};
                 }""")
                 for msg in report["out"]:
                     problems.append(f"{pg['name']}: {msg}")
                 if report["fonts"]:
                     problems.append(f"{pg['name']}: fonts not loaded: {', '.join(report['fonts'])}")
+                if not report["display"]:
+                    problems.append(f"{pg['name']}: Abolition (Adobe Fonts kit aif8qoj) did not load; headlines used the fallback face")
                 page.screenshot(path=str(pg["png"]), clip={"x": 0, "y": 0, "width": pg["w"], "height": pg["h"]})
                 print(f"wrote {pg['png'].relative_to(ROOT)}")
             browser.close()
+        server.shutdown()
         # Remember every rendered page's hash (unchanged pages keep theirs), so --changed-only can skip them next time.
         new_hashes = {k: v for k, v in old_hashes.items() if (self.out / f"{k}.png").exists()}
         new_hashes.update({pg["name"]: pg["hash"] for pg in self.pages})

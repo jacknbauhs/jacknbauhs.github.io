@@ -13,7 +13,7 @@
   ROWS.forEach(function (r, i) { r.rank = i + 1; BY[r.s] = r; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { tab: "market", f: "all", set: "", q: "", k: "p", dir: -1, view: store.get("mc.view") === "grid" ? "grid" : "table", limit: 100 };
-  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"] };
+  var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: odd jumps or short history"], stale: ["◷", "Stale: unchanged 7+ days"], check: ["?", "Check: under a cheaper printing"] };
   var setCache = {};
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -79,7 +79,7 @@
   function rowHtml(r, i) {
     return '<tr data-s="' + esc(r.s) + '"><td class="rank">' + (i + 1) + '</td><td class="l"><div class="cn">' + thumb(r) +
       '<div><a class="t" href="/pokemon/' + esc(r.s) + '.html">' + esc(r.t) + '</a><span class="s">' + esc(r.set) + " · " + esc(r.n) + "</span></div></div></td>" +
-      '<td class="n">' + money(r.p) + '</td><td class="n hm">' + chg(r.d1) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
+      '<td class="n">' + money(r.p) + '</td><td class="n hm">' + chg(r.d1) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
       '</td><td class="hm sp">' + spark(r.k) + '</td><td class="cf">' + conf(r.c) + "</td></tr>";
   }
   function cardHtml(r) {
@@ -195,7 +195,7 @@
       '<div class="s">' + esc(r.set) + " · " + esc(r.n) + (r.pr ? " · " + esc(r.pr) : "") + '</div><div class="px">' + money(r.p) + "</div><div>" + conf(r.c) +
       ' <span class="s">' + CONF[r.c][1] + '</span></div></div><button class="x" id="x" aria-label="Close">✕</button></div>' +
       '<div class="kv"><div><div class="k">24h</div><div class="v">' + chg(r.d1) + '</div></div><div><div class="k">7d</div><div class="v">' + chg(r.d7) +
-      '</div></div><div><div class="k">30d</div><div class="v' + (r.c === "thin" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) + "</div></div></div>" +
+      '</div></div><div><div class="k">30d</div><div class="v' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) + "</div></div></div>" +
       '<div class="rng"><button data-r="7">7D</button><button data-r="30">30D</button><button data-r="90">90D</button><button data-r="all" class="on">All</button></div>' +
       '<div class="chart" id="chart"><p class="empty">Loading</p></div>' +
       '<div class="links"><a href="/pokemon/' + esc(r.s) + '.html">Card page</a>' + (r.tcg ? '<a href="' + esc(r.tcg) + '" rel="noopener" target="_blank">TCGplayer ↗</a>' : "") + "</div>" +

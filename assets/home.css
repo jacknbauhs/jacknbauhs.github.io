@@ -115,3 +115,20 @@ td a{display:block;min-width:0}
 @media (min-width:760px){.scrim{display:block}.panel{left:auto;width:480px;border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
 .pn-top{height:56px}.panel .pn-art{width:180px}}
 body.lock{overflow:hidden}
+
+/* sets heatmap (Phase 3) */
+.sets[hidden],.controls[hidden],#list[hidden]{display:none}
+.sets{padding:10px 12px 20px}
+.sets-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;color:var(--muted);font-size:12px}
+.sets-hd b{color:var(--text);font-size:15px}
+.legend{display:flex;align-items:center;gap:6px;font:11px var(--mono)}
+.legend i{width:56px;height:8px;border-radius:4px;background:linear-gradient(90deg,#7f1d1d,#3b1d2e,#1e1b3a,#14432f,#065f46)}
+.tmap{position:relative;height:1100px;border-radius:12px;overflow:hidden;background:var(--surface)}
+.tm{position:absolute;border:1px solid var(--bg);padding:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.2;color:var(--text)}
+.tm:hover,.tm:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
+.tm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .num{text-align:left;font-size:12px}
+.tm.s b{font-size:11px}.tm.xs>*{display:none}
+.tm .up,.tm .down{color:var(--text)}
+.setchip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--surface2);border:1px solid var(--accent);color:var(--accent-text);cursor:pointer;white-space:nowrap}
+@media (min-width:760px){.tmap{height:680px}.tm{font-size:13px}.sets{padding:14px 28px 24px}}

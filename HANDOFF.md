@@ -1,6 +1,6 @@
 # HANDOFF: the board homepage rebuild (board.jacknbauhs.com)
 
-Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** **Phase 2 (the card panel) is built and tested, and it's waiting for Jack's OK.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** Phase 2 (the card panel) is approved (2026-12-21). **Phase 3 (the Sets heatmap) is built and tested, and it's waiting for Jack's OK. Merging and deploying wait for his word.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
 
 ## Phase 1: the homepage
 
@@ -54,6 +54,16 @@ python3 -m http.server 8765             # from the repo root
 - **Screens:** `mockup/screens/p2-*.png`.
 - **Known limit:** a shared `/?c=` link previews as the homepage on social sites, because the page is static. The Card page link previews the card.
 
+## Phase 3: the Sets heatmap
+
+- **Where:** the Sets tab, at `/?tab=sets`. It draws in the page from the inlined data, with no fetch. The ticker and tiles stay on screen above it.
+- **Tile size:** a set's tracked value, which is the sum of current prices of the cards Mission Control tracks in that set. It's not the whole set's value, so the header says "size = tracked value". There are 136 sets.
+- **Tile color:** the set's value-weighted 7-day change. Dark is no change; it goes red or green, reaching full strength at ±10%. Every tile label carries a sign and an arrow, and the smallest tiles show the figures on hover or in their screen-reader label.
+- **Clicking a set:** goes back to Market filtered to that set, with a removable set chip. Movers and Market return from Sets, and back and forward work.
+- **Read with care:** a set with few tracked cards moves with its biggest card. SM - Team Up's +14.9% is mostly Latias & Latios GX.
+- **Tests (2026-12-21, Playwright):** 136 tiles that fill the map exactly, the set filter and clearing it, back, Movers, and no JS errors.
+- **Screens:** `mockup/screens/p3-*.png`.
+
 ## Audit findings
 
 1. **Stack:**
@@ -93,4 +103,4 @@ python3 -m http.server 8765             # from the repo root
 
 ## What's next
 
-- **Phase 3:** the Sets heatmap.
+- **After Phase 3:** merge `claude/board-market-app` into `main` on Jack's word. That is the deploy; the roll-back steps are above.

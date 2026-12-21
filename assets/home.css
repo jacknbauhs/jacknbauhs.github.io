@@ -88,6 +88,7 @@ main{padding:0 20px;min-height:60vh}
 .mkt thead th{position:sticky;top:var(--top);z-index:5;background:var(--bg);font-size:11.5px;color:var(--muted);font-weight:600;
 text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 .mkt thead th:hover{color:var(--text)}
+.mkt thead th.rank{font:500 15.5px var(--mono)}
 .mkt th.l{text-align:left}.mkt th.sorted{color:var(--text)}
 .mkt th.sorted.desc::after{content:" ▾"}.mkt th.sorted.asc::after{content:" ▴"}
 .mkt td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}

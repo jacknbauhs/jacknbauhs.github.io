@@ -1,6 +1,24 @@
 # HANDOFF: the board homepage rebuild (board.jacknbauhs.com)
 
-Branch `claude/board-market-app`. Phase 0 (audit and mockup) is done, and **it's waiting for Jack's OK before Phase 1.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is built and tested, and it's waiting for Jack's OK.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+
+## Phase 1: the homepage
+
+- **Files:** `pages/home.py` (builder), `pages/home_template.html` (shell), `assets/home.css`, `assets/home.js`, and the generated `index.html`. The old homepage moved, unchanged apart from its title and nav, to `research.html` (The File, Calls, Drops, Rip EV, method notes).
+- **Build:** `python3 pages/home.py` reads `data/market/` and writes `index.html` with the first 50 rows, the ticker and the tiles already in the HTML, plus all 563 cards inlined as JSON. No fetch. The first paint shows Dec 19, not Sep 28. `--check` builds without writing.
+- **Old links:** `/#today`, `#file`, `#flags`, `#rip-ev`, `#calls`, `#drops` and `#moving` redirect to the same anchor on `/research.html`.
+- **Thin prices** (194 of 563) get a hollow amber dot, and they stay out of the ticker and the tiles. A price is thin if it's stale, unchanged for 7+ days, has 2+ swings of ±50% in 90 days, a 30-day move of ±100% or more, or a series under 45 days old.
+- **Aquapolis Lugia +800%:** it isn't a move. Its TCGplayer series whipsaws 4500 → 500 (Oct 9) → 2000 → 500 (Oct 16) → 4500 (Dec 2), and the 30-day base lands on a $500 print. It's marked thin and kept out of the ticker and tiles. The table still shows the real computed number.
+- **Tests (2026-12-21, local server, Playwright):**
+  - No-JS render: 50 rows, Dec 19 footer, no "Sep 28", no "live".
+  - The server HTML matches the JS render exactly.
+  - Sorting works up and down.
+  - Under $50, search and grid all work, and the grid choice persists after a reload.
+  - The old-hash redirect works, `research.html` renders, and there are no JS errors.
+  - Fully visible rows: desktop table 10, phone table 9. The phone grid shows 2 large cards above the fold, by design.
+- **Screens:** `mockup/screens/p1-*.png`.
+- **Before deploy, needs Jack's approval:** add one call to `pages/home.py` in `pages/build.py`. Then the existing render workflow rewrites `index.html` each night after `board_publish`. Without it, the homepage freezes at Dec 19 after merge. No change to the nightly job or `render.yml`.
+- **Not built yet:** the card panel (Phase 2) and the Sets heatmap (Phase 3, the tab is greyed out). Movers sorts by 7d. Rip EV links to the Research page.
 
 ## The mockup
 
@@ -64,5 +82,5 @@ python3 -m http.server 8765             # from the repo root
 
 ## What's next
 
-- **Phase 1** (after Jack's OK): the real homepage on this branch. Server-rendered data via `pages/build.py`, with approval for that workflow change. The File, Calls and Drops move to a Research page. The footer keeps only the date, the sources and "Not financial advice". Then test, screenshots, update this file, and stop.
-- **Open in the mockup:** the confidence dot is hidden on phone (column space). The Sets, Movers and Rip EV tabs are inert.
+- **Phase 2** (after Jack's OK on Phase 1): the card panel, with a 7D/30D/90D/All chart, same-set cards and a shareable link per card.
+- **Phase 3:** the Sets heatmap.

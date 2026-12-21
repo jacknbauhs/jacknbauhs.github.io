@@ -79,7 +79,7 @@
   function rowHtml(r, i) {
     return '<tr data-s="' + esc(r.s) + '"><td class="rank">' + (i + 1) + '</td><td class="l"><div class="cn">' + thumb(r) +
       '<div><a class="t" href="/pokemon/' + esc(r.s) + '.html">' + esc(r.t) + '</a><span class="s">' + esc(r.set) + " · " + esc(r.n) + "</span></div></div></td>" +
-      '<td class="n">' + money(r.p) + '</td><td class="n hm">' + chg(r.d1) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
+      '<td class="n">' + money(r.p) + '</td><td class="n">' + chg(r.d7) + '</td><td class="n hm' + (r.c === "thin" || r.c === "check" ? ' thin" title="Thin price: this change may not be real' : "") + '">' + chg(r.d30) +
       '</td><td class="hm sp">' + spark(r.k) + '</td><td class="cf">' + conf(r.c) + "</td></tr>";
   }
   function cardHtml(r) {

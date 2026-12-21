@@ -48,7 +48,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21g"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21h"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -163,7 +163,7 @@ def art(r, cls="thumb"):
 def row_html(i, r):
     return (f'<tr data-s="{E(r["s"])}"><td class="rank">{i}</td><td class="l"><div class="cn">{art(r)}<div>'
             f'<a class="t" href="/pokemon/{E(r["s"])}.html">{E(r["t"])}</a><span class="s">{E(r["set"])} · {E(r["n"])}</span></div></div></td>'
-            f'<td class="n">{money(r["p"])}</td><td class="n hm">{chg(r["d1"])}</td><td class="n">{chg(r["d7"])}</td>'
+            f'<td class="n">{money(r["p"])}</td><td class="n">{chg(r["d7"])}</td>'
             f'<td class="n hm{THIN if r["c"] in ("thin", "check") else ""}">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
 
 
@@ -249,7 +249,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 </div>
 <main id="main">
 <table class="mkt" id="tbl">
-<thead><tr><th class="rank" data-k="rank">#</th><th class="l" data-k="t">Card</th><th data-k="p" class="sorted desc" title="TCGplayer market price">Price</th><th class="hm" data-k="d1">24h</th><th data-k="d7">7d</th><th class="hm" data-k="d30">30d</th><th class="hm sp">30 days</th><th class="cf" data-k="c" title="Confidence"><a href="how.html#confidence" aria-label="Confidence">◎</a></th></tr></thead>
+<thead><tr><th class="rank" data-k="rank">#</th><th class="l" data-k="t">Card</th><th data-k="p" class="sorted desc" title="TCGplayer market price">Price</th><th data-k="d7">7d</th><th class="hm" data-k="d30">30d</th><th class="hm sp">30 days</th><th class="cf" data-k="c" title="Confidence"><a href="how.html#confidence" aria-label="Confidence">◎</a></th></tr></thead>
 <tbody id="rows">{first}</tbody>
 </table>
 <div class="grid" id="grid" hidden></div>

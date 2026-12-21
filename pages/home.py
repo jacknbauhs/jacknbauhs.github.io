@@ -38,7 +38,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21b"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -229,6 +229,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
   <span>Not financial advice</span>
 </footer>
 <script id="mkt-data" type="application/json">{data}</script>
+<script src="assets/chart.js?v={ASSET_V}" defer></script>
 <script src="assets/home.js?v={ASSET_V}" defer></script>
 </body>
 </html>

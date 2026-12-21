@@ -2,11 +2,17 @@
    this adds search, sorting, filters, the grid, the Sets and Movers tabs and the side panel. */
 (function () {
   "use strict";
+  // Old homepage anchors now live on the Research page.
+  var OLD = { "#today": 1, "#file": 1, "#flags": 1, "#rip-ev": 1, "#calls": 1, "#drops": 1, "#moving": 1 };
+  function goOld() { if (OLD[location.hash]) { location.replace("/research.html" + location.hash); return true; } return false; }
+  if (goOld()) return;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
   var D = JSON.parse(document.getElementById("mkt-data").textContent);
   var ROWS = D.rows, AS_OF = D.as_of, BY = {};
   ROWS.forEach(function (r, i) { r.rank = i + 1; BY[r.s] = r; });
   var $ = function (id) { return document.getElementById(id); };
-  var S = { tab: "market", f: "all", set: "", q: "", k: "p", dir: -1, view: "table", limit: 100 };
+  var S = { tab: "market", f: "all", set: "", q: "", k: "p", dir: -1, view: store.get("mc.view") === "grid" ? "grid" : "table", limit: 100 };
   var CONF = { ok: ["●", "Market price, recent"], thin: ["▲", "Thin: price jumped 3x in one step"], stale: ["◷", "Stale: unchanged 2+ weeks"] };
   var setCache = {};
 
@@ -214,6 +220,7 @@
 
   /* --- wiring ---------------------------------------------------------------------------------------------------- */
   function fromHash() {
+    if (goOld()) return;
     var h = decodeURIComponent(location.hash.slice(1));
     if (h.indexOf("card=") === 0) { render(); openPanel(h.slice(5), false); return; }
     if (h.indexOf("set=") === 0) { S.tab = "market"; S.set = h.slice(4); $("set").value = S.set; }
@@ -237,7 +244,7 @@
     });
   });
   $("set").addEventListener("change", function () { S.set = this.value; S.limit = 100; if (S.tab === "sets") S.tab = "market"; render(); });
-  document.querySelectorAll(".view button").forEach(function (b) { b.addEventListener("click", function () { S.view = b.dataset.v; render(); }); });
+  document.querySelectorAll(".view button").forEach(function (b) { b.addEventListener("click", function () { S.view = b.dataset.v; store.set("mc.view", S.view); render(); }); });
   document.querySelectorAll(".mkt th[data-k]").forEach(function (th) {
     th.addEventListener("click", function (e) {
       if (e.target.closest("a")) return;

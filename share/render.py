@@ -92,6 +92,26 @@ MOVING_ROWS = 8
 # The Monday tile: the 7-day list's top rises and top falls, this many each, side by side on one 1080x1080 square
 # (Mission Control keeps up to 10 each way in movers.json items since 2026-12-14, config/board.py MOVERS_PER_SIDE).
 MONDAY_ROWS = 10
+# Longest name and second line the Monday tile shows whole (characters; at 1080 px a half-width
+# row cuts off a little past these). Longer, a trailing "(…)" moves from the name to the second line,
+# and the second line drops its last parts (variant, then set) until it fits; CSS still clips the rest.
+MONDAY_NAME_MAX = 24
+MONDAY_LINE2_MAX = 40
+
+
+def monday_lines(name, set_name=None, variant=None):
+    """(name, line2) for a Monday row, shortened so neither line is cut off mid-word on the tile.
+    'Kyogre (What's Your Favorite Stamp)', 'Miscellaneous Cards & Products', 'Holofoil'
+    -> ('Kyogre', "What's Your Favorite Stamp")."""
+    name = str(name)
+    parts = [str(x) for x in (set_name, variant) if x]
+    paren = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name)
+    if len(name) > MONDAY_NAME_MAX and paren:
+        name = paren.group(1).strip()
+        parts.insert(0, paren.group(2).strip())
+    while len(parts) > 1 and len(" · ".join(parts)) > MONDAY_LINE2_MAX:
+        parts.pop()
+    return name, " · ".join(parts)
 UNCONFIRMED_RULE = {
     "1d": "Unconfirmed: no checked sales; shown only if {cap}% or less, actively traded and the lowest listing agreed.",
     "7d": "Unconfirmed: no checked sales; shown only if ≤{cap}%, actively traded, low listing agreed, priced within 2 days.",
@@ -1060,7 +1080,8 @@ class Kit:
         def row(m):
             if m.get("label") and m["label"] not in present:
                 present.append(m["label"])
-            return {"name": m["name"], "line2": " · ".join(str(x) for x in (m.get("set"), m.get("variant")) if x),
+            name, line2 = monday_lines(m["name"], m.get("set"), m.get("variant"))
+            return {"name": name, "line2": line2, "full": m["name"],
                     "pct": pct(m["change_pct"], 1), "pct30": "30d " + pct(m.get("change_30d_pct"), 1),
                     "price": money((m.get("last") or {}).get("price")),
                     "dot": label_info(m.get("label"))[3]}
@@ -1079,7 +1100,7 @@ class Kit:
         if cap and "UNCONFIRMED" in present:
             foot += UNCONFIRMED_RULE[window].format(cap=cap)
         def said(rs):
-            return "; ".join(f"{r['name']} {r['price']}, {r['pct']} ({r['pct30']})" for r in rs) or "none"
+            return "; ".join(f"{r['full']} {r['price']}, {r['pct']} ({r['pct30']})" for r in rs) or "none"
         self.page("monday.html", f"monday-{year}-W{week:02d}", {
             "frame_class": "tile monday", "kicker": f"Monday movers · {fmt_date(as_of)}", "tag": f"TCGplayer · {fmt_date(as_of)}",
             "eyebrow": f"TCGplayer · last {span}", "headline": headline, "sides": sides, "foot": foot,

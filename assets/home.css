@@ -85,7 +85,7 @@ padding:0 10px;font-size:12.5px;font-weight:600}
 /* table */
 main{padding:0 20px;min-height:60vh}
 .mkt{width:100%;border-collapse:collapse}
-.mkt thead th{position:sticky;top:var(--top);z-index:5;background:var(--bg);font-size:11.5px;color:var(--muted);font-weight:600;
+.mkt thead th{position:sticky;top:var(--top);z-index:5;background:var(--bg);font-size:14px;color:var(--muted);font-weight:600;
 text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 .mkt thead th:hover{color:var(--text)}
 .mkt thead th.rank{font:500 15.5px var(--mono)}

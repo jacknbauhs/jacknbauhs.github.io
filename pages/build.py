@@ -114,7 +114,26 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-def card_page(c: dict, ch: dict) -> str:
+APP_V = "2026-12-21b"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+ON = ' class="on"'
+
+
+def app_top() -> str:
+    """The app's top bar on a card page: logo, a search that hands off to the homepage, the tabs."""
+    return ('<header class="top"><a class="brand" href="/" aria-label="Mission Control home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">'
+            '<circle cx="16" cy="16" r="8" fill="none" stroke="#C4B5FD" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#8B5CF6" '
+            'stroke-width="1.6" transform="rotate(-20 16 16)"/></svg><span>MISSION CONTROL</span></a>'
+            '<form class="search" action="/" method="get" role="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" '
+            'fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+            '<input name="q" type="search" placeholder="Search cards" autocomplete="off" aria-label="Search cards"></form>'
+            '<nav class="tabs" aria-label="Views"><a href="/">Market</a><a href="/#sets">Sets</a><a href="/#movers">Movers</a>'
+            '<a href="/research.html#rip-ev">Rip EV</a></nav></header>')
+
+
+def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
+    """One card's page: art, price, changes and the chart, drawn by assets/card.js from the card's set file. The
+    HTML holds only what changes when the card's name or set does (and the set's other cards), so the nightly
+    data push doesn't rewrite 560 pages; the numbers come from data/market/sets/<set>.json, a few KB."""
     name, num, set_ = display_name(c), c.get("number") or "", c.get("set") or ""
     printing = c.get("printing") or ""
     label = " ".join(x for x in (name, num) if x)
@@ -126,44 +145,69 @@ def card_page(c: dict, ch: dict) -> str:
           "category": "Pokémon trading card", "url": url}
     if c.get("image"):
         ld["image"] = c["image"]
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    meta = " · ".join(esc(x) for x in (set_, num, c.get("rarity"), printing) if x)
-    img = (f'<img class="mk-art" src="{esc(c["image"])}" alt="{esc(label)} card" loading="lazy" '
-           f'width="245" height="342" referrerpolicy="no-referrer" onerror="this.remove()">' if c.get("image") else "")
-    return f"""{head(title, desc, url, extra)}
-<body data-page="market-card" data-slug="{esc(c['slug'])}" data-set="{esc(c.get('set_slug'))}">
-{ch['sky']}
-
-{ch['header']}
-
-{MC_BAR}
-
-<main id="main">
-  <div class="crumbs"><a href="/pokemon/">&larr; Card prices</a><span class="muted">{esc(set_)}</span></div>
-  <div class="mk-top">
-    {img}
-    <div class="mk-head">
-      <div class="card-title"><div><h1>{esc(name)} <span class="muted">{esc(num)}</span></h1><div class="card-meta">{meta}</div></div></div>
-      <div class="kpis mk-kpis" id="kpis"></div>
+    year = str(c.get("released") or "")[:4]
+    meta = " · ".join(esc(x) for x in (printing, c.get("rarity"), year) if x)
+    big = str(c.get("image") or "").replace("_200w", "_400w")
+    img = (f'<img src="{esc(big)}" alt="{esc(label)} card" width="400" height="558" fetchpriority="high">' if big else "")
+    rel = [{"s": x["slug"], "t": display_name(x), "n": x.get("number") or "", "i": x.get("image") or ""}
+           for x in (same_set or []) if x["slug"] != c["slug"]]
+    data = json.dumps({"slug": c["slug"], "ss": c.get("set_slug") or "", "tcg": c.get("tcgplayer") or
+                       f"https://www.tcgplayer.com/product/{c.get('id')}", "rel": rel},
+                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    rng = "".join(f'<button data-r="{r}"{ON if r == "all" else ""}>{l}</button>'
+                  for r, l in (("7", "7D"), ("30", "30D"), ("90", "90D"), ("all", "All")))
+    kv = "".join(f'<div><div class="k">{k}</div><div class="v" id="{i}">—</div></div>'
+                 for k, i in (("24h", "d1"), ("7d", "d7"), ("30d", "d30"), ("Since", "first")))
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Astronaut Time">
+<meta property="og:image" content="{OG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{OG}">
+<meta name="theme-color" content="#0B0A14">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home.css?v={APP_V}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body class="cardpage" data-page="market-card" data-slug="{esc(c['slug'])}" data-set="{esc(c.get('set_slug'))}">
+{app_top()}
+<main class="cp">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Market</a><span>/</span><a href="/#set={esc(c.get('set_slug'))}">{esc(set_)}</a></nav>
+  <div class="cp-top">
+    <div class="cp-art">{img}</div>
+    <div class="cp-main">
+      <h1>{esc(name)} <span class="num">{esc(num)}</span></h1>
+      <div class="cp-meta">{esc(set_)}{' · ' + meta if meta else ''}</div>
+      <div class="cp-px"><span class="num" id="px">—</span><span id="conf"></span></div>
+      <div class="kv kv4">{kv}</div>
+      <div class="rng">{rng}</div>
+      <div class="chart" id="chart"></div>
+      <div class="links"><a id="tcg" href="https://www.tcgplayer.com/product/{esc(c.get('id'))}" rel="nofollow noopener" target="_blank">TCGplayer ↗</a><a href="/how.html#confidence">How we price</a></div>
+      <p class="empty" id="gone" hidden>Not on the board's index</p>
     </div>
   </div>
-  <p id="load-error" class="muted" hidden>This card's prices couldn't load. <a href="/pokemon/">Back to card prices</a>.</p>
-  <figure class="card chart-card mk-chart-card">
-    <div class="kicker">TCGplayer market price</div>
-    <div id="mk-chart" class="mk-chart"></div>
-  </figure>
-  <div class="card table-card mk-facts">
-    <div class="table-foot" id="mk-source"></div>
-    <div class="table-foot"><a id="mk-tcg" href="https://www.tcgplayer.com/product/{esc(c.get('id'))}" rel="nofollow noopener" target="_blank">See it on TCGplayer →</a> · <a href="/how.html">How we price →</a></div>
-  </div>
-  <section class="block mk-related" aria-labelledby="related-h">
-    <div class="block-head"><div><div class="kicker">Same set</div><h2 id="related-h">More from {esc(set_)}</h2></div></div>
-    <ul class="mk-links" id="mk-related"></ul>
-  </section>
+  <section class="cp-rel"{' hidden' if not rel else ''}><h2>{esc(set_)}</h2><div class="grid" id="rel"></div></section>
 </main>
-
-{ch['footer']}
-<script src="/assets/market.js?v={ASSET_V}"></script>
+<footer class="foot"><span class="num" id="asof">Prices as of —</span><nav><a href="/">Market</a><a href="/research.html">Research</a><a href="/how.html">How we price</a></nav><span>Not financial advice</span></footer>
+<script id="card-data" type="application/json">{data}</script>
+<script src="/assets/chart.js?v={APP_V}" defer></script>
+<script src="/assets/card.js?v={APP_V}" defer></script>
 </body>
 </html>
 """
@@ -242,7 +286,10 @@ def plan() -> dict:
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     cards = [c for c in idx.get("cards") or [] if SLUG_RE.match(str(c.get("slug") or ""))]
     ch = chrome()
-    out = {OUT / f"{c['slug']}.html": card_page(c, ch) for c in cards}
+    by_set = {}
+    for c in cards:
+        by_set.setdefault(c.get("set_slug"), []).append(c)
+    out = {OUT / f"{c['slug']}.html": card_page(c, ch, by_set.get(c.get("set_slug"))) for c in cards}
     out[OUT / "index.html"] = search_page(cards, ch)
     out[ROOT / "sitemap.xml"] = sitemap(cards)
     for name in NAV_PAGES:      # the Cards link goes up with the first pages, never before

@@ -132,65 +132,6 @@
     return fetch("data/market/sets/" + encodeURIComponent(r.ss) + ".json").then(function (x) { return x.ok ? x.json() : null; })
       .then(function (j) { setCache[r.ss] = j; return j; }).catch(function () { return null; });
   }
-  function dayNum(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5; }
-  function dayStr(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
-  function fmtDay(s) { var d = new Date(s + "T12:00:00Z"); return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
-
-  function drawChart(series, range) {
-    var end = dayNum(AS_OF), start = range === "all" ? dayNum(series[0][0]) : end - range + 1;
-    var pts = [], last = null;
-    series.forEach(function (p) { if (dayNum(p[0]) <= start) last = p[1]; });
-    if (last != null) pts.push([start, last]);
-    series.forEach(function (p) { var d = dayNum(p[0]); if (d > start && d <= end) pts.push([d, p[1]]); });
-    if (!pts.length) return '<p class="empty">No price in this window</p>';
-    start = pts[0][0];
-    pts.push([end, pts[pts.length - 1][1]]);
-    var W = 600, H = 230, L = 8, R = 56, T = 14, B = 22;
-    var lo = Math.min.apply(null, pts.map(function (p) { return p[1]; })), hi = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
-    if (hi === lo) { hi *= 1.05; lo *= 0.95; }
-    var span = Math.max(end - start, 1);
-    var X = function (d) { return L + (d - start) / span * (W - L - R); }, Y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
-    var d = "";   // a step line: the price holds until the next change
-    pts.forEach(function (p, i) { d += i ? "H" + X(p[0]).toFixed(1) + "V" + Y(p[1]).toFixed(1) : "M" + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); });
-    var area = d + "V" + (H - B) + "H" + X(start).toFixed(1) + "Z";
-    var grid = [hi, (hi + lo) / 2, lo].map(function (v) {
-      return '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="ax" x="' + (W - R + 6) + '" y="' + (Y(v) + 4).toFixed(1) + '">' + money(v) + "</text>";
-    }).join("");
-    panelState.pts = pts; panelState.X = X; panelState.Y = Y; panelState.dims = [W, H, L, R, T, B];
-    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Price chart"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>' +
-      grid + '<path class="ar" d="' + area + '"/><path class="ln" d="' + d + '"/>' +
-      '<text class="ax" x="' + L + '" y="' + (H - 6) + '">' + fmtDay(dayStr(start)) + '</text><text class="ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + fmtDay(AS_OF) + "</text>" +
-      '<line class="hv" id="hv" y1="' + T + '" y2="' + (H - B) + '" visibility="hidden"/><circle class="dot" id="hd" r="4" visibility="hidden"/>' +
-      '<rect id="hit" x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent"/></svg><div class="tip" id="tip" hidden></div>';
-  }
-  function hover(e) {
-    var ps = panelState; if (!ps || !ps.pts) return;
-    var svg = e.currentTarget.ownerSVGElement, box = svg.getBoundingClientRect(), W = ps.dims[0];
-    var cx = ((e.touches ? e.touches[0].clientX : e.clientX) - box.left) / box.width * W;
-    var day = null, val = null;
-    for (var i = 0; i < ps.pts.length; i++) { if (ps.X(ps.pts[i][0]) <= cx + 0.01) { val = ps.pts[i][1]; } }
-    var start = ps.pts[0][0], end = ps.pts[ps.pts.length - 1][0];
-    day = Math.round(start + (cx - ps.dims[2]) / (W - ps.dims[2] - ps.dims[3]) * (end - start));
-    day = Math.max(start, Math.min(end, day));
-    if (val == null) val = ps.pts[0][1];
-    var x = ps.X(day), y = ps.Y(val);
-    var hv = $("hv"), hd = $("hd"), tip = $("tip");
-    hv.setAttribute("x1", x); hv.setAttribute("x2", x); hv.setAttribute("visibility", "visible");
-    hd.setAttribute("cx", x); hd.setAttribute("cy", y); hd.setAttribute("visibility", "visible");
-    tip.hidden = false; tip.textContent = fmtDay(dayStr(day)) + " · " + money(val);
-    tip.style.left = Math.max(60, Math.min(box.width - 60, x / W * box.width)) + "px";
-  }
-  function unhover() { ["hv", "hd"].forEach(function (id) { var el = $(id); if (el) el.setAttribute("visibility", "hidden"); }); var t = $("tip"); if (t) t.hidden = true; }
-
-  function setRange(range) {
-    if (!panelState || !panelState.series) return;
-    panelState.range = range;
-    document.querySelectorAll(".rng button").forEach(function (b) { b.classList.toggle("on", b.dataset.r === String(range)); });
-    $("chart").innerHTML = drawChart(panelState.series, range === "all" ? "all" : +range);
-    var hit = $("hit");
-    if (hit) { hit.addEventListener("mousemove", hover); hit.addEventListener("touchmove", hover, { passive: true }); hit.addEventListener("mouseleave", unhover); }
-  }
-
   function openPanel(slug, push) {
     var r = BY[slug]; if (!r) return;
     panelState = { slug: slug, range: "all" };
@@ -216,8 +157,7 @@
       if (!panelState || panelState.slug !== slug) return;
       var c = j && j.cards && j.cards[slug];
       if (!c || !c.series || !c.series.length) { $("chart").innerHTML = '<p class="empty">—</p>'; return; }
-      panelState.series = c.series;
-      setRange("all");
+      MCChart.mount($("panel-in"), $("chart"), c.series, AS_OF, "all");
     });
   }
   function closePanel() {
@@ -293,10 +233,11 @@
   });
   $("panel").addEventListener("click", function (e) {
     if (e.target.closest("#x")) { closePanel(); return; }
-    var b = e.target.closest(".rng button"); if (b) { setRange(b.dataset.r); return; }
     var rr = e.target.closest(".rel .r"); if (rr) openPanel(rr.dataset.s);
   });
   $("scrim").addEventListener("click", closePanel);
   window.addEventListener("hashchange", fromHash);
+  var q0 = new URLSearchParams(location.search).get("q");
+  if (q0) { $("q").value = q0; S.q = q0; }
   if (location.hash) fromHash(); else render();
 })();

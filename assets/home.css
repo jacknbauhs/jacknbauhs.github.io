@@ -143,7 +143,7 @@ transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;box-sh
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto}
 .chart .ln{fill:none;stroke:var(--accent-text);stroke-width:1.8}
-.chart .ar{fill:url(#g)}
+.chart .ar{fill:url(#mcg)}
 .chart .gl{stroke:var(--line)}
 .chart .ax{fill:var(--muted);font:10.5px var(--mono)}
 .chart .hv{stroke:rgba(255,255,255,.35);stroke-dasharray:3 3}
@@ -179,4 +179,31 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
  .setview{padding:0 12px 10px}
  .ph .art{width:104px}
  .foot{padding:14px 12px 22px}
+}
+
+/* card pages (pokemon/<slug>.html) */
+.top form.search{margin:0}
+.cp{max-width:1180px;margin:0 auto;padding:14px 20px 10px}
+.crumbs{display:flex;gap:8px;color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.crumbs a:hover{color:var(--text)}
+.cp-top{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:28px;align-items:start}
+.cp-art{aspect-ratio:63/88;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#2a2550,#171430);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.cp-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-main{min-width:0}
+.cp h1{font-size:26px;line-height:1.2}.cp h1 .num{color:var(--muted);font-size:18px;font-weight:500}
+.cp-meta{color:var(--muted);margin-top:4px}
+.cp-px{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
+.cp-px #px{font:600 36px var(--mono)}
+.cp-px .s{color:var(--muted);font-size:12.5px}
+.kv.kv4{grid-template-columns:repeat(4,1fr)}
+.cp .chart{min-height:180px}
+.cp-rel h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px}
+.cp-rel .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media (max-width:720px){
+ .cp{padding:12px 12px 6px}
+ .cp-top{grid-template-columns:1fr;gap:16px}
+ .cp-art{width:62%;margin:0 auto}
+ .cp h1{font-size:21px}.cp-px #px{font-size:30px}
+ .kv.kv4{grid-template-columns:repeat(2,1fr)}
+ .cp-rel .grid{grid-template-columns:repeat(2,1fr);padding:0}
 }

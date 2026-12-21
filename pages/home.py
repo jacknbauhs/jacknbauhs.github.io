@@ -37,6 +37,7 @@ SETS = ROOT / "data/market/sets"
 OUT = ROOT / "index.html"
 
 THIN = ' thin" title="Thin price: this change may not be real'
+SPTHIN = ' thin" title="Thin price: this line may not be real'
 JUMP = 3.0             # one step this big (up or down) inside JUMP_DAYS marks a card thin
 JUMP_DAYS = 90
 SWING = 0.5            # two or more steps of 50% or more inside JUMP_DAYS mark a card thin
@@ -48,7 +49,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21h"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21i"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -135,7 +136,7 @@ def chg(v):
     return f'<span class="{"up" if v > 0 else "down"}">{"▲" if v > 0 else "▼"} {abs(v):,.1f}%</span>'
 
 
-def spark(vals, w=96, h=28):
+def spark(vals, w=96, h=28, thin=False):
     pts = [(i, v) for i, v in enumerate(vals) if v is not None]
     if len(pts) < 2:
         return f'<svg class="spark" width="{w}" height="{h}" aria-hidden="true"><line x1="0" y1="{h / 2}" x2="{w}" y2="{h / 2}" class="nodata"/></svg>'
@@ -143,7 +144,7 @@ def spark(vals, w=96, h=28):
     rng, n = (hi - lo) or 1, len(vals) - 1
     d = " ".join(f"{'M' if k == 0 else 'L'}{i / n * w:.1f},{h - 2 - (v - lo) / rng * (h - 4):.1f}" for k, (i, v) in enumerate(pts))
     tone = "up" if pts[-1][1] > pts[0][1] else ("down" if pts[-1][1] < pts[0][1] else "flat")
-    return f'<svg class="spark {tone}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="{d}"/></svg>'
+    return f'<svg class="spark {tone}{' thin' if thin else ''}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="{d}"/></svg>'
 
 
 CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: odd jumps or short history"),
@@ -164,7 +165,7 @@ def row_html(i, r):
     return (f'<tr data-s="{E(r["s"])}"><td class="rank">{i}</td><td class="l"><div class="cn">{art(r)}<div>'
             f'<a class="t" href="/pokemon/{E(r["s"])}.html">{E(r["t"])}</a><span class="s">{E(r["set"])} · {E(r["n"])}</span></div></div></td>'
             f'<td class="n">{money(r["p"])}</td><td class="n">{chg(r["d7"])}</td>'
-            f'<td class="n hm{THIN if r["c"] in ("thin", "check") else ""}">{chg(r["d30"])}</td><td class="hm sp">{spark(r["k"])}</td><td class="cf">{conf(r["c"])}</td></tr>')
+            f'<td class="n hm{THIN if r["c"] in ("thin", "check") else ""}">{chg(r["d30"])}</td><td class="hm sp{SPTHIN if r["c"] in ("thin", "check") else ""}">{spark(r["k"], thin=r["c"] in ("thin", "check"))}</td><td class="cf">{conf(r["c"])}</td></tr>')
 
 
 def page(as_of: date, rows: list, og_v: str = "") -> str:

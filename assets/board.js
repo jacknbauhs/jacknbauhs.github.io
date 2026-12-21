@@ -253,14 +253,14 @@
 
     for (var v = yMin; v <= yMax; v += step) {
       root.appendChild(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: COLORS.grid }));
-      root.appendChild(svgText({ x: L - 10, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Geist Mono, monospace" }, "$" + (v / 1000) + "k"));
+      root.appendChild(svgText({ x: L - 10, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Roboto Mono, monospace" }, "$" + (v / 1000) + "k"));
     }
     // month labels
     var d = parseDate(card.window.start);
     while (d.getTime() <= end) {
       var iso = d.toISOString().slice(0, 10);
       var mid = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 15)).toISOString().slice(0, 10);
-      root.appendChild(svgText({ x: x(mid), y: H - 14, "text-anchor": "middle", "font-size": 12, fill: COLORS.muted, "font-family": "Geist Mono, monospace", "letter-spacing": 1 }, MONTHS[d.getUTCMonth()].toUpperCase()));
+      root.appendChild(svgText({ x: x(mid), y: H - 14, "text-anchor": "middle", "font-size": 12, fill: COLORS.muted, "font-family": "Roboto Mono, monospace", "letter-spacing": 1 }, MONTHS[d.getUTCMonth()].toUpperCase()));
       if (iso !== card.window.start) root.appendChild(svg("line", { x1: x(iso), x2: x(iso), y1: T, y2: H - B, stroke: COLORS.grid, "stroke-dasharray": "2 6" }));
       d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
     }
@@ -268,7 +268,7 @@
     if (card.event) {
       var ex = x(card.event.date);
       root.appendChild(svg("line", { x1: ex, x2: ex, y1: T - 8, y2: H - B, stroke: COLORS.accentText, "stroke-dasharray": "3 4" }));
-      root.appendChild(svgText({ x: ex - 8, y: T + 6, "text-anchor": "end", "font-size": 11, fill: COLORS.accentText, "font-family": "Geist Mono, monospace" }, fmtDate(card.event.date).toUpperCase() + " · REPRINT ON SHELVES"));
+      root.appendChild(svgText({ x: ex - 8, y: T + 6, "text-anchor": "end", "font-size": 11, fill: COLORS.accentText, "font-family": "Roboto Mono, monospace" }, fmtDate(card.event.date).toUpperCase() + " · REPRINT ON SHELVES"));
     }
     // clean monthly median steps
     Object.keys(card.monthly_clean).forEach(function (m) {
@@ -277,7 +277,7 @@
       var xe = L + (Math.min(e, end) - start) * (W - L - R) / (end - start);
       var yy = y(card.monthly_clean[m]);
       root.appendChild(svg("line", { x1: xs + 4, x2: xe - 4, y1: yy, y2: yy, stroke: COLORS.accent, "stroke-width": 4, "stroke-linecap": "round" }));
-      root.appendChild(svgText({ x: (xs + xe) / 2, y: yy - 10, "text-anchor": "middle", "font-size": 12, fill: COLORS.accentText, "font-family": "Geist Mono, monospace" }, moneyShort(card.monthly_clean[m])));
+      root.appendChild(svgText({ x: (xs + xe) / 2, y: yy - 10, "text-anchor": "middle", "font-size": 12, fill: COLORS.accentText, "font-family": "Roboto Mono, monospace" }, moneyShort(card.monthly_clean[m])));
     });
     // sales
     var floorY = H - B - 6;
@@ -289,7 +289,7 @@
       dot.appendChild(title); root.appendChild(dot);
       if (off) {
         var nearRight = cx > W - R - 110;
-        root.appendChild(svgText({ x: nearRight ? cx - 10 : cx + 9, y: cy + 4, "text-anchor": nearRight ? "end" : "start", "font-size": 11, fill: COLORS.flagText, "font-family": "Geist Mono, monospace" }, "↓ " + money(s.price)));
+        root.appendChild(svgText({ x: nearRight ? cx - 10 : cx + 9, y: cy + 4, "text-anchor": nearRight ? "end" : "start", "font-size": 11, fill: COLORS.flagText, "font-family": "Roboto Mono, monospace" }, "↓ " + money(s.price)));
       }
     });
     return root;
@@ -315,7 +315,7 @@
     var xMin = Math.floor(lo / step) * step, xMax = Math.ceil(hi / step) * step;
     if (xMax === xMin) xMax = xMin + step;
     var x = function (v) { return L + (v - xMin) * (W - L - R) / (xMax - xMin); };
-    var mono = "Geist Mono, monospace";
+    var mono = "Roboto Mono, monospace";
     var root = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "chart", role: "img",
       "aria-label": "Change in TCGplayer's market price " + marketWords(rows).since + ": " + rows.map(function (r) {
         return str(r.name) + " " + pct(r.change_pct, 1) + (r.last && isNum(r.last.price) ? " to " + money(r.last.price) : "");
@@ -383,14 +383,14 @@
 
     for (var v = yMin; v <= yMax + 0.001; v += step) {
       root.appendChild(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: COLORS.grid }));
-      root.appendChild(svgText({ x: L - 10, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Geist Mono, monospace" }, axisMoney(v)));
+      root.appendChild(svgText({ x: L - 10, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Roboto Mono, monospace" }, axisMoney(v)));
     }
     var xl = [pts[0]];
     if (pts.length > 2) xl.push(pts[Math.floor((pts.length - 1) / 2)]);
     if (pts.length > 1) xl.push(last);
     xl.forEach(function (p, i) {
       var anchor = xl.length === 1 ? "middle" : i === 0 ? "start" : i === xl.length - 1 ? "end" : "middle";
-      root.appendChild(svgText({ x: x(p), y: H - 10, "text-anchor": anchor, "font-size": 12, fill: COLORS.muted, "font-family": "Geist Mono, monospace", "letter-spacing": 1 }, fmtDate(p.day).toUpperCase()));
+      root.appendChild(svgText({ x: x(p), y: H - 10, "text-anchor": anchor, "font-size": 12, fill: COLORS.muted, "font-family": "Roboto Mono, monospace", "letter-spacing": 1 }, fmtDate(p.day).toUpperCase()));
     });
 
     // rip zone: wherever EV per box sits above the sealed price, split at crossings
@@ -420,8 +420,8 @@
     if (Math.abs(ly.s - ly.e) < 16) { if (ly.e <= ly.s) { ly.e -= 8; ly.s += 8; } else { ly.s -= 8; ly.e += 8; } }
     var lx = x(last) - 8;
     var halo = { stroke: COLORS.surface, "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round" };
-    root.appendChild(svgText(Object.assign({ x: lx, y: ly.e - 8, "text-anchor": "end", "font-size": 12, fill: COLORS.text, "font-family": "Geist Mono, monospace" }, halo), "EV " + money(Math.round(last.e))));
-    root.appendChild(svgText(Object.assign({ x: lx, y: ly.s + 18, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Geist Mono, monospace" }, halo), "Sealed " + money(Math.round(last.s))));
+    root.appendChild(svgText(Object.assign({ x: lx, y: ly.e - 8, "text-anchor": "end", "font-size": 12, fill: COLORS.text, "font-family": "Roboto Mono, monospace" }, halo), "EV " + money(Math.round(last.e))));
+    root.appendChild(svgText(Object.assign({ x: lx, y: ly.s + 18, "text-anchor": "end", "font-size": 12, fill: COLORS.muted, "font-family": "Roboto Mono, monospace" }, halo), "Sealed " + money(Math.round(last.s))));
 
     // hover: crosshair plus a tooltip for the nearest day
     var cross = svg("line", { x1: 0, x2: 0, y1: T, y2: H - B, stroke: COLORS.muted, "stroke-dasharray": "3 4", visibility: "hidden" });

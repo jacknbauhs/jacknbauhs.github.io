@@ -68,7 +68,7 @@ def chrome() -> dict:
 MC_BAR = """<div class="mc-bar">
   <div class="mc-brand">
     <img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt="">
-    <strong>MISSION CONTROL</strong><span class="muted" style="font-size:13px">by Astronaut Time</span>
+    <strong>ASTRONAUT TIME</strong><span class="muted" style="font-size:13px">Mission Control</span>
   </div>
   <nav class="mc-nav" aria-label="Mission Control">
     <a href="/research.html#today">Today</a><a href="/">Market</a><a href="/pokemon/" class="is-active">Cards</a><a href="/research.html#flags">Flags</a><a href="/research.html#rip-ev">Rip EV</a><a href="/research.html#calls">Calls</a><a href="/research.html#drops">Drops</a>
@@ -120,7 +120,7 @@ ON = ' class="on"'
 
 def app_top() -> str:
     """The app's top bar on a card page: logo, a search that hands off to the homepage, the tabs."""
-    return ('<header class="top"><a class="brand" href="/" aria-label="Mission Control home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>MISSION CONTROL</span></a>'
+    return ('<header class="top"><a class="brand" href="/" aria-label="Astronaut Time home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>ASTRONAUT TIME</span></a>'
             '<form class="search" action="/" method="get" role="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" '
             'fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
             '<input name="q" type="search" placeholder="Search cards" autocomplete="off" aria-label="Search cards"></form>'

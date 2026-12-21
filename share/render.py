@@ -72,14 +72,14 @@ LABELS = {
     "ORGANIC": ("Clean", "chip-ok", "okc", "#6EE7B7", "A real sale of the right card. Counts in full."),
     "BEST_OFFER": ("Best offer", "chip-info", "infoc", "#7DD3FC", "Shown at the accepted price, not the asking price."),
     "RELIST": ("Relist", "chip-warn", "warnc", "#FCD34D", "The same listing sold more than once. The first sale may not have gone through. Left out of the clean median."),
-    "DUPLICATE": ("Duplicate", "chip-neutral", "neutralc", "#9A96B8", "One sale recorded twice. Counted once."),
+    "DUPLICATE": ("Duplicate", "chip-neutral", "neutralc", "#A69C8E", "One sale recorded twice. Counted once."),
     "DATA_ERROR": ("Doesn't belong", "chip-flag", "flagc", "#F472B6", "Wrong card, wrong grade, or a price no real copy sells for. Left out."),
     "EVENT_DRIVEN": ("Event", "chip-info", "infoc", "#7DD3FC", "A jump tied to news, like a reprint or a viral pull. Left out of the clean median."),
     "SUPPLY_SHOCK": ("Supply shock", "chip-warn", "warnc", "#FCD34D", "More copies selling while the price sits flat or falls."),
     "THIN_SPIKE": ("Thin spike", "chip-warn", "warnc", "#FCD34D", "Up on a handful of sales, with no volume behind it."),
     "SUSPECT_PUMP": ("Suspect pump", "chip-flag", "flagc", "#F472B6", "A spike with warning signs, like one seller doing most of the selling. Left out."),
     "SUSPECT_WASH": ("Suspect wash", "chip-flag", "flagc", "#F472B6", "The same slab selling in a loop, or bidding that looks staged. Left out."),
-    "UNCONFIRMED": ("Unconfirmed", "chip-neutral", "neutralc", "#9A96B8", "No checked sales behind the move yet."),
+    "UNCONFIRMED": ("Unconfirmed", "chip-neutral", "neutralc", "#A69C8E", "No checked sales behind the move yet."),
 }
 # The File's stance: a closed set, same as assets/board.js. Any other value is not shown. A stance is a read, not advice.
 STANCES = {"STRONG WATCH": "chip-accent", "WATCH": "chip-info", "NEUTRAL": "chip-neutral", "CAUTION": "chip-warn", "PASS": "chip-down"}
@@ -235,7 +235,7 @@ def label_info(label: str):
     if label in LABELS:
         return LABELS[label]
     text = str(label or "").lower().replace("_", " ").capitalize()
-    return (text, "chip-neutral", "neutralc", "#9A96B8", "")
+    return (text, "chip-neutral", "neutralc", "#A69C8E", "")
 
 
 def sentence(t: str) -> str:
@@ -268,12 +268,12 @@ def sky(w: int, h: int, seed: int = 7) -> str:
     rnd = random.Random(seed)
     parts = [f'<svg class="sky" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">']
     parts.append(f'<ellipse cx="{w * 0.7:.0f}" cy="{h * 0.22:.0f}" rx="{w * 0.48:.0f}" ry="{h * 0.11:.0f}" fill="none" '
-                 f'stroke="rgba(139,92,246,0.16)" stroke-width="1.5" transform="rotate(-8 {w * 0.7:.0f} {h * 0.22:.0f})"/>')
+                 f'stroke="rgba(155,106,214,0.16)" stroke-width="1.5" transform="rotate(-8 {w * 0.7:.0f} {h * 0.22:.0f})"/>')
     for _ in range(26):
         x, y = rnd.randint(0, w), rnd.randint(0, h)
         r = rnd.choice([0.8, 0.8, 1.0, 1.0, 1.2, 1.6])
         o = rnd.choice([0.25, 0.35, 0.45, 0.6, 0.8])
-        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ECEAF6" opacity="{o}"/>')
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#FDEDD2" opacity="{o}"/>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -411,25 +411,25 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
 
     v = y_min
     while v <= y_max:
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(236,234,246,0.08)"/>')
-        out.append(f'<text x="{L - 14}" y="{y(v) + 6:.1f}" text-anchor="end" font-size="18" fill="#9A96B8" {mono}>${v / 1000:g}k</text>')
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(253,237,210,0.08)"/>')
+        out.append(f'<text x="{L - 14}" y="{y(v) + 6:.1f}" text-anchor="end" font-size="18" fill="#A69C8E" {mono}>${v / 1000:g}k</text>')
         v += step
 
     d = parse_date(card["window"]["start"]).replace(day=1)
     end_date = parse_date(card["window"]["end"])
     while d <= end_date:
         mid = d.replace(day=15).isoformat()
-        out.append(f'<text x="{x(mid):.1f}" y="{H - 18}" text-anchor="middle" font-size="18" fill="#9A96B8" letter-spacing="1.5" {mono}>'
+        out.append(f'<text x="{x(mid):.1f}" y="{H - 18}" text-anchor="middle" font-size="18" fill="#A69C8E" letter-spacing="1.5" {mono}>'
                    f'{MONTHS[d.month - 1].upper()}</text>')
         if d.isoformat() != card["window"]["start"]:
             out.append(f'<line x1="{x(d.isoformat()):.1f}" x2="{x(d.isoformat()):.1f}" y1="{T}" y2="{H - B}" '
-                       f'stroke="rgba(236,234,246,0.08)" stroke-dasharray="2 6"/>')
+                       f'stroke="rgba(253,237,210,0.08)" stroke-dasharray="2 6"/>')
         d = (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
 
     if card.get("event"):
         ex = x(card["event"]["date"])
-        out.append(f'<line x1="{ex:.1f}" x2="{ex:.1f}" y1="{T - 10}" y2="{H - B}" stroke="#C4B5FD" stroke-dasharray="3 4"/>')
-        out.append(f'<text x="{ex - 10:.1f}" y="{T + 8}" text-anchor="end" font-size="17" fill="#C4B5FD" {mono}>'
+        out.append(f'<line x1="{ex:.1f}" x2="{ex:.1f}" y1="{T - 10}" y2="{H - B}" stroke="#DEAF6D" stroke-dasharray="3 4"/>')
+        out.append(f'<text x="{ex - 10:.1f}" y="{T + 8}" text-anchor="end" font-size="17" fill="#DEAF6D" {mono}>'
                    f'{fmt_date(card["event"]["date"]).upper()} · REPRINT ON SHELVES</text>')
 
     hl_month = str(highlight[0])[:7] if highlight else None
@@ -439,10 +439,10 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
         xs = L + (max(ms.toordinal(), start) - start) * (W - L - R) / (end - start)
         xe = L + (min(me.toordinal(), end) - start) * (W - L - R) / (end - start)
         yy = y(val)
-        out.append(f'<line x1="{xs + 5:.1f}" x2="{xe - 5:.1f}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>')
+        out.append(f'<line x1="{xs + 5:.1f}" x2="{xe - 5:.1f}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="#9B6AD6" stroke-width="5" stroke-linecap="round"/>')
         if m != hl_month:  # the ringed record's month carries its clean median in the ring label instead
-            out.append(f'<text x="{(xs + xe) / 2:.1f}" y="{yy - 14:.1f}" text-anchor="middle" font-size="18" fill="#C4B5FD" {mono} '
-                       f'paint-order="stroke" stroke="#0B0A14" stroke-width="6">{money_short(val)}</text>')
+            out.append(f'<text x="{(xs + xe) / 2:.1f}" y="{yy - 14:.1f}" text-anchor="middle" font-size="18" fill="#DEAF6D" {mono} '
+                       f'paint-order="stroke" stroke="#07081D" stroke-width="6">{money_short(val)}</text>')
 
     floor_y = H - B - 8
     for s in card["sales"]:
@@ -450,9 +450,9 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
         off = s["price"] < y_min
         cy = floor_y if off else y(s["price"])
         lab = s.get("label")
-        color = {"DATA_ERROR": "#F472B6", "RELIST": "#FCD34D", "DUPLICATE": "#9A96B8"}.get(lab, "#ECEAF6")
+        color = {"DATA_ERROR": "#F472B6", "RELIST": "#FCD34D", "DUPLICATE": "#A69C8E"}.get(lab, "#FDEDD2")
         clean = lab == "ORGANIC"
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{6 if clean else 8}" fill="{"#0B0A14" if clean else color}" '
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{6 if clean else 8}" fill="{"#07081D" if clean else color}" '
                    f'stroke="{color}" stroke-width="2.5"/>')
         hit = highlight and s["date"] == highlight[0] and abs(s["price"] - highlight[1]) < 0.01
         if off and not hit:
@@ -468,7 +468,7 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
             tx = min(max(cx, L + half), W - R - half)
             ty = cy - 30 if cy - 30 > T + 26 else cy + 42
             out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="17" fill="{color}" {mono} '
-                       f'paint-order="stroke" stroke="#0B0A14" stroke-width="6">{label}</text>')
+                       f'paint-order="stroke" stroke="#07081D" stroke-width="6">{label}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -497,11 +497,13 @@ class Kit:
         # Relative, so the filled HTML finds the fonts both from the local server and opened as a file.
         fonts_rel = os.path.relpath(FONTS, html_path.parent).replace(os.sep, "/")
         ctx["fonts"] = fonts_rel
+        assets_rel = os.path.relpath(ROOT / "assets", html_path.parent).replace(os.sep, "/")
+        ctx["assets"] = assets_rel
         ctx["sky"] = sky(w, h)
         html = self.env.get_template(template).render(**ctx)
         html_path.write_text(html, encoding="utf-8")
         # The hash ignores the fonts path, so the same data renders to the same hash on any machine.
-        digest = hashlib.sha256(html.replace(fonts_rel, "FONTS").encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(html.replace(fonts_rel, "FONTS").replace(assets_rel, "ASSETS").encode("utf-8")).hexdigest()
         self.pages.append({"name": name, "html": html_path, "png": self.out / f"{name}.png",
                            "w": w, "h": h, "caption": caption, "alt": alt, "hash": digest})
 
@@ -543,7 +545,7 @@ class Kit:
                   "l2": sentence(f.get("dek")) or ""},
                  alt=f"The File on the Astronaut Time board: {sentence(hl)} No move passed the board's 7-day rule this week.")
         else:
-            tile("tile-file", "The File", "Mission Control", "",
+            tile("tile-file", "The File", "Card Market", "",
                  {"eyebrow": "Every sale checked before it counts", "big": "—", "big_size": "md",
                   "l1": "The file starts with the first hand-checked card.", "l2": ""},
                  alt="The File on the Astronaut Time board starts with the first hand-checked card.")
@@ -568,13 +570,13 @@ class Kit:
                   "l2": "Each one is labeled on the board with the reason."},
                  alt=f"What got caught: {head['value']} of {head.get('of')} {head.get('label', '')}, each labeled with the reason.")
         elif feed_head.get("value") is not None and not feed.get("pending"):
-            tile("tile-flags", "What got caught", f"Mission Control · {fmt_date(feed.get('as_of'))}", "flag",
+            tile("tile-flags", "What got caught", f"Card Market · {fmt_date(feed.get('as_of'))}", "flag",
                  {"eyebrow": "Last complete week", "big": pct(feed_head["value"]).lstrip("+"), "big_class": "flagc",
                   "l1": sentence(feed_head.get("label", "of sold dollar volume flagged")),
                   "l2": "Suspect pumps, washes and data errors, taken out before the math."},
                  alt=f"What got caught last week: {pct(feed_head['value'])} {feed_head.get('label', '')}.")
         else:
-            tile("tile-flags", "What got caught", "Mission Control", "flag",
+            tile("tile-flags", "What got caught", "Card Market", "flag",
                  {"eyebrow": "Sale Integrity Layer", "big": "—", "big_size": "md", "big_class": "flagc",
                   "l1": "Flags start with the first checked sales.", "l2": ""},
                  alt="Flags on the Astronaut Time board start with the first checked sales.")
@@ -599,7 +601,7 @@ class Kit:
                   "small": "call" if n == 1 else "calls", "l1": l1, "l2": record + "Misses stay up."},
                  alt=f"{n} call{'s' if n != 1 else ''} on the record, dated the day they went public. {l1} Misses stay up.")
         else:
-            tile("tile-calls", "Calls on the record", "Mission Control", "warn",
+            tile("tile-calls", "Calls on the record", "Card Market", "warn",
                  {"eyebrow": "Dated, then checked in public", "big": "0", "small": "calls",
                   "l1": "The first call goes up the day it goes public.", "l2": "Misses stay up."},
                  alt="No calls on the record yet. The first goes up the day it goes public; misses stay up.")
@@ -617,7 +619,7 @@ class Kit:
                   "l1": nd["name"], "l2": nd.get("detail", "")},
                  alt=f"Next drop: {nd['name']} ({nd.get('game', '')}), {when}. {nd.get('detail', '')}")
         else:
-            tile("tile-drop", "Next drop", "Mission Control", "",
+            tile("tile-drop", "Next drop", "Card Market", "",
                  {"eyebrow": "Release calendar", "big": "—", "big_size": "md", "big_class": "accentc",
                   "l1": "Nothing dated on the calendar right now.", "l2": ""},
                  alt="Nothing dated on the release calendar right now.")
@@ -908,7 +910,7 @@ class Kit:
                 text, chip, color, _, meaning = label_info(it["label"])
                 big = pct(it.get("claimed_change_pct"))
                 self.page("flag.html", f"flag-{fas}-feed-{i:02d}-{slug(it['name'])}-{slug(text)}", {
-                    "kicker": f"Flagged · {fmt_date(fas)}", "tag": f"Mission Control · {fmt_date(fas)}", "tag_class": "flag",
+                    "kicker": f"Flagged · {fmt_date(fas)}", "tag": f"Card Market · {fmt_date(fas)}", "tag_class": "flag",
                     "name": it["name"], "sub": it.get("set", ""),
                     "big": big, "big_size": "" if len(big) <= 6 else "md", "big_class": color,
                     "beside_1": "is what the", "beside_2": "chart claims.",
@@ -1157,9 +1159,9 @@ class Kit:
             headline = "The card market, every number dated and sourced."
             lede = "Prices, dated calls, release dates. Every number carries its source and its date."
         self.page("og.html", "og-board", {
-            "frame_class": "og", "kicker": "Mission Control", "tag": f"Updated {fmt_date(updated)}",
+            "frame_class": "og", "kicker": "Card Market", "tag": f"Updated {fmt_date(updated)}",
             "headline": headline, "lede": lede, "stat": stat,
-        }, caption="", alt=f"Mission Control by Astronaut Time: {headline[:1].lower()}{headline[1:]}", w=OG_W, h=OG_H)
+        }, caption="", alt=f"Astronaut Time: {headline[:1].lower()}{headline[1:]}", w=OG_W, h=OG_H)
 
     # --- render ---
     def screenshot(self, changed_only: bool = False):

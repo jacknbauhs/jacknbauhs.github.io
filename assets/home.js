@@ -82,21 +82,68 @@
       '</div><div class="row"><span class="p">' + money(r.p) + "</span>" + spark(r.k, 64, 20) + "</div></div></div>";
   }
   function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : null; }
-  function setsHtml() {
-    var g = {};
+  /* Sets: a treemap. Area is the set's tracked value (the sum of its cards' prices on the board), colour its median
+     7-day move over cards with a recent, non-thin price; a set with none is grey and shows a dash. */
+  function setStats() {
+    var g = {}, q = S.q.trim().toLowerCase();
     ROWS.forEach(function (r) { (g[r.ss] = g[r.ss] || []).push(r); });
-    var q = S.q.trim().toLowerCase();
     return Object.keys(g).map(function (ss) {
       var rs = g[ss], ok = rs.filter(function (r) { return r.c === "ok" && r.d7 != null; });
       return { ss: ss, name: rs[0].set, n: rs.length, val: rs.reduce(function (s, r) { return s + r.p; }, 0),
-               d7: ok.length ? Math.round(median(ok.map(function (r) { return r.d7; })) * 10) / 10 : null,
-               top: rs.reduce(function (a, b) { return b.p > a.p ? b : a; }) };
+               d7: ok.length ? Math.round(median(ok.map(function (r) { return r.d7; })) * 10) / 10 : null };
     }).filter(function (s) { return !q || s.name.toLowerCase().indexOf(q) >= 0; })
-      .sort(function (a, b) { return b.val - a.val; })
-      .map(function (s) {
-        return '<div class="sv" data-ss="' + esc(s.ss) + '">' + thumb(s.top) + '<div class="b"><div class="t">' + esc(s.name) + '</div><div class="s">' +
-          s.n + (s.n === 1 ? " card" : " cards") + '</div></div><div class="r"><div>' + money(s.val) + "</div><div>" + chg(s.d7) + "</div></div></div>";
-      }).join("");
+      .sort(function (a, b) { return b.val - a.val; });
+  }
+  function worst(row, side) {
+    var s = 0, mx = 0, mn = Infinity;
+    row.forEach(function (r) { s += r.a; mx = Math.max(mx, r.a); mn = Math.min(mn, r.a); });
+    return Math.max(side * side * mx / (s * s), s * s / (side * side * mn));
+  }
+  function squarify(items, x, y, w, h) {
+    var out = [];
+    items = items.slice();
+    while (items.length) {
+      var side = Math.min(w, h), row = [items.shift()];
+      while (items.length && worst(row.concat(items[0]), side) <= worst(row, side)) row.push(items.shift());
+      var sum = row.reduce(function (t, r) { return t + r.a; }, 0);
+      if (w >= h) {
+        var cw = sum / h, yy = y;
+        row.forEach(function (r) { var rh = r.a / cw; out.push({ s: r.s, x: x, y: yy, w: cw, h: rh }); yy += rh; });
+        x += cw; w -= cw;
+      } else {
+        var ch = sum / w, xx = x;
+        row.forEach(function (r) { var rw = r.a / ch; out.push({ s: r.s, x: xx, y: y, w: rw, h: ch }); xx += rw; });
+        y += ch; h -= ch;
+      }
+    }
+    return out;
+  }
+  function heatColor(v) {
+    if (v == null) return "var(--surface)";
+    if (Math.abs(v) < 0.05) return "#1C1938";
+    var t = Math.min(Math.abs(v) / 10, 1), a = (0.14 + 0.62 * t).toFixed(2);
+    return v > 0 ? "rgba(52,211,153," + a + ")" : "rgba(248,113,113," + a + ")";
+  }
+  function signed(v) { return v == null ? "—" : Math.abs(v) < 0.05 ? "0.0%" : (v > 0 ? "▲ " : "▼ ") + Math.abs(v).toFixed(1) + "%"; }
+  function renderHeat() {
+    var box = $("setview"), sets = setStats();
+    if (!sets.length) { box.innerHTML = ""; return false; }
+    var W = box.clientWidth || 360, H = W > 720 ? Math.max(460, Math.min(Math.round(W * 0.5), innerHeight - 230)) : Math.round(W * 1.55);
+    var total = sets.reduce(function (t, s) { return t + s.val; }, 0);
+    var items = sets.map(function (s) { return { s: s, a: s.val / total * W * H }; });
+    var html = squarify(items, 0, 0, W, H).map(function (t) {
+      t.x = Math.min(t.x, W - 1); t.y = Math.min(t.y, H - 1);       // float drift at the tail
+      t.w = Math.max(1, Math.min(t.w, W - t.x)); t.h = Math.max(1, Math.min(t.h, H - t.y));
+      var s = t.s, big = t.w > 92 && t.h > 42, bigger = t.w > 130 && t.h > 72;
+      var tip = s.name + " · " + money(s.val) + " · 7d " + signed(s.d7) + " · " + s.n + (s.n === 1 ? " card" : " cards");
+      return '<div class="ht' + (Math.min(t.w, t.h) < 16 ? " sm" : "") + '" data-ss="' + esc(s.ss) + '" title="' + esc(tip) + '" style="left:' + t.x.toFixed(1) + "px;top:" + t.y.toFixed(1) +
+        "px;width:" + t.w.toFixed(1) + "px;height:" + t.h.toFixed(1) + "px;background:" + heatColor(s.d7) + '">' +
+        (big ? '<span class="hn">' + esc(s.name) + '</span><span class="hc">' + signed(s.d7) + "</span>" : "") +
+        (bigger ? '<span class="hv num">' + money(s.val) + "</span>" : "") + "</div>";
+    }).join("");
+    box.style.height = H + "px";
+    box.innerHTML = html + '<div class="hlegend" aria-hidden="true"><span>▼ 10%</span><i></i><span>▲ 10%</span><span class="hk">Size: value · Color: 7d</span></div>';
+    return true;
   }
 
   function render() {
@@ -106,8 +153,7 @@
     $("setview").hidden = !sets;
     if (sets) {
       $("tbl").hidden = true; $("grid").hidden = true; $("more").hidden = true;
-      var h = setsHtml();
-      $("setview").innerHTML = h; $("empty").hidden = !!h; $("count").textContent = "";
+      $("empty").hidden = renderHeat(); $("count").textContent = "";
       return;
     }
     var list = pick(), shown = list.slice(0, S.limit);
@@ -237,6 +283,8 @@
   });
   $("scrim").addEventListener("click", closePanel);
   window.addEventListener("hashchange", fromHash);
+  var rt;
+  window.addEventListener("resize", function () { if (S.tab === "sets") { clearTimeout(rt); rt = setTimeout(renderHeat, 120); } });
   var q0 = new URLSearchParams(location.search).get("q");
   if (q0) { $("q").value = q0; S.q = q0; }
   if (location.hash) fromHash(); else render();

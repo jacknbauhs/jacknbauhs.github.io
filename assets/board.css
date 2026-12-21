@@ -364,3 +364,6 @@ table.data.rip th { white-space: nowrap; }
 .how-card p { margin: 0 0 10px; line-height: 1.6; color: var(--text-2); max-width: 72ch; }
 .how-card p:last-child { margin-bottom: 0; }
 .how-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent-text); }
+
+/* The Astronaut Time helmet logo: pixel art, drawn at its native 34x31 grid so it stays crisp. */
+.logo-px{display:block;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}

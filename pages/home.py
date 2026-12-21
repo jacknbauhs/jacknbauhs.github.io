@@ -7,10 +7,12 @@ HTML. Every card's row is also embedded as JSON, so assets/home.js sorts, filter
 without another request. The panel fetches the card's set file for the full history.
 
 Confidence, per card (shown as an icon, explained on how.html#confidence):
-  ok      TCGplayer's market price, changed in the last 14 days
-  thin    one step of 3x or more, up or down, inside 90 days: one odd sale or a mismatched listing moved it.
-          Thin cards keep their price but never feed the ticker, the tiles or the Movers tab.
-  stale   no price change in over 14 days (or Mission Control marked it stale)
+  ok      TCGplayer's market price, changed in the last 7 days, with a steady history
+  thin    any of: one step of 3x or more inside 90 days; two or more steps of 50% or more inside 90 days;
+          a 30-day change of 100% or more, up or down; under 45 days of history. One odd sale, a
+          mismatched listing or a short series can move these, so the change may not be real.
+  stale   no price change in over 7 days (or Mission Control marked it stale)
+  Thin and stale cards keep their price but never feed the ticker, the tiles or the Movers tab.
 
 Run:  python pages/home.py            (writes index.html when it changed; prints what it did)
       python pages/home.py --check    (exit 1 when index.html would change; writes nothing)
@@ -34,12 +36,15 @@ OUT = ROOT / "index.html"
 THIN = ' thin" title="Thin price: this change may not be real'
 JUMP = 3.0             # one step this big (up or down) inside JUMP_DAYS marks a card thin
 JUMP_DAYS = 90
-STALE_DAYS = 14
+SWING = 0.5            # two or more steps of 50% or more inside JUMP_DAYS mark a card thin
+BIG_30D = 100.0        # a 30-day change this big (in %, up or down) marks a card thin
+MIN_HISTORY = 45       # days; a shorter series is thin
+STALE_DAYS = 7
 SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-21e"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-21f"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -68,7 +73,10 @@ def build_rows(idx: dict, series: dict) -> tuple[date, list]:
         before = price_on(pts, start)
         if before is not None:
             steps.insert(0, before)
-        thin = any(max(a, b) / min(a, b) >= JUMP for a, b in zip(steps, steps[1:]) if a and b)
+        ratios = [max(a, b) / min(a, b) for a, b in zip(steps, steps[1:]) if a and b]
+        first = pts[0][0] if pts else as_of
+        thin = (any(x >= JUMP for x in ratios) or sum(x >= 1 + SWING for x in ratios) >= 2
+                or abs(c.get("ch30") or 0) >= BIG_30D or (as_of - first).days < MIN_HISTORY)
         stale = bool(c.get("stale")) or (as_of - date.fromisoformat(c["price_date"])).days > STALE_DAYS
         year = int(str(c.get("released") or "0")[:4] or 0)
         spark = [price_on(pts, as_of - timedelta(days=i)) for i in range(SPARK_DAYS - 1, -1, -1)]
@@ -112,8 +120,8 @@ def spark(vals, w=96, h=28):
     return f'<svg class="spark {tone}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="{d}"/></svg>'
 
 
-CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: price jumped 3x in one step"),
-        "stale": ("◷", "Stale: unchanged 2+ weeks")}
+CONF = {"ok": ("●", "Market price, recent"), "thin": ("▲", "Thin: odd jumps or short history"),
+        "stale": ("◷", "Stale: unchanged 7+ days")}
 
 
 def conf(c):

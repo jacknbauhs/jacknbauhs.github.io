@@ -36,7 +36,7 @@ OUT = ROOT / "pokemon"
 OG = f"{SITE}/assets/og.png"
 STATIC_PAGES = ("", "how.html", "calls.html", "pokemon/")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,160}$")
-ASSET_V = "2026-11-17"
+ASSET_V = "2026-12-22p"
 
 
 def esc(s) -> str:
@@ -67,7 +67,7 @@ def chrome() -> dict:
 
 MC_BAR = """<div class="mc-bar">
   <div class="mc-brand">
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="none" stroke="#C4B5FD" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#8B5CF6" stroke-width="1.6" transform="rotate(-20 16 16)"/></svg>
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="none" stroke="#DEAF6D" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#9B6AD6" stroke-width="1.6" transform="rotate(-20 16 16)"/></svg>
     <strong>MISSION CONTROL</strong><span class="muted" style="font-size:13px">by Astronaut Time</span>
   </div>
   <nav class="mc-nav" aria-label="Mission Control">
@@ -99,12 +99,12 @@ def head(title: str, description: str, url: str, extra: str = "") -> str:
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{OG}">
-<meta name="theme-color" content="#0B0A14">
+<meta name="theme-color" content="#07081D">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/board.css?v=2026-11-15b">
+<link rel="stylesheet" href="/assets/board.css?v=2026-12-22p">
 <link rel="stylesheet" href="/assets/market.css?v={ASSET_V}">
 {extra}</head>"""
 
@@ -114,14 +114,14 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-APP_V = "2026-12-21e"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+APP_V = "2026-12-22p"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
 ON = ' class="on"'
 
 
 def app_top() -> str:
     """The app's top bar on a card page: logo, a search that hands off to the homepage, the tabs."""
     return ('<header class="top"><a class="brand" href="/" aria-label="Mission Control home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">'
-            '<circle cx="16" cy="16" r="8" fill="none" stroke="#C4B5FD" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#8B5CF6" '
+            '<circle cx="16" cy="16" r="8" fill="none" stroke="#DEAF6D" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#9B6AD6" '
             'stroke-width="1.6" transform="rotate(-20 16 16)"/></svg><span>MISSION CONTROL</span></a>'
             '<form class="search" action="/" method="get" role="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" '
             'fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
@@ -178,7 +178,7 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG}">
-<meta name="theme-color" content="#0B0A14">
+<meta name="theme-color" content="#07081D">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>

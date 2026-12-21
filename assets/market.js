@@ -9,7 +9,7 @@
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var SVGNS = "http://www.w3.org/2000/svg";
-  var LINE = ["#A78BFA", "#34D399", "#FBBF24", "#7DD3FC"];
+  var LINE = ["#9B6AD6", "#34D399", "#DEAF6D", "#7DD3FC"];
   var MAX_COMPARE = 4, PAGE = 100;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -86,7 +86,7 @@
     var s = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria || "Price history" });
     for (var v = lo; v <= hi + step / 2; v += step) {
       s.appendChild(svg("line", { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: "rgba(236,234,246,0.08)" }));
-      s.appendChild(svgText({ x: pad.l - 8, y: y(v) + 4, "text-anchor": "end", fill: "#9A96B8", "font-size": 11, "font-family": "Geist Mono, monospace" }, fmt(v)));
+      s.appendChild(svgText({ x: pad.l - 8, y: y(v) + 4, "text-anchor": "end", fill: "#A69C8E", "font-size": 11, "font-family": "Geist Mono, monospace" }, fmt(v)));
     }
     if (opts.baseline != null) s.appendChild(svg("line", { x1: pad.l, x2: W - pad.r, y1: y(opts.baseline), y2: y(opts.baseline), stroke: "rgba(236,234,246,0.3)", "stroke-dasharray": "3 4" }));
     // month ticks
@@ -96,8 +96,8 @@
     ticks.forEach(function (t, i) {
       if (i % every) return;
       var dt = new Date(t), iso = dt.toISOString().slice(0, 10), xx = x(iso);
-      s.appendChild(svg("line", { x1: xx, x2: xx, y1: H - pad.b, y2: H - pad.b + 4, stroke: "#9A96B8" }));
-      s.appendChild(svgText({ x: xx, y: H - 8, "text-anchor": "middle", fill: "#9A96B8", "font-size": 11, "font-family": "Geist Mono, monospace" },
+      s.appendChild(svg("line", { x1: xx, x2: xx, y1: H - pad.b, y2: H - pad.b + 4, stroke: "#A69C8E" }));
+      s.appendChild(svgText({ x: xx, y: H - 8, "text-anchor": "middle", fill: "#A69C8E", "font-size": 11, "font-family": "Geist Mono, monospace" },
         MONTHS[dt.getUTCMonth()] + (dt.getUTCMonth() === 0 ? " " + dt.getUTCFullYear() : "")));
     });
     lines.forEach(function (ln) {

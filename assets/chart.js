@@ -67,7 +67,7 @@
         '<text class="ax" x="' + (W - R + 6) + '" y="' + (Y(v) + 4).toFixed(1) + '">' + money(v) + "</text>";
     }).join("");
     box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Price chart">' +
-      '<defs><linearGradient id="mcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>' +
+      '<defs><linearGradient id="mcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B6AD6" stop-opacity=".35"/><stop offset="1" stop-color="#9B6AD6" stop-opacity="0"/></linearGradient></defs>' +
       grid + '<path class="ar" d="' + area + '"/><path class="ln" d="' + d + '"/>' +
       '<text class="ax" x="' + L + '" y="' + (H - 6) + '">' + fmtDay(dayStr(start)) + '</text>' +
       '<text class="ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + fmtDay(asOf) + "</text>" +

@@ -19,7 +19,7 @@
 .mk-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 18px; }
 .mk-search { flex: 1 1 280px; }
 .mk-search input, .mk-sort select { width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
-.mk-search input:focus, .mk-sort select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mk-search input:focus, .mk-sort select:focus { outline: 2px solid var(--accent-line); outline-offset: 1px; }
 .mk-sort { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .mk-sort select { width: auto; text-transform: none; letter-spacing: 0; font-family: var(--font); }
 .mk-table td a { color: var(--text); font-weight: 500; }

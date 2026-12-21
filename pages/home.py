@@ -80,7 +80,7 @@ def load(root: Path = ROOT):
         img = c.get("image") or ""
         cards.append({
             "slug": c["slug"], "t": c.get("title") or c.get("name") or "Card", "n": c.get("number") or "",
-            "p": c.get("printing") or "", "set": c.get("set") or "", "rel": rel,
+            "p": c.get("printing") or "", "set": c.get("set") or "", "ss": c.get("set_slug") or "", "rel": rel,
             "era": "vintage" if rel and rel < VINTAGE_BEFORE else ("modern" if rel >= MODERN_FROM else "mid"),
             "promo": c.get("rarity") == "Promo", "price": c.get("price"), "pd": c.get("price_date"),
             "c1": pct(value_on(s, asof - dt.timedelta(days=1)), value_on(s, asof)) if s else None,

@@ -105,8 +105,6 @@
     var h = e.target.closest("th[data-k]");
     if (h) { setSort(h.getAttribute("data-k")); return; }
     if (e.target.id === "more") { S.shown += 50; render(); return; }
-    var tr = e.target.closest("tr[data-h]");
-    if (tr && !e.target.closest("a")) location.href = tr.getAttribute("data-h");
   });
   $("#chips").addEventListener("click", function (e) {
     var b = e.target.closest(".chip");
@@ -125,6 +123,128 @@
       $("#list").scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  // ---- card panel (Phase 2): opens over the list, one shareable link per card: /?c=<slug> ----
+  var BY = {}, SETS = {}, P = { c: null, rng: "30", from: null };
+  C.forEach(function (c) { BY[c.slug] = c; });
+  var panel = $("#panel"), scrim = $("#scrim");
+  function day(s) { return new Date(s + "T00:00:00Z"); }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function fmtDay(s) { var d = day(s); return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+  function big(c) { return c.img.replace("_400w", "_in_1000x1000"); }
+  function shareUrl(c) { return location.origin + "/?c=" + encodeURIComponent(c.slug); }
+  // the daily step series from change points, as_of back to the start of the range
+  function daily(series, days) {
+    var end = day(D.as_of), first = series.length ? day(series[0][0]) : end, start = days ? new Date(end - days * 864e5) : first, out = [], i = 0, v = null;
+    if (start < first) start = first;
+    for (var t = new Date(first); t <= end; t = new Date(+t + 864e5)) {
+      var k = iso(t);
+      while (i < series.length && series[i][0] <= k) v = series[i++][1];
+      if (t >= start && isN(v)) out.push([k, v]);
+    }
+    return out;
+  }
+  function fromSpark(c, days) {
+    var out = [], end = day(D.as_of);
+    c.spark.forEach(function (v, i) { if (isN(v) && i >= 30 - days) out.push([iso(new Date(end - (30 - i) * 864e5)), v]); });
+    return out;
+  }
+  function points(c) {
+    var d = { "7": 7, "30": 30, "90": 90, all: 0 }[P.rng], s = SETS[c.ss] && SETS[c.ss].cards && SETS[c.ss].cards[c.slug];
+    if (s && s.series) return daily(s.series, d);
+    return d && d <= 30 ? fromSpark(c, d) : null;   // 90D and All wait for the set file
+  }
+  function drawChart() {
+    var box = $("#pn-chart"), c = P.c; if (!box || !c) return;
+    var pts = points(c);
+    if (pts === null) { box.innerHTML = '<div class="msg">Loading</div>'; return; }
+    if (pts.length < 2) { box.innerHTML = '<div class="msg">—</div>'; return; }
+    var W = 1000, H = 300, vals = pts.map(function (p) { return p[1]; }), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), r = hi - lo || 1;
+    var X = function (i) { return i / (pts.length - 1) * W; }, Y = function (v) { return H - (v - lo) / r * H; };
+    var line = pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ");
+    var col = vals[vals.length - 1] > vals[0] ? "var(--up)" : vals[vals.length - 1] < vals[0] ? "var(--down)" : "var(--muted)";
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="' + col +
+      '" stroke-width="2.2" vector-effect="non-scaling-stroke" points="' + line + '"/><line id="pn-x" y1="0" y2="' + H +
+      '" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>' +
+      '<div class="ax"><span>' + fmtDay(pts[0][0]) + "</span><span>" + money(lo) + " – " + money(hi) + "</span><span>" + fmtDay(pts[pts.length - 1][0]) + "</span></div>" +
+      '<div class="tip" id="pn-tip" hidden></div>';
+    var svg = box.querySelector("svg"), x = $("#pn-x"), tip = $("#pn-tip");
+    function at(e) {
+      var b = svg.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - b.left;
+      var i = Math.max(0, Math.min(pts.length - 1, Math.round(cx / b.width * (pts.length - 1))));
+      x.setAttribute("x1", X(i)); x.setAttribute("x2", X(i)); x.setAttribute("visibility", "visible");
+      tip.hidden = false; tip.textContent = fmtDay(pts[i][0]) + " · " + money(pts[i][1]);
+      tip.style.left = Math.max(60, Math.min(box.clientWidth - 60, 10 + i / (pts.length - 1) * b.width)) + "px";
+    }
+    function off() { x.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    box.onmousemove = at; box.ontouchstart = at; box.ontouchmove = at; box.onmouseleave = off; box.ontouchend = off;
+  }
+  function loadSet(c) {
+    if (!c.ss || SETS[c.ss]) return;
+    SETS[c.ss] = {};
+    fetch("/data/market/sets/" + c.ss + ".json").then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { SETS[c.ss] = j || {}; if (P.c && P.c.ss === c.ss) drawChart(); })
+      .catch(function () { SETS[c.ss] = { cards: {} }; if (P.c && P.c.ss === c.ss) drawChart(); });
+  }
+  function sameSet(c) {
+    return C.filter(function (x) { return x.set === c.set && x.slug !== c.slug; }).slice(0, 8).map(function (x) {
+      return '<a href="' + href(x) + '"><img loading="lazy" src="' + x.img + '" alt=""><span>' + esc(x.t) + '</span><span class="num">' + money(x.price) + "</span></a>";
+    }).join("");
+  }
+  function openCard(slug, push) {
+    var c = BY[slug]; if (!c) return false;
+    if (!P.c) P.from = document.activeElement;
+    P.c = c;
+    var same = sameSet(c);
+    panel.innerHTML = '<div class="pn-top"><button class="ibtn x" type="button" id="pn-close" aria-label="Close">×</button><span class="sp"></span>' +
+      '<button class="ibtn" type="button" id="pn-copy">Copy link</button><a class="ibtn" style="display:grid;place-items:center" href="' + href(c) + '">Card page</a></div>' +
+      '<div class="pn-hd"><img class="pn-art" src="' + big(c) + '" alt="' + esc(c.t) + '"><div style="min-width:0"><h2 class="pn-t" id="pn-t">' + esc(c.t) +
+      ' <span class="dash">' + esc(c.n) + '</span></h2><div class="pn-s">' + esc(c.set) + (c.p && c.p !== "Normal" ? " · " + esc(c.p) : "") + "</div>" +
+      '<div class="pn-p">' + money(c.price) + '</div><div class="pn-d">' + (c.pd ? "Daily price · " + fmtDay(c.pd) : "—") + "</div>" +
+      '<dl class="pn-ch"><dt>24h</dt><dt>7d</dt><dt>30d</dt><dd class="num" style="text-align:left">' + chg(c.c1) + '</dd><dd class="num" style="text-align:left">' + chg(c.c7) +
+      '</dd><dd class="num" style="text-align:left">' + chg(c.c30) + "</dd></dl>" +
+      (c.conf === "thin" ? '<div class="pn-thin" title="' + esc(c.why.join(", ")) + '"><i></i>Thin data</div>' : "") + "</div></div>" +
+      '<div class="rng" role="group" aria-label="Range">' + [["7", "7D"], ["30", "30D"], ["90", "90D"], ["all", "All"]].map(function (r) {
+        return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (P.rng === r[0]) + '">' + r[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="chart" id="pn-chart"></div>' + (same ? '<h3 class="pn-h">Same set</h3><div class="same">' + same + "</div>" : "");
+    panel.hidden = false; scrim.hidden = false; document.body.classList.add("lock");
+    panel.scrollTop = 0;
+    document.title = c.t + " " + c.n + " · Mission Control";
+    if (push) history.pushState({ c: slug }, "", "/?c=" + encodeURIComponent(slug));
+    drawChart(); loadSet(c);
+    $("#pn-close").focus();
+    return true;
+  }
+  var baseTitle = document.title;
+  function closeCard(push) {
+    if (!P.c) return;
+    P.c = null; panel.hidden = true; scrim.hidden = true; panel.innerHTML = ""; document.body.classList.remove("lock");
+    document.title = baseTitle;
+    if (push) history.pushState({}, "", "/");
+    if (P.from && P.from.focus) P.from.focus();
+  }
+  function slugOf(a) { var m = /^\/pokemon\/([^/]+)\.html$/.exec(a.getAttribute("href") || ""); return m && BY[m[1]] ? m[1] : null; }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest("#pn-close") || e.target === scrim) { closeCard(true); return; }
+    var rb = e.target.closest(".rng button");
+    if (rb) { P.rng = rb.getAttribute("data-r"); panel.querySelectorAll(".rng button").forEach(function (b) { b.setAttribute("aria-pressed", b === rb); }); drawChart(); return; }
+    if (e.target.closest("#pn-copy")) {
+      var b = $("#pn-copy"), u = shareUrl(P.c);
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Copy failed"; });
+      return;
+    }
+    var a = e.target.closest('a[href^="/pokemon/"]'), slug = a && !a.closest(".pn-top") && slugOf(a);
+    if (!slug) { var tr = !e.target.closest("a") && e.target.closest("tr[data-h]"); slug = tr && slugOf({ getAttribute: function () { return tr.getAttribute("data-h"); } }); }
+    if (slug) { e.preventDefault(); openCard(slug, true); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && P.c) closeCard(true); });
+  window.addEventListener("popstate", function () {
+    var s = new URLSearchParams(location.search).get("c");
+    if (s && BY[s]) openCard(s, false); else closeCard(false);
+  });
+  var first = new URLSearchParams(location.search).get("c");
+  if (first) openCard(first, false);
 
   // The server-rendered table already shows the default view; re-render only if a saved choice differs.
   if (S.view !== "table") render();

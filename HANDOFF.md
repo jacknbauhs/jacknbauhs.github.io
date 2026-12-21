@@ -1,6 +1,6 @@
 # HANDOFF: the board homepage rebuild (board.jacknbauhs.com)
 
-Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** Phase 2 is next. Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** **Phase 2 (the card panel) is built and tested, and it's waiting for Jack's OK.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
 
 ## Phase 1: the homepage
 
@@ -43,6 +43,17 @@ python3 -m http.server 8765             # from the repo root
 - **Roll back:** revert that merge commit on `main` (`git revert -m 1 <merge>`). Pages republishes the old homepage. The data files are separate and are unaffected either way.
 - **Nightly data:** Mission Control's `board_publish` job (08:15 CT) commits `data/*.json` through the GitHub API. Then `render.yml` rebuilds `index.html`, `card.html`, `pokemon/*` and the share images, and commits them. Phase 1 must keep `index.html` in step with that workflow: the workflow, not a hand edit, should write the current data into the HTML. **That means a change to `pages/build.py` or `render.yml`, which needs Jack's approval first.** The nightly job itself would not change.
 
+## Phase 2: the card panel
+
+- **Opens from:** a table row, a grid card, a ticker item, a tile, or a same-set card. Desktop shows a 480px side panel; phone shows it full screen.
+- **Shows:** big art, price, the date the price is from ("Daily price · Dec 6"), and 24h, 7d and 30d changes. A "Thin data" badge appears when it applies (hover shows the reasons).
+- **Chart:** 7D, 30D, 90D and All, with a hover or touch crosshair and the date and price under it. 7D and 30D draw at once from the inlined data. 90D and All fetch that set's static file, `data/market/sets/<set>.json`, from the same site on first open, with no new service. History starts Sep 28, so 90D and All are almost the same today.
+- **Same set:** up to 8 cards from the same set, by price.
+- **Shareable link:** every card has `/?c=<slug>`, which opens the panel directly. Copy link puts it on the clipboard. Back and forward move between cards, and Escape, ×, or a click outside closes the panel. The existing `/pokemon/<slug>.html` page is linked as "Card page". It stays the link that no-JS visitors and link previews use.
+- **Tests (2026-12-21, Playwright):** open from a row and from a tile, all four ranges, hover values, same-set navigation, back, Escape, the outside click, deep link, phone full screen, and no JS errors.
+- **Screens:** `mockup/screens/p2-*.png`.
+- **Known limit:** a shared `/?c=` link previews as the homepage on social sites, because the page is static. The Card page link previews the card.
+
 ## Audit findings
 
 1. **Stack:**
@@ -82,5 +93,4 @@ python3 -m http.server 8765             # from the repo root
 
 ## What's next
 
-- **Phase 2** (after Jack's OK on Phase 1): the card panel, with a 7D/30D/90D/All chart, same-set cards and a shareable link per card.
 - **Phase 3:** the Sets heatmap.

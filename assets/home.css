@@ -142,7 +142,7 @@ transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;box-sh
 .ph{display:flex;gap:14px;align-items:flex-start}
 .ph .art{flex:none;width:132px;aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#1E2150,#0E1029)}
 .ph .art img{width:100%;height:100%;object-fit:cover;display:block}
-.ph h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;letter-spacing:.01em}
+.ph h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;letter-spacing:.01em}
 .ph .s{color:var(--muted);font-size:12.5px;margin-top:2px}
 .ph .px{font:600 28px var(--mono);margin-top:10px}
 .x{margin-left:auto;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;color:var(--muted)}
@@ -204,7 +204,7 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
 .cp-art{aspect-ratio:63/88;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#1E2150,#0E1029);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .cp-art img{width:100%;height:100%;object-fit:cover;display:block}
 .cp-main{min-width:0}
-.cp h1{font-family:var(--display);font-weight:400;font-size:38px;line-height:1.05;letter-spacing:.01em}.cp h1 .num{color:var(--muted);font-size:18px;font-weight:500}
+.cp h1{font-family:var(--display);font-weight:400;font-size:50px;line-height:1;letter-spacing:.01em}.cp h1 .num{color:var(--muted);font-size:18px;font-weight:500}
 .cp-meta{color:var(--muted);margin-top:4px}
 .cp-px{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
 .cp-px #px{font:600 36px var(--mono)}
@@ -217,7 +217,7 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
  .cp{padding:12px 12px 6px}
  .cp-top{grid-template-columns:1fr;gap:16px}
  .cp-art{width:62%;margin:0 auto}
- .cp h1{font-size:30px}.cp-px #px{font-size:30px}
+ .cp h1{font-size:40px}.cp-px #px{font-size:30px}
  .kv.kv4{grid-template-columns:repeat(2,1fr)}
  .cp-rel .grid{grid-template-columns:repeat(2,1fr);padding:0}
 }

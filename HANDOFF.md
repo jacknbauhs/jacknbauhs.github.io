@@ -1,6 +1,6 @@
 # HANDOFF: the board homepage rebuild (board.jacknbauhs.com)
 
-Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is built and tested, and it's waiting for Jack's OK.** Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
+Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phase 1 (the real homepage) is approved (2026-12-21), but not deployed. Merging waits for Jack's word.** Phase 2 is next. Nothing is deployed, and `main`, the nightly job and the render workflow are untouched.
 
 ## Phase 1: the homepage
 
@@ -17,7 +17,7 @@ Branch `claude/board-market-app`. Phase 0 (audit and mockup) is approved. **Phas
   - The old-hash redirect works, `research.html` renders, and there are no JS errors.
   - Fully visible rows: desktop table 10, phone table 9. The phone grid shows 2 large cards above the fold, by design.
 - **Screens:** `mockup/screens/p1-*.png`.
-- **Before deploy, needs Jack's approval:** add one call to `pages/home.py` in `pages/build.py`. Then the existing render workflow rewrites `index.html` each night after `board_publish`. Without it, the homepage freezes at Dec 19 after merge. No change to the nightly job or `render.yml`.
+- **Nightly refresh (approved 2026-12-21, done):** `pages/build.py` now calls `pages/home.py`, so the existing render workflow rewrites `index.html` each night after `board_publish`. It keeps the `og.png?v=` stamp that `share/render.py` writes. No change to the nightly job or `render.yml`.
 - **Not built yet:** the card panel (Phase 2) and the Sets heatmap (Phase 3, the tab is greyed out). Movers sorts by 7d. Rip EV links to the Research page.
 
 ## The mockup

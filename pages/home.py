@@ -17,6 +17,7 @@ import datetime as dt
 import glob
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -219,10 +220,10 @@ def build(data) -> str:
             .replace("{{DATA}}", blob))
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     data = load()
     page = build(data)
     thin = sum(1 for c in data["cards"] if c["conf"] == "thin")
@@ -230,6 +231,10 @@ def main():
         print(f"would write {OUT.name}: {len(page):,} bytes, {len(data['cards'])} cards ({thin} thin), as of {data['as_of']}")
         return
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    # Keep the share-image cache stamp that share/render.py writes (it runs first in render.yml).
+    m = re.search(r"assets/og\.png(\?v=[0-9-]+)", old)
+    if m:
+        page = page.replace("assets/og.png\"", f"assets/og.png{m.group(1)}\"")
     if old != page:
         OUT.write_text(page, encoding="utf-8")
     print(f"{'wrote' if old != page else 'unchanged'} {OUT.name}: {len(data['cards'])} cards ({thin} thin), as of {data['as_of']}")

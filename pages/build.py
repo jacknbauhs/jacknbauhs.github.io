@@ -269,6 +269,8 @@ def main(argv=None) -> int:
         p.write_text(files[p], encoding="utf-8")
     cards = sum(1 for p in files if p.parent == OUT and p.name != "index.html")
     print(f"card pages: {cards} cards, {len(changed)} files written")
+    import home  # the homepage (pages/home.py), rebuilt from the same data/market/
+    home.main([])
     return 0
 
 

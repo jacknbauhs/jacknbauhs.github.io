@@ -135,7 +135,7 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
     name, num, set_ = display_name(c), c.get("number") or "", c.get("set") or ""
     printing = c.get("printing") or ""
     label = " ".join(x for x in (name, num) if x)
-    title = f"{label} {printing + ' ' if printing else ''}price history · {set_} · Mission Control"
+    title = f"{label} {printing + ' ' if printing else ''}price history · {set_} · Astronaut Time"
     desc = (f"{label}{' (' + printing + ')' if printing else ''} from {set_}: TCGplayer market price, "
             f"7- and 30-day change and every stored price since Mission Control started tracking it.")
     url = f"{SITE}/pokemon/{c['slug']}.html"
@@ -219,7 +219,7 @@ def search_page(cards: list, ch: dict) -> str:
         f'      <li><a href="/pokemon/{esc(c["slug"])}.html">{esc(display_name(c))} {esc(c.get("number") or "")}'
         f'{" · " + esc(c.get("printing")) if c.get("printing") else ""}</a> <span class="muted">{esc(c.get("set"))}</span></li>'
         for c in cards)
-    return f"""{head("Pokémon card prices · Mission Control · Astronaut Time", desc, url)}
+    return f"""{head("Pokémon card prices · Astronaut Time", desc, url)}
 <body data-page="market-search">
 {ch['sky']}
 

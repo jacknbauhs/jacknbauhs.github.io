@@ -1004,7 +1004,7 @@
     Promise.all([load("data/meta.json"), getJSON("data/cards/" + id + ".json")]).then(function (r) {
       var meta = r[0], c = r[1];
       $("#status").textContent = updatedLabel(meta) || $("#status").textContent;
-      document.title = c.name + " " + c.tier + " · Mission Control · Jack Bauhs";
+      document.title = c.name + " " + c.tier + " · Astronaut Time";
       $("#crumb").textContent = c.set + " / " + c.name + " " + c.number;
       $("#card-name").textContent = c.name + " " + c.tier;
       $("#card-meta").appendChild(el("span", { text: c.set + " · " + c.number + " · " + c.year }));

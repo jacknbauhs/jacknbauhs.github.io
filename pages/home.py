@@ -217,9 +217,9 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission Control · Pokémon card market</title>
+<title>Astronaut Time · Pokémon card market</title>
 <meta name="description" content="Pokémon card prices: {n} cards, 7 and 30 day moves, charts. TCGplayer market prices as of {as_of_label}.">
-<meta property="og:title" content="Mission Control · Astronaut Time">
+<meta property="og:title" content="Astronaut Time · Pokémon card market">
 <meta property="og:description" content="Pokémon card prices, every day.">
 <meta property="og:url" content="https://board.jacknbauhs.com/">
 <meta property="og:type" content="website">
@@ -227,9 +227,9 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 <meta property="og:image" content="https://board.jacknbauhs.com/assets/og.png?v={og_v or as_of}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mission Control by Astronaut Time: Pokémon card prices.">
+<meta property="og:image:alt" content="Astronaut Time: Pokémon card prices.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mission Control · Astronaut Time">
+<meta name="twitter:title" content="Astronaut Time · Pokémon card market">
 <meta name="twitter:description" content="Pokémon card prices, every day.">
 <meta name="twitter:image" content="https://board.jacknbauhs.com/assets/og.png?v={og_v or as_of}">
 <meta name="theme-color" content="#07081D">

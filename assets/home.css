@@ -206,7 +206,7 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
 .cp-art{aspect-ratio:63/88;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#1E2150,#0E1029);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .cp-art img{width:100%;height:100%;object-fit:cover;display:block}
 .cp-main{min-width:0}
-.cp h1{font-family:var(--display);font-weight:400;font-size:62px;line-height:1;letter-spacing:.01em}.cp h1 .num{color:var(--muted);font-size:18px;font-weight:500}
+.cp h1{font-family:var(--display);font-weight:400;font-size:62px;line-height:1;letter-spacing:.01em}.cp h1 .num{color:var(--muted);font-size:28px;font-weight:500}
 .cp-meta{color:var(--muted);margin-top:4px;font-size:17px}
 .cp-px{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
 .cp-px #px{font:600 46px var(--mono)}

@@ -50,7 +50,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22r"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22t"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -235,8 +235,10 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 <meta name="theme-color" content="#07081D">
 <link rel="icon" href="/assets/favicon-helmet.png" type="image/png">
 <link rel="preload" href="share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="share/fonts/roboto-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/aif8qoj.css">
 <link rel="stylesheet" href="assets/home.css?v={ASSET_V}">
 </head>
 <body data-tab="market">

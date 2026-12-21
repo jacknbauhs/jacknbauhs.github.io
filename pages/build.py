@@ -36,7 +36,7 @@ OUT = ROOT / "pokemon"
 OG = f"{SITE}/assets/og.png"
 STATIC_PAGES = ("", "how.html", "calls.html", "pokemon/")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,160}$")
-ASSET_V = "2026-12-22q"
+ASSET_V = "2026-12-22t"
 
 
 def esc(s) -> str:
@@ -103,8 +103,10 @@ def head(title: str, description: str, url: str, extra: str = "") -> str:
 <link rel="icon" href="/assets/favicon-helmet.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/board.css?v=2026-12-22q">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/aif8qoj.css">
+<link rel="stylesheet" href="/assets/board.css?v=2026-12-22t">
 <link rel="stylesheet" href="/assets/market.css?v={ASSET_V}">
 {extra}</head>"""
 
@@ -114,7 +116,7 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-APP_V = "2026-12-22q"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+APP_V = "2026-12-22t"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
 ON = ' class="on"'
 
 
@@ -179,7 +181,9 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
 <meta name="theme-color" content="#07081D">
 <link rel="icon" href="/assets/favicon-helmet.png" type="image/png">
 <link rel="preload" href="/share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/share/fonts/roboto-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/aif8qoj.css">
 <link rel="stylesheet" href="/assets/home.css?v={APP_V}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>

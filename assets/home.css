@@ -212,3 +212,6 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
  .kv.kv4{grid-template-columns:repeat(2,1fr)}
  .cp-rel .grid{grid-template-columns:repeat(2,1fr);padding:0}
 }
+
+/* The Astronaut Time helmet logo: pixel art, drawn at its native 34x31 grid so it stays crisp. */
+.logo-px{display:block;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}

@@ -49,7 +49,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22p"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22q"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -228,7 +228,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 <meta name="twitter:description" content="Pokémon card prices, every day.">
 <meta name="twitter:image" content="https://board.jacknbauhs.com/assets/og.png?v={og_v or as_of}">
 <meta name="theme-color" content="#07081D">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-helmet.png" type="image/png">
 <link rel="preload" href="share/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="share/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com">
@@ -236,7 +236,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 </head>
 <body data-tab="market">
 <header class="top">
-  <a class="brand" href="/" aria-label="Mission Control home"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="none" stroke="#DEAF6D" stroke-width="2"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="#9B6AD6" stroke-width="1.6" transform="rotate(-20 16 16)"/></svg><span>MISSION CONTROL</span></a>
+  <a class="brand" href="/" aria-label="Mission Control home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>MISSION CONTROL</span></a>
   <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search {n} cards" autocomplete="off" aria-label="Search cards"><kbd>/</kbd></label>
   <nav class="tabs" aria-label="Views"><a href="#" data-tab="market" class="on">Market</a><a href="#sets" data-tab="sets">Sets</a><a href="#movers" data-tab="movers">Movers</a><a href="research.html#rip-ev">Rip EV</a></nav>
 </header>

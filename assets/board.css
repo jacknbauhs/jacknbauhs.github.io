@@ -187,7 +187,7 @@ table.data tr:last-child td { border-bottom: 0; }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .kpi { padding: 18px 22px; border-radius: 16px; }
 .kpi .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.kpi .num { display: block; font-size: 28px; font-weight: 500; margin-top: 6px; }
+.kpi .num { display: block; font-size: 34px; font-weight: 500; margin-top: 6px; }
 .kpi p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .summary { padding: 22px 24px; margin-top: 24px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
 
@@ -227,7 +227,7 @@ table.data tr:last-child td { border-bottom: 0; }
   .btn { width: 100%; justify-content: center; }
   .stats, .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .stat .num { font-size: 26px; }
-  .kpi .num { font-size: 22px; }
+  .kpi .num { font-size: 26px; }
   section.block { margin-top: 64px; }
   .labels, .drops { grid-template-columns: minmax(0, 1fr); }
   table.data thead { display: none; }
@@ -245,6 +245,7 @@ table.data tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 table.data td.num, table.data td.first.num { white-space: nowrap; }
+table.data td[data-label="Price"], table.data td[data-label="Market price"], table.data td[data-label="Clean median"] { font-size: 18px; font-weight: 600; color: var(--text); }
 
 /* Sub-sections inside a block: The File vs the whole market */
 .sub-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 40px 0 14px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }

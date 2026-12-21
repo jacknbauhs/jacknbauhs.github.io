@@ -131,7 +131,7 @@ table.data th { text-align: left; font-family: var(--mono); font-size: 11px; fon
 table.data td { padding: 16px 20px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
 .name { font-weight: 600; font-size: 18px; display: block; }
-.sub { font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+.sub { font-size: 14.5px; color: var(--muted); display: block; margin-top: 2px; }
 .up { color: var(--up); } .down { color: var(--down); }
 .table-foot { padding: 14px 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--muted); }
 .movers-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-3); max-width: 60em; }

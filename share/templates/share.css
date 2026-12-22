@@ -271,7 +271,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .cv-th { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .cv-th img { width: 100%; aspect-ratio: 600 / 825; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.5); background: var(--surface); }
 .cv-th span { font-size: 26px; font-weight: 600; }
-.cv-swipe { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: 14px; font-family: "Pixelify Sans", var(--mono); font-weight: 700; font-size: 34px; text-transform: uppercase; color: var(--accent-text); padding-bottom: 26px; }
+.cv-swipe { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: 14px; font-family: "Pixelify Sans", var(--mono); font-weight: 700; font-size: 34px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; }
 .cv-swipe .arrow { font-family: var(--mono); font-size: 44px; }
 .mv-line { font-size: 28px; color: var(--text-2); margin: 16px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mv-mid { display: flex; gap: 30px; margin-top: 30px; height: 576px; }

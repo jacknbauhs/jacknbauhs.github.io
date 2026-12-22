@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+    <span class="eyebrow">{{ eyebrow }}</span>
+    <h1 class="px-title">Every move,<br>labeled.</h1>
+    <div class="end-rows">
+      {% for l in lines %}<p>{{ l }}</p>{% endfor %}
+    </div>
+    <div class="end-cta"><img class="px" src="{{ assets }}/favicon-helmet.png" width="120" height="120" alt=""><div><span class="k">Every card, every night</span><span class="url-big">board.jacknbauhs.com</span></div></div>
+    <p class="mfoot">{{ foot }}</p>
+{% endblock %}

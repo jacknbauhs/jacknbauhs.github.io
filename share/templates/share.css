@@ -294,7 +294,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .movers-end .mfoot { font-family: var(--mono); font-size: 19px; line-height: 1.5; color: var(--muted); margin: auto 0 18px; }
 
 /* The carousel in the AT logo's colors: cream, purple, navy, sand (2026-12-22) */
-.movers { --up: #DEAF6D; --down: #B48CEB; --line: rgba(85, 16, 154, 0.75); }
+.movers { --line: rgba(85, 16, 154, 0.75); } /* rises and falls keep the board's green and red */
 .movers .px-title, .movers .px-name { color: #FDEDD2;
   text-shadow: -4px 0 #55109A, 4px 0 #55109A, 0 -4px #55109A, 0 4px #55109A, -4px -4px #55109A, 4px 4px #55109A, -4px 4px #55109A, 4px -4px #55109A, 9px 9px 0 #07081D; }
 .movers .eyebrow, .movers .mv-stats .k { color: #DEAF6D; }

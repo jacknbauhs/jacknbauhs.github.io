@@ -17,7 +17,7 @@
       </div>
       {% if verdict %}
       <div class="block verdict {{ 'miss' if status == 'miss' else '' }}">
-        <div class="stamp" aria-hidden="true"><span class="stamp-word">{{ 'Hit' if status == 'hit' else 'Miss' }}</span><span class="stamp-date">Checked {{ checked_long }}</span></div>
+        <div class="stamp" aria-hidden="true"><span class="stamp-word">{{ 'Hit' if status == 'hit' else 'Miss' }}</span><span class="stamp-date">Checked {{ check_long }}</span></div>
         <div class="eyebrow">Verdict, {{ checked_long }}</div>
         <p>{{ verdict }}</p>
       </div>

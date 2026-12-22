@@ -982,6 +982,7 @@ class Kit:
                 "method": i.get("method", ""), "latest": i.get("latest", ""),
                 "verdict": i.get("verdict_note") if st in ("hit", "miss") else None,
                 "checked_long": fmt_date_year(i.get("checked") or i.get("check_date")),
+                "check_long": fmt_date_year(i.get("check_date")),
                 "note": (c or {}).get("note", ""),
             }, caption=(f"Call #{i['id']}, on the record {fmt_date_year(i['dated'])}: {i['text']} Start: {i.get('start', '')} "
                         f"Rule: {i.get('method', '')} " +

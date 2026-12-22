@@ -54,7 +54,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22zr"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22zs"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -319,6 +319,7 @@ def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> s
 <section class="hero" aria-label="Astronaut Time"><div class="hero-in"><div class="hero-eye"><img class="hg" src="/assets/hourglass.svg" width="26" height="30" alt=""><span>Pokémon card market</span></div><h1 class="px-word">Astronaut<br>Time</h1><p>Every move labeled by the sales behind it. Prices, dated calls and research, each with its source and its date.</p></div><img class="mars" src="/assets/favicon-helmet.png" width="150" height="150" alt=""></section>
 {show_html}
 <div class="ticker" aria-label="Biggest 7 day moves"><div class="track">{tick}{tick.replace('class="tick"', 'class="tick" aria-hidden="true" tabindex="-1"')}</div></div>
+<section class="gr" id="graded" aria-labelledby="gr-h" hidden><div class="wk-eye" id="gr-date">PriceCharting</div><h2 class="wk-title" id="gr-h">Graded prices</h2><p class="gr-lede">What this week's movers go for in a slab, estimated by PriceCharting. Tap a card for its page there.</p><div class="gr-grid" id="gr-grid"></div><p class="gr-note">Grade 8 and Grade 9 are from any grading company. PSA 10 is PSA only. Prices can lag the market. Not financial advice.</p></section>
 <section class="tiles">{"".join(tiles)}</section>
 <div class="bar">
   <div class="chips" role="group" aria-label="Filter"><button class="chip on" data-f="all">All</button><button class="chip" data-f="v">Vintage</button><button class="chip" data-f="m">Modern</button><button class="chip" data-f="promo">Promos</button><button class="chip" data-f="lt50">Under $50</button><button class="chip" data-f="gt100">$100+</button>
@@ -347,6 +348,7 @@ def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> s
 <script src="assets/chart.js?v={ASSET_V}" defer></script>
 <script src="assets/home.js?v={ASSET_V}" defer></script>
 <script src="assets/movers.js?v={ASSET_V}" defer></script>
+<script src="assets/graded.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """

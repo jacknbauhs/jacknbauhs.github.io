@@ -322,3 +322,26 @@ font-size:14.5px;border-top:1px solid var(--line);margin-top:12px}
  .wk-stats b{font-size:17px}.wk-stats div{padding:8px 6px}.wk-stats i{font-size:10.5px}
 }
 @media (prefers-reduced-motion:reduce){.wk-slide,.wk-line{animation:none}}
+
+/* Graded prices (assets/graded.js) */
+.gr{padding:26px 20px 18px;border-bottom:1px solid var(--line)}
+.gr[hidden]{display:none}
+.gr-lede,.gr-note{color:var(--text-2);font-size:15px;line-height:1.5;max-width:46em;margin:6px 0 0}
+.gr-note{color:var(--muted);font-size:13px}
+.gr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin:16px 0 10px}
+.gr-card{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--surface);border:2px solid var(--accent);border-radius:6px;color:var(--text);text-decoration:none;min-width:0}
+.gr-card:hover,.gr-card:focus-visible{border-color:var(--accent-line)}
+.gr-top{display:flex;gap:12px;align-items:center;min-height:84px}
+.gr-top>span{min-width:0}
+.gr-art{width:60px;height:84px;object-fit:contain;flex:none}
+.gr-top b{display:block;font-size:16px;line-height:1.25}
+.gr-top small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.gr-pic{display:block;width:100%;height:auto;margin-top:auto}
+.gr-src{font:600 13px var(--mono);color:var(--accent-text)}
+@media(max-width:700px){
+ .gr{padding:20px 0 14px 14px}
+ .gr-lede,.gr-note{padding-right:14px}
+ .gr-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:14px;scrollbar-width:none}
+ .gr-grid::-webkit-scrollbar{display:none}
+ .gr-card{flex:0 0 min(82vw,300px);box-sizing:border-box;scroll-snap-align:start}
+}

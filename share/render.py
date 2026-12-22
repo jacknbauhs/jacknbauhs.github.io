@@ -146,9 +146,9 @@ LATEST = (("file", "file-*-cover.png", "file cover"), ("flags", "flags-*-cover.p
 
 
 CAROUSEL_EACH_WAY = 5  # the weekly movers carousel: this many rises and this many falls, one slide each
-# The carousel keeps to the AT logo's four colors (cream #FDEDD2, purple #55109A, navy #07081D, sand #DEAF6D): rises in
-# sand, falls in a lifted logo purple that reads on navy; the arrow and the sign still say which way (Jack, 2026-12-22).
-MOVERS_UP, MOVERS_DOWN = "#DEAF6D", "#B48CEB"
+# The carousel keeps to the AT logo's four colors (cream #FDEDD2, purple #55109A, navy #07081D, sand #DEAF6D) except rises and falls:
+# the board's green and red, so a move reads at a glance (Jack put them back, 2026-12-22); everything else stays in logo colors.
+MOVERS_UP, MOVERS_DOWN = "#34D399", "#F87171"
 
 
 def card_image(pid) -> str:
@@ -196,7 +196,7 @@ def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 480, H:
     span_days = max((end_day - path[0][0]).days, 1)
     def x(d): return L + (W - L - R) * ((d - path[0][0]).days / span_days)
     def y(p): return T + (H - T - B) * (1 - (p - lo) / (hi - lo))
-    col = MOVERS_UP if up else MOVERS_DOWN  # the logo palette: sand up, purple down
+    col = MOVERS_UP if up else MOVERS_DOWN
     out = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity="0.32"/>'
            f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>']

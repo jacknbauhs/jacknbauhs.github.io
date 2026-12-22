@@ -259,9 +259,9 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .stamp-word { font-family: var(--display); font-weight: 400; font-size: 76px; line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
 .stamp-date { font-family: var(--mono); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 
-/* Weekly movers carousel (movers-<YYYY>-W<ww>-NN.png): the board's pixel look, Pixelify Sans in cream with a hard outline */
+/* Weekly movers carousel (movers-<YYYY>-W<ww>-NN.png): the board's pixel look, Jersey 10 in cream with a hard outline */
 .px { image-rendering: pixelated; }
-.px-title, .px-name { font-family: "Pixelify Sans", var(--mono); font-weight: 700; text-transform: uppercase; color: #FBE7A6; margin: 14px 0 0; line-height: 0.98;
+.px-title, .px-name { font-family: "Jersey 10", var(--mono); font-weight: 700; text-transform: uppercase; color: #FBE7A6; margin: 14px 0 0; line-height: 0.98;
   text-shadow: -4px 0 #070A2A, 4px 0 #070A2A, 0 -4px #070A2A, 0 4px #070A2A, 7px 7px 0 #070A2A; }
 .px-title { font-size: 92px; }
 .px-name { font-size: 76px; }
@@ -271,7 +271,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .cv-th { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .cv-th img { width: 100%; aspect-ratio: 600 / 825; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.5); background: var(--surface); }
 .cv-th span { font-size: 26px; font-weight: 600; }
-.cv-swipe { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: 14px; font-family: "Pixelify Sans", var(--mono); font-weight: 700; font-size: 34px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; }
+.cv-swipe { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: 14px; font-family: "Jersey 10", var(--mono); font-weight: 700; font-size: 34px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; }
 .cv-swipe .arrow { font-family: var(--mono); font-size: 44px; }
 .mv-line { font-size: 28px; color: var(--text-2); margin: 16px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mv-mid { display: flex; gap: 30px; margin-top: 30px; height: 576px; }
@@ -290,7 +290,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .end-rows p { font-size: 32px; line-height: 1.35; color: var(--text-2); margin: 0 0 22px; }
 .end-cta { display: flex; align-items: center; gap: 28px; margin-top: 20px; padding: 26px 30px; border: 1.5px solid var(--accent-line); border-radius: 18px; background: rgba(85,16,154,0.22); }
 .end-cta .k { display: block; font-family: var(--mono); font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
-.end-cta .url-big { display: block; font-family: "Pixelify Sans", var(--mono); font-weight: 700; font-size: 50px; color: #FBE7A6; margin-top: 6px; }
+.end-cta .url-big { display: block; font-family: "Jersey 10", var(--mono); font-weight: 700; font-size: 50px; color: #FBE7A6; margin-top: 6px; }
 .movers-end .mfoot { font-family: var(--mono); font-size: 19px; line-height: 1.5; color: var(--muted); margin: auto 0 18px; }
 
 /* The carousel in the AT logo's colors: cream, purple, navy, sand (2026-12-22) */

@@ -207,8 +207,8 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .row.bar-row .track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: currentColor; opacity: 0.85; }
 .row.bar-row .fig { display: flex; align-items: center; justify-content: flex-end; gap: 16px; white-space: nowrap; }
 .row.bar-row .price { font-family: var(--mono); font-size: 29px; color: var(--text-2); }
-.market .strip { margin-top: 26px; padding: 20px 28px; }
-.market .strip .big { font-size: 72px; }
+.market .strip { margin-top: 12px; padding: 12px 26px; }
+.market .strip .big { font-size: 64px; }
 .market .strip p { font-size: 26px; }
 
 /* A market File's flags cover (.market-flags): the tally, then every move on one line (day, card, the change, the market price after it).

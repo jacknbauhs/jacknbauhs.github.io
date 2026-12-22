@@ -95,7 +95,7 @@ MOVER_RULES = {"7d": (20, 5), "1d": (20, 3)}
 DAY_UNCONFIRMED_MAX_PCT = 40
 WEEK_UNCONFIRMED_MAX_PCT = 60
 UNCONFIRMED_MAX_PCT = {"7d": WEEK_UNCONFIRMED_MAX_PCT, "1d": DAY_UNCONFIRMED_MAX_PCT}
-MOVING_ROWS = 8
+MOVING_ROWS = 7
 # The Monday tile: the 7-day list's top rises and top falls, this many each, side by side on one 1080x1080 square
 # (Mission Control keeps up to 10 each way in movers.json items since 2026-12-14, config/board.py MOVERS_PER_SIDE).
 MONDAY_ROWS = 10

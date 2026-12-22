@@ -79,7 +79,7 @@ button { font-family: inherit; }
 }
 .mc-brand { display: flex; align-items: center; gap: 12px; }
 .mc-brand strong { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
-.mc-nav { display: flex; gap: 24px; font-size: 14px; }
+.mc-nav { display: flex; gap: 24px; font-size: 16px; }
 .mc-nav a { color: var(--muted); white-space: nowrap; }
 .mc-nav a:hover, .mc-nav a.is-active { color: var(--text); }
 .status { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -210,7 +210,15 @@ table.data tr:last-child td { border-bottom: 0; }
 /* Small laptop and tablet landscape: keep the Mission Control bar on one row */
 @media (min-width: 821px) and (max-width: 1100px) {
   .mc-brand .muted { display: none; }
-  .mc-nav { gap: 18px; }
+  .mc-nav { gap: 16px; font-size: 15px; }
+  .mc-bar { gap: 14px; }
+  table.data th { white-space: normal; letter-spacing: 0.06em; }
+  table.data td, table.data th { padding-left: 12px; padding-right: 12px; }
+  table.data { display: block; overflow-x: auto; }
+}
+@media (min-width: 821px) and (max-width: 1000px) {
+  .status { display: none; }
+  .mc-nav { gap: 12px; }
 }
 
 /* Phone */

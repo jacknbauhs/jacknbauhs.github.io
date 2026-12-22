@@ -31,14 +31,14 @@ td.pr{font-size:16.5px;font-weight:600;color:var(--text)}
 background:rgba(11,10,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.06em;font-size:13px;white-space:nowrap}
 .brand span{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}
-.search{flex:1;max-width:520px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+.search{flex:1;min-width:0;max-width:520px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
 display:flex;align-items:center;padding:0 14px;gap:10px;transition:border-color .15s}
 .search svg{width:18px;height:18px;flex:none}
 .search:focus-within{border-color:var(--accent-line)}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16px}
 .search kbd{font:12.5px var(--mono);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
-.tabs{display:flex;gap:4px;margin-left:auto}
-.tabs a{color:var(--muted);padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;transition:color .15s,background .15s}
+.tabs{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.tabs a{color:var(--muted);padding:8px 14px;border-radius:9px;font-weight:600;font-size:15.5px;white-space:nowrap;transition:color .15s,background .15s}
 .tabs a:hover{color:var(--text)}.tabs a.on{color:var(--text);background:var(--surface-2)}
 
 /* ticker */
@@ -228,3 +228,5 @@ font-size:12px;border-top:1px solid var(--line);margin-top:12px}
 
 /* The Astronaut Time helmet logo: pixel art, drawn at its native 34x31 grid so it stays crisp. */
 .logo-px{display:block;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}
+/* in-between widths (tablets, narrow windows): drop the 30-day sparkline column and stack the card-page stats 2x2 */
+@media (max-width:900px){.mkt .hm{display:none}.kv.kv4{grid-template-columns:repeat(2,1fr)}}

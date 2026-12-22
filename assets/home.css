@@ -5,7 +5,7 @@
 @font-face{font-family:"Roboto Mono";src:url(../share/fonts/roboto-mono-latin-wght.woff2) format("woff2");font-weight:100 700;font-display:swap}
 :root{--bg:#07081D;--surface:#14163A;--surface-2:#1C1F4A;--line:rgba(253,237,210,.08);--text:#FDEDD2;--text-2:#E8DBC4;
 --muted:#A69C8E;--accent:#55109A;--accent-line:#9B6AD6;--accent-text:#DEAF6D;--up:#34D399;--down:#F87171;--warn:#FCD34D;
---display:abolition,"Arial Narrow","Roboto Condensed",Impact,sans-serif;--mono:"Roboto Mono",ui-monospace,"SF Mono",Menlo,monospace;--top:52px}
+--display:abolition,"Arial Narrow","Roboto Condensed",Impact,sans-serif;--mono:"Roboto Mono",ui-monospace,"SF Mono",Menlo,monospace;--top:60px}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{color-scheme:dark}
@@ -31,11 +31,12 @@ td.pr{font-size:16.5px;font-weight:600;color:var(--text)}
 background:rgba(11,10,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.06em;font-size:13px;white-space:nowrap}
 .brand span{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}
-.search{flex:1;max-width:440px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
-display:flex;align-items:center;padding:0 10px;gap:8px;transition:border-color .15s}
+.search{flex:1;max-width:520px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+display:flex;align-items:center;padding:0 14px;gap:10px;transition:border-color .15s}
+.search svg{width:18px;height:18px;flex:none}
 .search:focus-within{border-color:var(--accent-line)}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:13.5px}
-.search kbd{font:11px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16px}
+.search kbd{font:12.5px var(--mono);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
 .tabs{display:flex;gap:4px;margin-left:auto}
 .tabs a{color:var(--muted);padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;transition:color .15s,background .15s}
 .tabs a:hover{color:var(--text)}.tabs a.on{color:var(--text);background:var(--surface-2)}

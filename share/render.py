@@ -16,6 +16,8 @@ What it makes (share/out):
   call-<id>-<dated>.png            one per call (open, hit or miss)
   moving-<YYYY>-W<ww>.png          what's moving: the TCGplayer movers, named by ISO week (the Thursday market post)
   monday-<YYYY>-W<ww>.png          the Monday tile (1080x1080): the week's top 10 up and top 10 down, 7d and 30d change
+  movers-<YYYY>-W<ww>-NN.png       the weekly movers carousel: a cover, one slide per mover (card, 30-day chart, 7-day
+                                   change between 3-day medians), a closing slide
   og-board.png                     1200x630 link preview, also copied to assets/og.png
   site/tile-*.png                  four 1080x1080 tiles at stable names (file, flags, calls, next drop)
   site/latest-*.png                the newest file, flags, calls and moving images at stable names
@@ -29,7 +31,7 @@ anyone touching the site. .github/workflows/render.yml runs this after every dat
 
 Setup (once):  pip install jinja2 playwright  &&  playwright install chromium
 Run:           python share/render.py                 (everything)
-               python share/render.py --only calls    (file, flags, calls, moving, monday, og or site)
+               python share/render.py --only calls    (file, flags, calls, moving, monday, movers, og or site)
                python share/render.py --html-only     (no screenshots, just the HTML)
                python share/render.py --scale 2       (2160x2700 images)
                python share/render.py --changed-only  (skip images whose filled HTML didn't change)
@@ -140,7 +142,85 @@ SITE_URL = f"https://{SITE}/share/out/site"
 # The newest render of each kind is copied to share/out/site/latest-<kind>.png, a name that never changes.
 LATEST = (("file", "file-*-cover.png", "file cover"), ("flags", "flags-*-cover.png", "flags cover"),
           ("calls", "calls-*-cover.png", "calls cover"), ("moving", "moving-*.png", "What's moving image"),
-          ("monday", "monday-*.png", "Monday movers tile"))
+          ("monday", "monday-*.png", "Monday movers tile"), ("movers", "movers-*-01.png", "weekly movers carousel cover"))
+
+
+CAROUSEL_EACH_WAY = 5  # the weekly movers carousel: this many rises and this many falls, one slide each
+
+
+def card_image(pid) -> str:
+    return f"https://tcgplayer-cdn.tcgplayer.com/product/{pid}_in_1000x1000.jpg" if pid else ""
+
+
+def _price_on(series, day: dt.date):
+    """The stored market price in force on a day (a point is stored only when the price changed)."""
+    before = [p for d, p in series if parse_date(d) <= day]
+    return before[-1] if before else None
+
+
+def week_ends(series, end_day: dt.date):
+    """(start, end): the medians of the market price over the 3 days ending a week before end_day and ending on it,
+    the board's 7-day rule (config/board.py WEEK_SMOOTH_DAYS). None when the history doesn't reach back."""
+    import statistics
+    ends = []
+    for back in (7, 0):
+        vals = [_price_on(series, end_day - dt.timedelta(days=back + i)) for i in range(3)]
+        if None in vals:
+            return None
+        ends.append(statistics.median(vals))
+    return tuple(ends)
+
+
+def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 488, H: int = 576) -> str:
+    """The card's TCGplayer market price over the last 30 days as a step line (a price holds until it changes), the
+    last 7 days shaded, the latest price marked."""
+    first_day = end_day - dt.timedelta(days=30)
+    pts = [(parse_date(d), p) for d, p in series if parse_date(d) <= end_day]
+    if not pts:
+        return ""
+    start = _price_on(series, first_day)
+    inside = [(d, p) for d, p in pts if d > first_day]
+    path = ([(first_day, start)] if start is not None else []) + inside
+    if not path:
+        path = [pts[-1]]
+    path = path + [(end_day, path[-1][1])]
+    lo, hi = min(p for _, p in path), max(p for _, p in path)
+    if hi - lo < max(hi * 0.04, 0.5):
+        lo, hi = lo - max(hi * 0.02, 0.25), hi + max(hi * 0.02, 0.25)
+    pad = (hi - lo) * 0.14
+    lo, hi = max(lo - pad, 0), hi + pad
+    L, R, T, B = 86, 30, 70, 64
+    span_days = max((end_day - path[0][0]).days, 1)
+    def x(d): return L + (W - L - R) * ((d - path[0][0]).days / span_days)
+    def y(p): return T + (H - T - B) * (1 - (p - lo) / (hi - lo))
+    col = "#34D399" if up else "#F87171"
+    out = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+           f'<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity="0.32"/>'
+           f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>']
+    wx = x(end_day - dt.timedelta(days=7))
+    out.append(f'<rect x="{wx:.1f}" y="{T - 18}" width="{W - R - wx:.1f}" height="{H - B - T + 18}" fill="rgba(155,106,214,0.14)"/>')
+    out.append(f'<text x="{(wx + W - R) / 2:.1f}" y="{T - 26}" text-anchor="middle" font-family="Roboto Mono" font-size="17" fill="#DEAF6D" letter-spacing="1.5">7 DAYS</text>')
+    raw = (hi - lo) / 4
+    mag = 10 ** math.floor(math.log10(raw))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
+    ticks = [k * step for k in range(math.ceil(lo / step), math.floor(hi / step) + 1)]
+    for v in ticks:
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(253,237,210,0.08)"/>')
+        out.append(f'<text x="{L - 12}" y="{y(v) + 6:.1f}" text-anchor="end" font-family="Roboto Mono" font-size="17" fill="#A69C8E">{money_short(v) if v >= 1000 else money(v)}</text>')
+    d = f"M{x(path[0][0]):.1f} {y(path[0][1]):.1f}"
+    for (d0, p0), (d1, p1) in zip(path, path[1:]):
+        d += f" H{x(d1):.1f} V{y(p1):.1f}"
+    out.append(f'<path d="{d} V{H - B} H{x(path[0][0]):.1f} Z" fill="url(#fill)"/>')
+    out.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4" stroke-linejoin="round"/>')
+    lp = last.get("price") if last else None
+    if lp is not None:
+        out.append(f'<circle cx="{x(end_day):.1f}" cy="{y(lp):.1f}" r="8" fill="{col}" stroke="#07081D" stroke-width="3"/>')
+        ty = y(lp) - 20 if y(lp) > T + 30 else y(lp) + 36
+        out.append(f'<text x="{x(end_day) - 4:.1f}" y="{ty:.1f}" text-anchor="end" font-family="Geist" font-weight="600" font-size="26" fill="#FDEDD2">{money(lp)}</text>')
+    out.append(f'<text x="{L}" y="{H - 22}" font-family="Roboto Mono" font-size="17" fill="#A69C8E">{fmt_date(path[0][0].isoformat())}</text>')
+    out.append(f'<text x="{W - R}" y="{H - 22}" text-anchor="end" font-family="Roboto Mono" font-size="17" fill="#A69C8E">{fmt_date(end_day.isoformat())}</text>')
+    out.append("</svg>")
+    return "".join(out)
 
 
 # ---------- helpers ----------
@@ -1166,6 +1246,97 @@ class Kit:
             alt=(f"Monday movers: the top {len(ups)} rises and top {len(downs)} falls among Pokémon cards on TCGplayer over the "
                  f"last {span}, each with its 7-day and 30-day change."), w=TILE, h=TILE)
 
+    # --- the weekly movers carousel: a cover, one slide per mover, a closing slide (for the Instagram carousel) ---
+    def build_movers(self):
+        mv = load("movers.json") or {}
+        items = [m for m in (mv.get("items") or []) if m and m.get("name") and isinstance(m.get("change_pct"), (int, float))]
+        as_of = mv.get("as_of")
+        if not items or not as_of:
+            print("movers.json: no 7-day movers, so no weekly carousel")
+            return
+        index = {c.get("id"): c for c in ((load("market/index.json") or {}).get("cards") or [])}
+        sets: dict = {}
+
+        def series_of(m):
+            c = index.get(m.get("id"))
+            if not c:
+                return c, []
+            if c["set_slug"] not in sets:
+                sets[c["set_slug"]] = load(f"market/sets/{c['set_slug']}.json") or {}
+            return c, ((sets[c["set_slug"]].get("cards") or {}).get(c["slug"]) or {}).get("series") or []
+
+        ups = sorted((m for m in items if m["change_pct"] > 0), key=lambda m: -m["change_pct"])[:CAROUSEL_EACH_WAY]
+        downs = sorted((m for m in items if m["change_pct"] < 0), key=lambda m: m["change_pct"])[:CAROUSEL_EACH_WAY]
+        movers = ups + downs
+        end_day = parse_date(as_of)
+        start_day = end_day - dt.timedelta(days=7)
+        year, week, _ = end_day.isocalendar()
+        stem = f"movers-{year}-W{week:02d}"
+        source = items[0].get("source") or "TCGplayer market prices via tcgcsv.com"
+        span = f"{fmt_date(start_day.isoformat())} to {fmt_date(as_of)}"
+        n = len(movers) + 2
+        all_unc = all(m.get("label") == "UNCONFIRMED" for m in movers)
+        tag = f"TCGplayer · {fmt_date(as_of)}"
+        self.page("movers-cover.html", f"{stem}-01", {
+            "frame_class": "movers", "kicker": f"Weekly movers · 1/{n}", "tag": tag,
+            "eyebrow": f"Pokémon cards on TCGplayer · {span}",
+            "sub": f"The {len(ups)} biggest rises and {len(downs)} biggest falls of the week, by TCGplayer market price.",
+            "thumbs": [{"img": card_image(m.get("id")), "pct": pct(m["change_pct"], 1), "cls": "up" if m["change_pct"] > 0 else "down"}
+                       for m in movers],
+        }, caption=(f"Biggest movers of the week on TCGplayer, {span}. Up: " +
+                    "; ".join(f"{m['name']} {pct(m['change_pct'], 1)}" for m in ups) + ". Down: " +
+                    "; ".join(f"{m['name']} {pct(m['change_pct'], 1)}" for m in downs) + ". " +
+                    ("None has a checked sale behind it yet: these are market-price moves, labeled Unconfirmed. " if all_unc else "") +
+                    f"Source: {source}. Not financial advice. Every card, every night: {SITE}"),
+            alt=f"Cover: biggest movers of the week on TCGplayer, {span}, with the {len(movers)} cards and their 7-day changes.")
+        for i, m in enumerate(movers, start=2):
+            c, ser = series_of(m)
+            ends = week_ends(ser, end_day)
+            # Show the medians only when they give back the board's own number; otherwise a dash, never a different figure.
+            if ends and abs((ends[1] / ends[0] - 1) * 100 - m["change_pct"]) > 0.15:
+                ends = None
+            up = m["change_pct"] > 0
+            name, line2 = monday_lines(m["name"], m.get("set"), m.get("variant"))
+            name = re.sub(r"\s*\(([^()]+)\)", r" · \1", name)  # Pixelify draws parentheses like braces
+            num = (c or {}).get("number") or m.get("number")
+            parts = [m.get("set"), f"#{num}" if num else None, m.get("variant")]
+            line = " · ".join(str(x) for x in parts if x)
+            if line2 and m.get("set") and m["set"] not in line2:
+                line = f"{line2} · {line}"
+            info = label_info(m.get("label"))
+            last = m.get("last") or {}
+            rank = (i - 1) if up else (i - 1 - len(ups))
+            self.page("movers-card.html", f"{stem}-{i:02d}", {
+                "frame_class": "movers", "kicker": f"Weekly movers · {i}/{n}", "tag": tag,
+                "eyebrow": f"{'Rise' if up else 'Fall'} no. {rank} · last 7 days",
+                "name": name, "long": len(name) > 18, "line2": line,
+                "img": card_image(m.get("id")),
+                "chart": mover_chart(ser, end_day, up, last),
+                "start": money(ends[0]) if ends else "—", "end": money(ends[1]) if ends else "—",
+                "start_note": f"median · {fmt_date((start_day - dt.timedelta(days=2)).isoformat())}–{start_day.day}",
+                "end_note": f"median · {fmt_date((end_day - dt.timedelta(days=2)).isoformat())}–{end_day.day}",
+                "pct": pct(abs(m["change_pct"]), 1).lstrip("+"), "arrow": "▲" if up else "▼", "cls": "up" if up else "down",
+                "delta": (("+" if up else "−") + money(abs(ends[1] - ends[0])) + " in 7 days") if ends else "in 7 days",
+                "label": info[0], "chip": info[1],
+                "label_note": f"{MOVER_MEANINGS.get(m.get('label')) or info[4]} Latest {money(last.get('price'))} · {fmt_date(last.get('date'))}."
+                              if last.get("price") else (MOVER_MEANINGS.get(m.get("label")) or info[4]),
+            }, caption="", alt=(f"{m['name']}, {m.get('set') or ''}: TCGplayer market price {pct(m['change_pct'], 1)} over 7 days"
+                                + (f", from a {money(ends[0])} median to {money(ends[1])}" if ends else "") +
+                                f"; latest {money(last.get('price'))}. {info[0]}."))
+        rule = MOVER_RULES.get("7d")
+        lines = [f"Every number here is TCGplayer's market price for that exact printing, as Mission Control stored it each night.",
+                 "Week start and week end are the median of 3 days at each end, so a one-day spike can't make the list."]
+        if all_unc:
+            lines.append("Unconfirmed: no checked sale is behind these moves yet. They are price moves, not sales.")
+        foot = (f"{source}, as of {fmt_date_year(as_of)}. " +
+                (f"The list: cards worth ${rule[0]}+ that moved {rule[1]}%+ in 7 days. " if rule else "") +
+                (UNCONFIRMED_RULE["7d"].format(cap=WEEK_UNCONFIRMED_MAX_PCT) + " " if any(m.get("label") == "UNCONFIRMED" for m in movers) else "") +
+                "Not financial advice.")
+        self.page("movers-end.html", f"{stem}-{n:02d}", {
+            "frame_class": "movers movers-end", "kicker": f"Weekly movers · {n}/{n}", "tag": tag,
+            "eyebrow": "How to read these", "lines": lines, "foot": foot,
+        }, caption="", alt="How to read the weekly movers: TCGplayer market prices, 3-day medians at each end of the week, and the board link.")
+
     # --- link preview ---
     def build_og(self):
         f = load("file.json") or {}
@@ -1236,6 +1407,10 @@ class Kit:
                 page.goto(base + pg["html"].resolve().relative_to(ROOT).as_posix())
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(120)
+                try:  # card art comes from TCGplayer's CDN: give it time to arrive
+                    page.wait_for_function("[...document.images].every(i => i.complete)", timeout=15000)
+                except Exception:
+                    problems.append(f"{pg['name']}: an image did not load in 15 s")
                 report = page.evaluate("""() => {
                     const frame = document.querySelector('.frame').getBoundingClientRect();
                     const pad = parseFloat(getComputedStyle(document.querySelector('.frame')).paddingRight);
@@ -1304,8 +1479,8 @@ class Kit:
 
 def main():
     ap = argparse.ArgumentParser(description="Render the share kit from the board's JSON.")
-    ap.add_argument("--only", default="file,flags,calls,moving,monday,og,site",
-                    help="comma list of file,flags,calls,moving,monday,og,site")
+    ap.add_argument("--only", default="file,flags,calls,moving,monday,movers,og,site",
+                    help="comma list of file,flags,calls,moving,monday,movers,og,site")
     ap.add_argument("--out", default=str(SHARE / "out"))
     ap.add_argument("--scale", type=int, default=1, help="device scale factor: 2 gives 2160x2700")
     ap.add_argument("--html-only", action="store_true", help="write the HTML, skip the screenshots")
@@ -1325,6 +1500,8 @@ def main():
         kit.build_moving()
     if "monday" in wanted:
         kit.build_monday()
+    if "movers" in wanted:
+        kit.build_movers()
     if "og" in wanted:
         kit.build_og()
     if "site" in wanted:
@@ -1333,7 +1510,7 @@ def main():
     print(f"{len(kit.pages)} pages filled in {kit.html_dir.relative_to(ROOT)}")
     # Only the current set lives in out/: renders of the kinds being rendered whose name isn't in this set go
     # (a call that was withdrawn, the last File). Git history keeps them.
-    prefixes = {"file": ("file-",), "flags": ("flags-", "flag-"), "calls": ("calls-", "call-"), "moving": ("moving-",), "monday": ("monday-",),
+    prefixes = {"file": ("file-",), "flags": ("flags-", "flag-"), "calls": ("calls-", "call-"), "moving": ("moving-",), "monday": ("monday-",), "movers": ("movers-",),
                 "og": ("og-",), "site": ("site/tile-",)}
     keep = {pg["png"].resolve() for pg in kit.pages} | {pg["html"].resolve() for pg in kit.pages}
     for kind in wanted:

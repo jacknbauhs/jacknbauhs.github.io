@@ -146,6 +146,9 @@ LATEST = (("file", "file-*-cover.png", "file cover"), ("flags", "flags-*-cover.p
 
 
 CAROUSEL_EACH_WAY = 5  # the weekly movers carousel: this many rises and this many falls, one slide each
+# The carousel keeps to the AT logo's four colors (cream #FDEDD2, purple #55109A, navy #07081D, sand #DEAF6D): rises in
+# sand, falls in a lifted logo purple that reads on navy; the arrow and the sign still say which way (Jack, 2026-12-22).
+MOVERS_UP, MOVERS_DOWN = "#DEAF6D", "#B48CEB"
 
 
 def card_image(pid) -> str:
@@ -171,7 +174,7 @@ def week_ends(series, end_day: dt.date):
     return tuple(ends)
 
 
-def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 488, H: int = 576) -> str:
+def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 480, H: int = 568) -> str:
     """The card's TCGplayer market price over the last 30 days as a step line (a price holds until it changes), the
     last 7 days shaded, the latest price marked."""
     first_day = end_day - dt.timedelta(days=30)
@@ -193,20 +196,20 @@ def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 488, H:
     span_days = max((end_day - path[0][0]).days, 1)
     def x(d): return L + (W - L - R) * ((d - path[0][0]).days / span_days)
     def y(p): return T + (H - T - B) * (1 - (p - lo) / (hi - lo))
-    col = "#34D399" if up else "#F87171"
+    col = MOVERS_UP if up else MOVERS_DOWN  # the logo palette: sand up, purple down
     out = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity="0.32"/>'
            f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>']
     wx = x(end_day - dt.timedelta(days=7))
-    out.append(f'<rect x="{wx:.1f}" y="{T - 18}" width="{W - R - wx:.1f}" height="{H - B - T + 18}" fill="rgba(155,106,214,0.14)"/>')
+    out.append(f'<rect x="{wx:.1f}" y="{T - 18}" width="{W - R - wx:.1f}" height="{H - B - T + 18}" fill="rgba(253,237,210,0.06)" stroke="rgba(85,16,154,0.9)" stroke-dasharray="6 6"/>')
     out.append(f'<text x="{(wx + W - R) / 2:.1f}" y="{T - 26}" text-anchor="middle" font-family="Roboto Mono" font-size="17" fill="#DEAF6D" letter-spacing="1.5">7 DAYS</text>')
     raw = (hi - lo) / 4
     mag = 10 ** math.floor(math.log10(raw))
     step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
     ticks = [k * step for k in range(math.ceil(lo / step), math.floor(hi / step) + 1)]
     for v in ticks:
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(253,237,210,0.08)"/>')
-        out.append(f'<text x="{L - 12}" y="{y(v) + 6:.1f}" text-anchor="end" font-family="Roboto Mono" font-size="17" fill="#A69C8E">{money_short(v) if v >= 1000 else money(v)}</text>')
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(85,16,154,0.55)"/>')
+        out.append(f'<text x="{L - 12}" y="{y(v) + 6:.1f}" text-anchor="end" font-family="Roboto Mono" font-size="17" fill="#CFC3AE">{money_short(v) if v >= 1000 else money(v)}</text>')
     d = f"M{x(path[0][0]):.1f} {y(path[0][1]):.1f}"
     for (d0, p0), (d1, p1) in zip(path, path[1:]):
         d += f" H{x(d1):.1f} V{y(p1):.1f}"
@@ -214,7 +217,7 @@ def mover_chart(series, end_day: dt.date, up: bool, last: dict, W: int = 488, H:
     out.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4" stroke-linejoin="round"/>')
     lp = last.get("price") if last else None
     if lp is not None:
-        out.append(f'<circle cx="{x(end_day):.1f}" cy="{y(lp):.1f}" r="8" fill="{col}" stroke="#07081D" stroke-width="3"/>')
+        out.append(f'<rect x="{x(end_day) - 8:.1f}" y="{y(lp) - 8:.1f}" width="16" height="16" fill="{col}" stroke="#FDEDD2" stroke-width="3"/>')
         ty = y(lp) - 20 if y(lp) > T + 30 else y(lp) + 36
         out.append(f'<text x="{x(end_day) - 4:.1f}" y="{ty:.1f}" text-anchor="end" font-family="Geist" font-weight="600" font-size="26" fill="#FDEDD2">{money(lp)}</text>')
     out.append(f'<text x="{L}" y="{H - 22}" font-family="Roboto Mono" font-size="17" fill="#A69C8E">{fmt_date(path[0][0].isoformat())}</text>')
@@ -530,7 +533,7 @@ def sales_chart(card: dict, W: int = 936, H: int = 430, highlight=None) -> str:
 
     v = y_min
     while v <= y_max:
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(253,237,210,0.08)"/>')
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="rgba(85,16,154,0.55)"/>')
         out.append(f'<text x="{L - 14}" y="{y(v) + 6:.1f}" text-anchor="end" font-size="18" fill="#A69C8E" {mono}>${v / 1000:g}k</text>')
         v += step
 

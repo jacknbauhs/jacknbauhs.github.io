@@ -21,3 +21,5 @@
 [![The newest What's moving image from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-moving.png)](https://board.jacknbauhs.com)
 
 [![The newest Monday movers tile from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-monday.png)](https://board.jacknbauhs.com)
+
+[![The newest weekly movers carousel cover from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-movers.png)](https://board.jacknbauhs.com)

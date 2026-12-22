@@ -54,7 +54,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22zq"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22zr"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -271,12 +271,12 @@ def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> s
                      f'<h2 class="wk-title">Biggest movers</h2></div>'
                      f'<div class="wk-ctl" role="group" aria-label="Show"><button class="on" data-w="all">All {len(show["items"])}</button>'
                      f'<button data-w="up">Rises {ups}</button><button data-w="down">Falls {len(show["items"]) - ups}</button></div></div>'
+                     f'<div class="wk-rail" id="wk-rail"></div>'
                      f'<div class="wk-stage" id="wk-stage" aria-live="polite"></div>'
                      f'<div class="wk-bar"><button class="wk-nav" id="wk-prev" aria-label="Previous card">‹</button>'
                      f'<div class="wk-prog"><i id="wk-prog"></i></div><span class="wk-count num" id="wk-count"></span>'
                      f'<button class="wk-nav" id="wk-play" aria-label="Pause">❚❚</button>'
                      f'<button class="wk-nav" id="wk-next" aria-label="Next card">›</button></div>'
-                     f'<div class="wk-rail" id="wk-rail"></div>'
                      f'<p class="wk-note">Week start and week end are the median of 3 days at each end, so a one-day spike can\'t make the list. '
                      f'Unconfirmed means no checked sale is behind the move yet. Not financial advice.</p>'
                      f'<script id="wk-data" type="application/json">{sd}</script></section>')

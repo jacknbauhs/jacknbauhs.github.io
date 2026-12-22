@@ -56,7 +56,7 @@
   // price that changed in the last maxStaleDays days (WEEK_MAX_STALE_DAYS); in both, a card whose price changed on at least
   // minUpdates of the last activityDays days (MIN_MARKET_UPDATES, MARKET_ACTIVITY_DAYS). `variant` names the printing.
   var ONE_DAY = { minPrice: 20, minPct: 3, maxUnconfirmedPct: 40 };
-  var WEEK = { minPrice: 20, minPct: 5, maxUnconfirmedPct: 60, maxStaleDays: 2, smoothDays: 3 };
+  var WEEK = { minPrice: 20, minPct: 5, maxUnconfirmedPct: 60, maxStaleDays: 2, smoothDays: 3, perSide: 25 };
   var ACTIVE = { minUpdates: 3, activityDays: 14 };
   var TRADES = "it trades (its price changed on " + ACTIVE.minUpdates + "+ of the last " + ACTIVE.activityDays + " days)";
   var SOURCES = { youtube: "YouTube", reddit: "Reddit", news: "News" };
@@ -793,7 +793,7 @@
         tb
       ]),
       el("div", { class: "table-foot", text: (items[0].source || "TCGplayer market prices") + ", as of " + fmtDateYear(movers.as_of || items[0].observed) +
-        ". Up to 10 rises and 10 falls, biggest move first. 30 days: the same printing's change over 30 days, between 3-day medians. Clean change: the same move with flagged sales taken out. A dash means no sales were checked yet." })
+        ". Up to " + WEEK.perSide + " rises and " + WEEK.perSide + " falls, biggest move first. 30 days: the same printing's change over 30 days, between 3-day medians. Clean change: the same move with flagged sales taken out. A dash means no sales were checked yet." })
     ]));
     wrap.appendChild(el("p", { class: "movers-note", text: "Cards worth $" + WEEK.minPrice + " or more that moved " + WEEK.minPct + "% or more in a week; " + unbacked }));
   }

@@ -10,6 +10,10 @@
 
 [![Next drop: Mega Forces Tins (Pokémon), Sep 30. Three tin designs, retail wave.](https://board.jacknbauhs.com/share/out/site/tile-drop.png)](https://board.jacknbauhs.com)
 
+## Weekly movers, for the website (4:5; links to the live showcase)
+
+[![This week's biggest Pokémon card movers on TCGplayer, from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/movers-web.png)](https://board.jacknbauhs.com/#weekly)
+
 ## The newest covers (4:5) and the Monday tile (square)
 
 [![The newest file cover from the Astronaut Time board](https://board.jacknbauhs.com/share/out/site/latest-file.png)](https://board.jacknbauhs.com)

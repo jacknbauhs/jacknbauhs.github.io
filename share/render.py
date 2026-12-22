@@ -16,6 +16,7 @@ What it makes (share/out):
   call-<id>-<dated>.png            one per call (open, hit or miss)
   moving-<YYYY>-W<ww>.png          what's moving: the TCGplayer movers, named by ISO week (the Thursday market post)
   monday-<YYYY>-W<ww>.png          the Monday tile (1080x1080): the week's top 10 up and top 10 down, 7d and 30d change
+  site/movers-web.png              the carousel cover for jacknbauhs.com: no slide count or Swipe, a "See the live board" line
   movers-<YYYY>-W<ww>-NN.png       the weekly movers carousel: a cover, one slide per mover (card, 30-day chart, 7-day
                                    change between 3-day medians), a closing slide
   og-board.png                     1200x630 link preview, also copied to assets/og.png
@@ -801,6 +802,9 @@ class Kit:
             if (site / f"{name}.png").exists():
                 lines.append(f"[![{alts.get(name, name)}]({SITE_URL}/{name}.png)](https://{SITE})")
                 lines.append("")
+        if (site / "movers-web.png").exists():
+            lines += ["## Weekly movers, for the website (4:5; links to the live showcase)", "",
+                      f"[![{getattr(self, 'movers_web_alt', 'This week’s biggest Pokémon card movers')}]({SITE_URL}/movers-web.png)](https://{SITE}/#weekly)", ""]
         lines += ["## The newest covers (4:5) and the Monday tile (square)", ""]
         names = {kind: name for kind, _, name in LATEST}
         for kind, dest in stable.items():
@@ -1292,6 +1296,16 @@ class Kit:
                     ("None has a checked sale behind it yet: these are market-price moves, labeled Unconfirmed. " if all_unc else "") +
                     f"Source: {source}. Not financial advice. Every card, every night: {SITE}"),
             alt=f"Cover: biggest movers of the week on TCGplayer, {span}, with the {len(movers)} cards and their 7-day changes.")
+        # The website version: the same cover at a name that never changes, with a link line in place of the
+        # carousel's slide count and Swipe (jacknbauhs.com shows it in a Markdown image block linked to /#weekly).
+        self.page("movers-cover.html", "site/movers-web", {
+            "frame_class": "movers", "kicker": "Weekly movers", "tag": tag, "web": True,
+            "eyebrow": f"Pokémon cards on TCGplayer · {span}",
+            "sub": f"The biggest rises and falls of the week by TCGplayer market price. Every mover, live: {SITE}.",
+            "thumbs": [{"img": card_image(m.get("id")), "pct": pct(m["change_pct"], 1), "cls": "up" if m["change_pct"] > 0 else "down"}
+                       for m in movers],
+        }, caption="", alt=f"This week's biggest Pokémon card movers on TCGplayer, {span}: the {len(movers)} cards and their 7-day changes.")
+        self.movers_web_alt = f"This week's biggest Pokémon card movers on TCGplayer, from the Astronaut Time board"
         for i, m in enumerate(movers, start=2):
             c, ser = series_of(m)
             ends = week_ends(ser, end_day)

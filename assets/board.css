@@ -379,3 +379,15 @@ table.data.rip th { white-space: nowrap; }
 
 /* The Astronaut Time helmet logo: pixel art, drawn at its native 34x31 grid so it stays crisp. */
 .logo-px{display:block;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* Cap art and the logo's pixel hourglass */
+body { background: linear-gradient(180deg, rgba(7,8,29,0.25), var(--bg) 760px), url(space-backdrop.webp) center top / 100% auto no-repeat, var(--bg); }
+.hg { image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(222,175,109,0.45)); }
+.hg-kicker { display: flex; align-items: center; gap: 12px; }
+.cap-duo { display: flex; gap: 18px; margin: 0; align-items: flex-end; }
+.cap-duo div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cap-duo img { height: 160px; width: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.5)); }
+.cap-duo span { font: 500 14px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-text); }
+#moving-h { display: flex; align-items: flex-end; gap: 14px; }
+.cap-peek { height: 1.5em; width: auto; flex: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); }
+@media (max-width: 720px) { .cap-duo img { height: 120px; } }

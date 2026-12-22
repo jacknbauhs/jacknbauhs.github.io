@@ -228,7 +228,7 @@ table.data tr:last-child td { border-bottom: 0; }
   .site-nav.is-open a { padding: 12px 0; width: 100%; border: 0; }
   .menu-button { display: inline-flex; align-items: center; justify-content: center; }
   .mc-bar { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  .mc-nav { order: 3; width: 100%; overflow-x: auto; gap: 20px; padding-bottom: 2px; }
+  .mc-nav { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 2px; }  /* wraps to a second row: every tab shows, nothing cut off */
   .status { font-size: 13px; }
   .hero { padding-top: 32px; }
   .hero p.lede { font-size: 16px; }
@@ -391,3 +391,4 @@ body { background: linear-gradient(180deg, rgba(7,8,29,0.25), var(--bg) 760px), 
 #moving-h { display: flex; align-items: flex-end; gap: 14px; }
 .cap-peek { height: 1.5em; width: auto; flex: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); }
 @media (max-width: 720px) { .cap-duo img { height: 120px; } }
+@media (max-width: 380px) { .mc-brand .muted { display: none; } }

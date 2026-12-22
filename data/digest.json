@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "daily": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "movers": [
+      {
+        "name": "Regigigas LV.X - DP30",
+        "set": "Diamond and Pearl Promos",
+        "change_pct": 37.1,
+        "label": "UNCONFIRMED",
+        "price": 90.08,
+        "observed": "2026-12-21"
+      },
       {
         "name": "Infernape LV.X - DP10",
         "set": "Diamond and Pearl Promos",
         "change_pct": -27.5,
         "label": "UNCONFIRMED",
-        "price": 183.75,
-        "observed": "2026-12-20"
-      },
-      {
-        "name": "Plusle",
-        "set": "POP Series 3",
-        "change_pct": 21.5,
-        "label": "UNCONFIRMED",
-        "price": 52.82,
-        "observed": "2026-12-20"
-      },
-      {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -21.0,
-        "label": "UNCONFIRMED",
-        "price": 21.33,
-        "observed": "2026-12-20"
-      },
-      {
-        "name": "Banette GX (Full Art)",
-        "set": "SM - Celestial Storm",
-        "change_pct": 19.9,
-        "label": "UNCONFIRMED",
-        "price": 28.87,
-        "observed": "2026-12-20"
+        "price": 226.67,
+        "observed": "2026-12-21"
       },
       {
         "name": "Kyogre (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": -19.6,
+        "change_pct": -20.8,
         "label": "UNCONFIRMED",
-        "price": 32.98,
-        "observed": "2026-12-20"
+        "price": 32.71,
+        "observed": "2026-12-21"
+      },
+      {
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -19.5,
+        "label": "UNCONFIRMED",
+        "price": 22.54,
+        "observed": "2026-12-21"
+      },
+      {
+        "name": "Banette GX (Full Art)",
+        "set": "SM - Celestial Storm",
+        "change_pct": 18.2,
+        "label": "UNCONFIRMED",
+        "price": 28.87,
+        "observed": "2026-12-21"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Moltres (12)",
-        "set": "Fossil",
-        "change_pct": -6.3,
+        "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 19.9,
         "label": "UNCONFIRMED",
-        "price": 63.58,
-        "observed": "2026-12-20"
+        "price": 47.05,
+        "observed": "2026-12-21"
       },
       {
-        "name": "Magmortar",
-        "set": "Call of Legends",
-        "change_pct": 6.2,
+        "name": "Fighting Energy (2023)",
+        "set": "Professor Program Promos",
+        "change_pct": 15.4,
         "label": "UNCONFIRMED",
-        "price": 23.63,
-        "observed": "2026-12-20"
+        "price": 23.17,
+        "observed": "2026-12-21"
       },
       {
-        "name": "Charizard - 20/149 (Cosmos Holo)",
-        "set": "Blister Exclusives",
-        "change_pct": -4.3,
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 5.7,
         "label": "UNCONFIRMED",
-        "price": 73.42,
-        "observed": "2026-12-20"
+        "price": 22.54,
+        "observed": "2026-12-21"
       },
       {
-        "name": "Charmander - 044",
-        "set": "SV: Scarlet & Violet Promo Cards",
-        "change_pct": 3.9,
+        "name": "Sylveon ex - 153/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -4.5,
         "label": "UNCONFIRMED",
-        "price": 50.92,
-        "observed": "2026-12-20"
+        "price": 28.77,
+        "observed": "2026-12-21"
       },
       {
-        "name": "Poliwhirl - 176/165",
-        "set": "SV: Scarlet & Violet 151",
-        "change_pct": 3.9,
+        "name": "Jirachi ex - 155/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -4.4,
         "label": "UNCONFIRMED",
-        "price": 36.58,
-        "observed": "2026-12-20"
+        "price": 23.32,
+        "observed": "2026-12-21"
       }
     ],
     "calls_due": [],

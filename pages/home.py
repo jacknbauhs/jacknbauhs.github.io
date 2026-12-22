@@ -54,7 +54,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22zo"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22zq"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -97,6 +97,48 @@ def mismatched(cards) -> set:
             if c.get("price") and any(edition_tier(x) < edition_tier(c) and x.get("price") and c["price"] < CHECK_RATIO * x["price"] for x in cs):
                 out.add(c["slug"])
     return out
+
+
+SHOW_DAYS = 30          # the showcase chart: this many days of market price
+SHOW_SMOOTH = 3         # week start and week end: median of this many days at each end (config/board.py WEEK_SMOOTH_DAYS)
+
+
+def build_showcase(idx: dict, series: dict) -> dict | None:
+    """The live movers showcase: every card on Mission Control's 7-day list (data/movers.json, the vetted list the
+    share kit's carousel also reads), with its art, label, 30 days of price and the 3-day medians the list's 7-day
+    change compares. The medians are kept only when they give back the list's own change, so the page never shows a
+    different figure than the board."""
+    path = ROOT / "data/movers.json"
+    if not path.exists():
+        return None
+    mv = json.loads(path.read_text(encoding="utf-8"))
+    items = [m for m in mv.get("items") or [] if m.get("name") and isinstance(m.get("change_pct"), (int, float))]
+    if not items or not mv.get("as_of"):
+        return None
+    end = date.fromisoformat(mv["as_of"])
+    by_id = {c.get("id"): c for c in idx.get("cards") or []}
+    out = []
+    for m in sorted(items, key=lambda m: -m["change_pct"]):
+        c = by_id.get(m.get("id")) or {}
+        pts = series.get(c.get("slug"), [])
+        ends = []
+        for back in (7, 0):
+            vals = [price_on(pts, end - timedelta(days=back + i)) for i in range(SHOW_SMOOTH)]
+            ends.append(statistics.median(vals) if None not in vals else None)
+        if None in ends or abs((ends[1] / ends[0] - 1) * 100 - m["change_pct"]) > 0.15:
+            ends = [None, None]
+        first = end - timedelta(days=SHOW_DAYS)
+        line = [[0, price_on(pts, first)]] if price_on(pts, first) is not None else []
+        line += [[(d - first).days, p] for d, p in pts if first < d <= end]
+        last = m.get("last") or {}
+        out.append({
+            "s": c.get("slug") or "", "t": m["name"], "set": m.get("set") or "", "n": c.get("number") or m.get("number") or "",
+            "v": m.get("variant") or "", "i": f"https://tcgplayer-cdn.tcgplayer.com/product/{m['id']}_in_1000x1000.jpg" if m.get("id") else "",
+            "ch": m["change_pct"], "a": ends[0], "b": ends[1], "lp": last.get("price"), "ld": last.get("date"),
+            "lab": m.get("label") or "", "line": line,
+        })
+    return {"as_of": mv["as_of"], "start": (end - timedelta(days=7)).isoformat(), "days": SHOW_DAYS,
+            "source": items[0].get("source") or "TCGplayer market prices via tcgcsv.com", "items": out}
 
 
 def build_rows(idx: dict, series: dict) -> tuple[date, list]:
@@ -181,7 +223,7 @@ def row_html(i, r):
             f'<td class="n hm{THIN if r["c"] in ("thin", "check") else ""}">{chg(r["d30"])}</td><td class="hm sp{SPTHIN if r["c"] in ("thin", "check") else ""}">{spark(r["k"], thin=r["c"] in ("thin", "check"))}</td><td class="cf">{conf(r["c"])}</td></tr>')
 
 
-def page(as_of: date, rows: list, og_v: str = "") -> str:
+def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> str:
     clean = [r for r in rows if r["c"] == "ok" and r["p"] >= MOVER_MIN_PRICE and r["d7"] is not None]
     gainer = max(clean, key=lambda r: r["d7"], default=None)
     loser = min(clean, key=lambda r: r["d7"], default=None)
@@ -220,6 +262,24 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
     data = json.dumps({"as_of": as_of.isoformat(), "rows": rows}, separators=(",", ":")).replace("</", "<\\/")
     as_of_label = f"{as_of:%b} {as_of.day}, {as_of.year}"
     n = len(rows)
+    show_html = ""
+    if show and show["items"]:
+        sd = json.dumps(show, separators=(",", ":")).replace("</", "<\\/")
+        ups = sum(1 for x in show["items"] if x["ch"] > 0)
+        show_html = (f'<section class="wk" id="weekly" aria-label="Biggest movers this week">'
+                     f'<div class="wk-head"><div><div class="wk-eye">TCGplayer · last 7 days · updated nightly</div>'
+                     f'<h2 class="wk-title">Biggest movers</h2></div>'
+                     f'<div class="wk-ctl" role="group" aria-label="Show"><button class="on" data-w="all">All {len(show["items"])}</button>'
+                     f'<button data-w="up">Rises {ups}</button><button data-w="down">Falls {len(show["items"]) - ups}</button></div></div>'
+                     f'<div class="wk-stage" id="wk-stage" aria-live="polite"></div>'
+                     f'<div class="wk-bar"><button class="wk-nav" id="wk-prev" aria-label="Previous card">‹</button>'
+                     f'<div class="wk-prog"><i id="wk-prog"></i></div><span class="wk-count num" id="wk-count"></span>'
+                     f'<button class="wk-nav" id="wk-play" aria-label="Pause">❚❚</button>'
+                     f'<button class="wk-nav" id="wk-next" aria-label="Next card">›</button></div>'
+                     f'<div class="wk-rail" id="wk-rail"></div>'
+                     f'<p class="wk-note">Week start and week end are the median of 3 days at each end, so a one-day spike can\'t make the list. '
+                     f'Unconfirmed means no checked sale is behind the move yet. Not financial advice.</p>'
+                     f'<script id="wk-data" type="application/json">{sd}</script></section>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -257,6 +317,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
   <nav class="tabs" aria-label="Views"><a href="#" data-tab="market" class="on">Market</a><a href="#sets" data-tab="sets">Sets</a><a href="#movers" data-tab="movers">Movers</a><a href="research.html#rip-ev">Rip EV</a></nav>
 </header>
 <section class="hero" aria-label="Astronaut Time"><div class="hero-in"><div class="hero-eye"><img class="hg" src="/assets/hourglass.svg" width="26" height="30" alt=""><span>Pokémon card market</span></div><h1 class="px-word">Astronaut<br>Time</h1><p>Every move labeled by the sales behind it. Prices, dated calls and research, each with its source and its date.</p></div><img class="mars" src="/assets/favicon-helmet.png" width="150" height="150" alt=""></section>
+{show_html}
 <div class="ticker" aria-label="Biggest 7 day moves"><div class="track">{tick}{tick.replace('class="tick"', 'class="tick" aria-hidden="true" tabindex="-1"')}</div></div>
 <section class="tiles">{"".join(tiles)}</section>
 <div class="bar">
@@ -285,6 +346,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 <script id="mkt-data" type="application/json">{data}</script>
 <script src="assets/chart.js?v={ASSET_V}" defer></script>
 <script src="assets/home.js?v={ASSET_V}" defer></script>
+<script src="assets/movers.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -305,7 +367,7 @@ def main():
     as_of, rows = build_rows(idx, series)
     meta = ROOT / "data/meta.json"
     og_v = str(json.loads(meta.read_text(encoding="utf-8")).get("generated_at") or "")[:10] if meta.exists() else ""
-    text = page(as_of, rows, og_v)
+    text = page(as_of, rows, og_v, build_showcase(idx, series))
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
     if text == old:
         print("index.html unchanged")

@@ -30,7 +30,7 @@ td.pr{font-size:16.5px;font-weight:600;color:var(--text)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:var(--top);padding:0 20px;
 background:rgba(11,10,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.06em;font-size:15px;white-space:nowrap}
-.brand span{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}
+.brand span{font:700 19px/1 "Pixelify Sans",var(--mono);letter-spacing:.04em;color:#FBE7A6;text-shadow:2px 2px 0 #070A2A}
 .search{flex:1;min-width:0;max-width:520px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
 display:flex;align-items:center;padding:0 14px;gap:10px;transition:border-color .15s}
 .search svg{width:18px;height:18px;flex:none}
@@ -231,20 +231,29 @@ font-size:14.5px;border-top:1px solid var(--line);margin-top:12px}
 /* in-between widths (tablets, narrow windows): drop the 30-day sparkline column and stack the card-page stats 2x2 */
 @media (max-width:900px){.mkt .hm{display:none}.kv.kv4{grid-template-columns:repeat(2,1fr)}}
 
-/* Hero: Cap on his moon rock, the pixel hourglass from the logo, the name in the display face */
-.hero{position:relative;height:340px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg) url(space-backdrop.webp) center/cover no-repeat}
-.hero-art{position:absolute;right:0;top:0;height:100%;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
-.hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 28px;max-width:640px}
+/* Hero: retro pixel night sky (stepped bands, square stars, pixel hills), the pixel wordmark, Mars the pixel astronaut */
+@font-face{font-family:"Pixelify Sans";src:url(../share/fonts/pixelify-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+.hero{position:relative;height:340px;overflow:hidden;border-bottom:1px solid var(--line);
+ background:url(hills.svg) bottom/100% 64px no-repeat,
+ linear-gradient(180deg,#050822 0 14%,#081038 14% 28%,#0B1850 28% 42%,#0F2068 42% 56%,#13297F 56% 70%,#173296 70% 84%,#1B3AAA 84% 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(#fff 0 0),radial-gradient(#fff 0 0),radial-gradient(#fff 0 0),radial-gradient(#fff 0 0),radial-gradient(#fff 0 0),radial-gradient(#FDEDD2 0 0),radial-gradient(#fff 0 0),radial-gradient(#fff 0 0),radial-gradient(#DEAF6D 0 0),radial-gradient(#fff 0 0);
+ background-size:4px 4px;background-repeat:no-repeat;
+ background-position:4% 6%,30% 5%,58% 12%,66% 30%,74% 8%,81% 44%,88% 20%,96% 36%,62% 58%,92% 62%}
+.hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 28px 36px;max-width:760px}
 .hero-eye{display:flex;align-items:center;gap:12px;font:500 14px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-text)}
 .hg{image-rendering:pixelated;flex:none;filter:drop-shadow(0 0 10px rgba(222,175,109,.45))}
-.hero h1{font-family:var(--display);font-weight:400;font-size:84px;line-height:.9;letter-spacing:.02em;text-transform:uppercase;color:var(--text);text-shadow:0 2px 24px rgba(7,8,29,.9)}
-.hero p{font-size:17px;line-height:1.45;color:var(--text-2);max-width:30em;text-shadow:0 1px 12px rgba(7,8,29,.9)}
+.px-word{font:700 76px/0.92 "Pixelify Sans",var(--mono);letter-spacing:.02em;text-transform:uppercase;color:#FBE7A6;
+ text-shadow:-4px 0 #070A2A,4px 0 #070A2A,0 -4px #070A2A,0 4px #070A2A,-4px -4px #070A2A,4px -4px #070A2A,-4px 4px #070A2A,4px 4px #070A2A,8px 8px #070A2A,4px 8px #070A2A,8px 4px #070A2A}
+.hero p{font-size:16px;line-height:1.45;color:var(--text-2);max-width:30em;text-shadow:0 2px 0 #070A2A}
+.mars{position:absolute;right:9%;bottom:44px;width:150px;height:150px;image-rendering:pixelated;filter:drop-shadow(6px 6px 0 rgba(7,10,42,.8))}
 .empty img{display:block;margin:0 auto 14px}
 @media (max-width:720px){
- .hero{height:250px}
- .hero-art{right:-85px;opacity:.9}
- .hero-in{padding:0 16px;gap:10px;max-width:74%}
- .hero h1{font-size:54px}
- .hero p{font-size:15px}
+ .hero{height:270px;background-size:100% 40px,auto}
+ .hero-in{padding:0 16px 30px;gap:10px;max-width:none}
+ .px-word{font-size:44px;text-shadow:-3px 0 #070A2A,3px 0 #070A2A,0 -3px #070A2A,0 3px #070A2A,-3px -3px #070A2A,3px -3px #070A2A,-3px 3px #070A2A,3px 3px #070A2A,6px 6px #070A2A,3px 6px #070A2A,6px 3px #070A2A}
+ .hero p{font-size:14px;max-width:62%}
  .hero-eye{font-size:12px;letter-spacing:.16em}
+ .mars{width:84px;height:84px;right:14px;bottom:26px}
 }
+.px{image-rendering:pixelated}

@@ -54,7 +54,7 @@ SPARK_DAYS = 30
 MOVER_MIN_PRICE = 20.0  # same floor as Mission Control's movers.json
 FIRST_ROWS = 50         # rows written into the HTML; home.js draws the rest
 VINTAGE_TO, MODERN_FROM = 2003, 2017
-ASSET_V = "2026-12-22zl"  # bump when assets/home.css or assets/home.js change
+ASSET_V = "2026-12-22zn"  # bump when assets/home.css or assets/home.js change
 
 E = html.escape
 
@@ -256,7 +256,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
   <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search {n} cards" autocomplete="off" aria-label="Search cards"><kbd>/</kbd></label>
   <nav class="tabs" aria-label="Views"><a href="#" data-tab="market" class="on">Market</a><a href="#sets" data-tab="sets">Sets</a><a href="#movers" data-tab="movers">Movers</a><a href="research.html#rip-ev">Rip EV</a></nav>
 </header>
-<section class="hero" aria-label="Astronaut Time"><img class="hero-art" src="/assets/cap-hero.webp" srcset="/assets/cap-hero-sm.webp 900w, /assets/cap-hero.webp 1600w" sizes="(max-width:720px) 450px, 640px" width="1600" height="900" alt="" fetchpriority="high"><div class="hero-in"><div class="hero-eye"><img class="hg" src="/assets/hourglass.svg" width="26" height="30" alt=""><span>Pokémon card market</span></div><h1>Astronaut Time</h1><p>Every move labeled by the sales behind it. Prices, dated calls and research, each with its source and its date.</p></div></section>
+<section class="hero" aria-label="Astronaut Time"><div class="hero-in"><div class="hero-eye"><img class="hg" src="/assets/hourglass.svg" width="26" height="30" alt=""><span>Pokémon card market</span></div><h1 class="px-word">Astronaut<br>Time</h1><p>Every move labeled by the sales behind it. Prices, dated calls and research, each with its source and its date.</p></div><img class="mars" src="/assets/mars.svg" width="150" height="150" alt=""></section>
 <div class="ticker" aria-label="Biggest 7 day moves"><div class="track">{tick}{tick.replace('class="tick"', 'class="tick" aria-hidden="true" tabindex="-1"')}</div></div>
 <section class="tiles">{"".join(tiles)}</section>
 <div class="bar">
@@ -272,7 +272,7 @@ def page(as_of: date, rows: list, og_v: str = "") -> str:
 </table>
 <div class="grid" id="grid" hidden></div>
 <div class="setview" id="setview" hidden></div>
-<p class="empty" id="empty" hidden><img src="/assets/cap-asleep.webp" width="180" height="133" alt="" loading="lazy">No cards match. Cap is napping on the box.</p>
+<p class="empty" id="empty" hidden><img class="px" src="/assets/mars-asleep.svg" width="120" height="150" alt="" loading="lazy">No cards match. Mars is napping on the box.</p>
 <button class="more" id="more" hidden>Show more</button>
 </main>
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Card"><div class="panel-in" id="panel-in"></div></aside>

@@ -233,6 +233,8 @@ font-size:14.5px;border-top:1px solid var(--line);margin-top:12px}
 
 /* Hero: retro pixel night sky (stepped bands, square stars, pixel hills), the pixel wordmark, Mars the pixel astronaut */
 @font-face{font-family:"Pixelify Sans";src:url(../share/fonts/pixelify-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Clearer E, G, B and C: these four replace Pixelify's, which all share one rounded box. Must come after the font above. */
+@font-face{font-family:"Pixelify Sans";src:url(../share/fonts/at-pixel-letters.ttf) format("truetype");font-weight:700;font-display:swap;unicode-range:U+42-43,U+45,U+47}
 .hero{position:relative;height:340px;overflow:hidden;border-bottom:1px solid var(--line);
  background:url(hills.svg) bottom/100% 64px no-repeat,
  linear-gradient(180deg,#050822 0 14%,#081038 14% 28%,#0B1850 28% 42%,#0F2068 42% 56%,#13297F 56% 70%,#173296 70% 84%,#1B3AAA 84% 100%)}

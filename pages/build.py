@@ -106,7 +106,7 @@ def head(title: str, description: str, url: str, extra: str = "") -> str:
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/aif8qoj.css">
-<link rel="stylesheet" href="/assets/board.css?v=2026-12-22zr">
+<link rel="stylesheet" href="/assets/board.css?v=2026-12-22zt">
 <link rel="stylesheet" href="/assets/market.css?v={ASSET_V}">
 {extra}</head>"""
 
@@ -116,7 +116,7 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-APP_V = "2026-12-22zr"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+APP_V = "2026-12-22zt"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
 ON = ' class="on"'
 
 

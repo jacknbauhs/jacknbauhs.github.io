@@ -394,6 +394,8 @@ table.data.rip th { white-space: nowrap; }
 
 /* The pixel look: the ASTRONAUT TIME wordmark and page titles in Pixelify Sans, with a hard dark outline like the Facebook cover */
 @font-face { font-family: "Pixelify Sans"; src: url(../share/fonts/pixelify-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* Clearer E, G, B and C: these four replace Pixelify's, which all share one rounded box. Must come after the font above. */
+@font-face{font-family:"Pixelify Sans";src:url(../share/fonts/at-pixel-letters.ttf) format("truetype");font-weight:700;font-display:swap;unicode-range:U+42-43,U+45,U+47}
 .px { image-rendering: pixelated; }
 .mc-brand strong { font-family: "Pixelify Sans", var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.04em; color: #FBE7A6; text-shadow: 2px 2px 0 #070A2A; }
 .card-title h1, .hero h1 { font-family: "Pixelify Sans", var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: #FBE7A6; font-size: clamp(36px, 5.2vw, 68px); line-height: 1; text-shadow: -3px 0 #070A2A, 3px 0 #070A2A, 0 -3px #070A2A, 0 3px #070A2A, 5px 5px 0 #070A2A; }

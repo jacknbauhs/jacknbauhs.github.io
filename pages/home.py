@@ -310,7 +310,7 @@ def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> s
 <link rel="stylesheet" href="assets/home.css?v={ASSET_V}">
 </head>
 <body data-tab="market">
-<header class="site"><a class="site-mark" href="https://www.jacknbauhs.com/">JACK BAUHS</a><nav class="site-links" id="site-links" aria-label="Site"><a href="https://www.jacknbauhs.com/">About</a><a href="https://www.jacknbauhs.com/astronauttime">Astronaut Time</a><a href="/" class="on" aria-current="page">Card Market</a><a href="https://www.jacknbauhs.com/filmanddirecting">Film &amp; Directing</a><a href="https://www.jacknbauhs.com/salesandstrategy">Sales &amp; Strategy</a><a href="https://www.jacknbauhs.com/contact">Contact</a></nav><button class="site-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links" onclick="var n=document.getElementById('site-links'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></header>
+<header class="site"><a class="site-mark" href="https://jacknbauhs.com/">JACK BAUHS</a><nav class="site-links" id="site-links" aria-label="Site"><a href="https://jacknbauhs.com/astronaut-time/">Astronaut Time</a><a href="/" class="on" aria-current="page">Mission Control</a><a href="https://jacknbauhs.com/sell-your-collection/">Sell Your Cards</a><a href="https://jacknbauhs.com/film/">Film</a><a href="https://jacknbauhs.com/about/">About</a><a href="https://jacknbauhs.com/contact/">Contact</a></nav><button class="site-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links" onclick="var n=document.getElementById('site-links'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></header>
 <header class="top">
   <a class="brand" href="/" aria-label="Astronaut Time home"><img class="logo-px" src="/assets/logo-helmet.png" width="34" height="31" alt=""><span>ASTRONAUT TIME</span></a>
   <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search {n} cards" autocomplete="off" aria-label="Search cards"><kbd>/</kbd></label>
@@ -341,7 +341,7 @@ def page(as_of: date, rows: list, og_v: str = "", show: dict | None = None) -> s
 <div class="scrim" id="scrim" hidden></div>
 <footer class="foot">
   <span class="num">Prices as of {as_of_label}</span>
-  <nav><a href="research.html">Research</a><a href="how.html">How we price</a><a href="/pokemon/">All cards</a><a href="https://www.jacknbauhs.com/astronauttime">Astronaut Time</a></nav>
+  <nav><a href="research.html">Research</a><a href="how.html">How we price</a><a href="/pokemon/">All cards</a><a href="https://jacknbauhs.com/astronaut-time/">Astronaut Time</a></nav>
   <span>Not financial advice</span>
 </footer>
 <script id="mkt-data" type="application/json">{data}</script>

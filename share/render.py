@@ -264,16 +264,55 @@ def change_months(card: dict):
 
 
 def sky(w: int, h: int, seed: int = 7) -> str:
-    """The board's starfield and orbit, sized to the frame. Same seed, same sky, every run."""
+    """The share kit's starfield, sized to the frame: two soft nebula glows in the logo colors, a dense field of
+    small stars, a few bright four-point stars, and two orbits with a small ringed planet. Everything sits behind
+    the text and stays dim enough to read over. Same seed, same sky, every run."""
     rnd = random.Random(seed)
-    parts = [f'<svg class="sky" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">']
-    parts.append(f'<ellipse cx="{w * 0.7:.0f}" cy="{h * 0.22:.0f}" rx="{w * 0.48:.0f}" ry="{h * 0.11:.0f}" fill="none" '
-                 f'stroke="rgba(155,106,214,0.16)" stroke-width="1.5" transform="rotate(-8 {w * 0.7:.0f} {h * 0.22:.0f})"/>')
-    for _ in range(26):
+    cx, cy = w * 0.7, h * 0.22
+    parts = [f'<svg class="sky" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">',
+             '<defs>'
+             '<radialGradient id="neb1"><stop offset="0" stop-color="#55109A" stop-opacity="0.42"/>'
+             '<stop offset="0.55" stop-color="#55109A" stop-opacity="0.12"/><stop offset="1" stop-color="#55109A" stop-opacity="0"/></radialGradient>'
+             '<radialGradient id="neb2"><stop offset="0" stop-color="#DEAF6D" stop-opacity="0.10"/>'
+             '<stop offset="1" stop-color="#DEAF6D" stop-opacity="0"/></radialGradient>'
+             '<radialGradient id="glint"><stop offset="0" stop-color="#FDEDD2" stop-opacity="0.9"/>'
+             '<stop offset="1" stop-color="#FDEDD2" stop-opacity="0"/></radialGradient>'
+             '</defs>']
+    # nebula glows: purple top right, faint sand bottom left
+    parts.append(f'<ellipse cx="{w * 0.86:.0f}" cy="{h * 0.08:.0f}" rx="{w * 0.62:.0f}" ry="{h * 0.36:.0f}" fill="url(#neb1)"/>')
+    parts.append(f'<ellipse cx="{w * 0.08:.0f}" cy="{h * 0.92:.0f}" rx="{w * 0.55:.0f}" ry="{h * 0.3:.0f}" fill="url(#neb2)"/>')
+    # orbits, the outer one dashed, and a small ringed planet riding the inner one
+    parts.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{w * 0.48:.0f}" ry="{h * 0.11:.0f}" fill="none" '
+                 f'stroke="rgba(155,106,214,0.26)" stroke-width="1.6" transform="rotate(-8 {cx:.0f} {cy:.0f})"/>')
+    parts.append(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{w * 0.66:.0f}" ry="{h * 0.17:.0f}" fill="none" '
+                 f'stroke="rgba(155,106,214,0.14)" stroke-width="1.2" stroke-dasharray="3 9" transform="rotate(-8 {cx:.0f} {cy:.0f})"/>')
+    import math
+    rot = math.radians(-8)
+
+    def on_orbit(deg):
+        px, py = cx + w * 0.48 * math.cos(math.radians(deg)), cy + h * 0.11 * math.sin(math.radians(deg))
+        return (cx + (px - cx) * math.cos(rot) - (py - cy) * math.sin(rot),
+                cy + (px - cx) * math.sin(rot) + (py - cy) * math.cos(rot))
+    # the point on the upper arc that sits in the right-hand margin, clear of the kicker and the text
+    qx, qy = min((on_orbit(d) for d in range(-90, 1)), key=lambda q: abs(q[0] - (w - 30)))
+    parts.append(f'<g transform="translate({qx:.0f} {qy:.0f})" opacity="0.8">'
+                 f'<circle r="9" fill="#2A1660" stroke="#9B6AD6" stroke-width="1.5"/>'
+                 f'<ellipse rx="17" ry="4.5" fill="none" stroke="#DEAF6D" stroke-width="1.4" transform="rotate(-18)"/></g>')
+    # the star field: many faint, some medium
+    n = int(110 * (w * h) / (1080 * 1350))
+    for _ in range(max(n, 40)):
         x, y = rnd.randint(0, w), rnd.randint(0, h)
-        r = rnd.choice([0.8, 0.8, 1.0, 1.0, 1.2, 1.6])
-        o = rnd.choice([0.25, 0.35, 0.45, 0.6, 0.8])
-        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#FDEDD2" opacity="{o}"/>')
+        r = rnd.choice([0.6, 0.7, 0.8, 0.8, 1.0, 1.0, 1.2, 1.5])
+        o = rnd.choice([0.18, 0.25, 0.3, 0.4, 0.5, 0.65])
+        fill = "#DEAF6D" if rnd.random() < 0.12 else "#FDEDD2"
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" opacity="{o}"/>')
+    # a few bright four-point stars with a soft glow, kept near the edges
+    for _ in range(5):
+        x = rnd.choice([rnd.randint(14, 44), rnd.randint(w - 44, w - 14)])  # the side margins, clear of the text
+        y = rnd.randint(int(h * 0.05), int(h * 0.95))
+        L = rnd.choice([7, 9, 12])
+        parts.append(f'<g transform="translate({x} {y})" opacity="0.75"><circle r="{L * 1.4}" fill="url(#glint)" opacity="0.35"/>'
+                     f'<path d="M0 {-L}L1.2 -1.2L{L} 0L1.2 1.2L0 {L}L-1.2 1.2L{-L} 0L-1.2 -1.2Z" fill="#FDEDD2"/></g>')
     parts.append("</svg>")
     return "".join(parts)
 

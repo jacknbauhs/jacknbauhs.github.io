@@ -177,8 +177,8 @@ font:12px var(--mono);white-space:nowrap;transform:translateX(-50%)}
 
 /* footer */
 .foot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px 24px;color:var(--muted);
-font-size:12px;border-top:1px solid var(--line);margin-top:12px}
-.foot nav{display:flex;gap:14px}.foot a:hover{color:var(--text)}
+font-size:14.5px;border-top:1px solid var(--line);margin-top:12px}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}.foot a:hover{color:var(--text)}
 
 /* phone */
 @media (max-width:720px){

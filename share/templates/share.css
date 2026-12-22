@@ -109,7 +109,7 @@ body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: ant
 .row.compact .why { grid-column: 2 / -1; font-size: 23px; color: var(--muted); margin-top: 0; }
 
 /* Stat strip */
-.strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 40px; padding: 28px 32px; border-radius: 20px; background: var(--surface); border: 1px solid rgba(244, 114, 182, 0.28); }
+.strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 22px; padding: 18px 28px; border-radius: 20px; background: var(--surface); border: 1px solid rgba(244, 114, 182, 0.28); }
 .strip .big { font-family: var(--mono); font-size: 96px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
 .strip .big small { font-size: 40px; color: var(--muted); letter-spacing: 0; margin-left: 10px; }
 .strip p { margin: 0; font-size: 31px; line-height: 1.35; color: var(--text-2); }

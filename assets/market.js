@@ -181,7 +181,7 @@
       if (params.get("sort")) sort.value = params.get("sort");
       $("#mk-count").textContent = cards.length + " cards, prices as of " + fmtDateYear(idx.as_of) + ".";
       $("#mk-source").textContent = sourceLine(idx);
-      var hay = cards.map(function (c) { return [c.name, c.number, c.set, c.printing, c.rarity].join(" ").toLowerCase(); });
+      var hay = cards.map(function (c) { return [c.name, c.number, c.set, c.printing, c.rarity].concat(c.nick || []).join(" ").toLowerCase(); });
 
       function matches() {
         var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "items": [
     {
       "id": 88670,
@@ -19,7 +19,247 @@
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 84615,
+      "name": "Dark Hypno",
+      "set": "EX Team Rocket Returns",
+      "number": "6/109",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 104.47,
+        "date": "2026-12-22"
+      },
+      "change_pct": 35.1,
+      "window_label": "7d",
+      "change_30d_pct": 42.1,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 88271,
+      "name": "Poliwrath (24)",
+      "set": "Expedition",
+      "number": "024/165",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 120.99,
+        "date": "2026-12-21"
+      },
+      "change_pct": 33.9,
+      "window_label": "7d",
+      "change_30d_pct": 52.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 84166,
+      "name": "Chandelure (Secret)",
+      "set": "Next Destinies",
+      "number": "101/99",
+      "tier": "Secret Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 203.46,
+        "date": "2026-12-22"
+      },
+      "change_pct": 27.7,
+      "window_label": "7d",
+      "change_30d_pct": 15.2,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 728528,
+      "name": "Kyogre (What's Your Favorite Stamp)",
+      "set": "Miscellaneous Cards & Products",
+      "number": "026/103",
+      "tier": "Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 31.95,
+        "date": "2026-12-22"
+      },
+      "change_pct": -21.4,
+      "window_label": "7d",
+      "change_30d_pct": 38.4,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 170888,
+      "name": "Banette GX (Full Art)",
+      "set": "SM - Celestial Storm",
+      "number": "157/168",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 29.5,
+        "date": "2026-12-22"
+      },
+      "change_pct": 18.2,
+      "window_label": "7d",
+      "change_30d_pct": 41.1,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 712954,
+      "name": "Pikachu ex - 150/128",
+      "set": "ME: 30th Celebration",
+      "number": "150/128",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 31.96,
+        "date": "2026-12-22"
+      },
+      "change_pct": -16.2,
+      "window_label": "7d",
+      "change_30d_pct": -16.7,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 713258,
+      "name": "Espeon ex - 108 (30th Celebration)",
+      "set": "ME: Mega Evolution Promo",
+      "number": "108",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 22.6,
+        "date": "2026-12-22"
+      },
+      "change_pct": -15.5,
+      "window_label": "7d",
+      "change_30d_pct": -28.6,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 712953,
+      "name": "Pikachu ex - 149/128",
+      "set": "ME: 30th Celebration",
+      "number": "149/128",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 29.91,
+        "date": "2026-12-22"
+      },
+      "change_pct": -12.1,
+      "window_label": "7d",
+      "change_30d_pct": -10.5,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 716232,
+      "name": "Jirachi ex - 155/128",
+      "set": "ME: 30th Celebration",
+      "number": "155/128",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 22.48,
+        "date": "2026-12-22"
+      },
+      "change_pct": -11.7,
+      "window_label": "7d",
+      "change_30d_pct": -16.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 717605,
+      "name": "Mew ex - 152/128",
+      "set": "ME: 30th Celebration",
+      "number": "152/128",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 55.91,
+        "date": "2026-12-22"
+      },
+      "change_pct": -11.6,
+      "window_label": "7d",
+      "change_30d_pct": 2.9,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 728062,
+      "name": "Mega Rayquaza ex - 141/103",
+      "set": "ME06: Delta Reign",
+      "number": "141/103",
+      "tier": "Mega Hyper Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 168.19,
+        "date": "2026-12-22"
+      },
+      "change_pct": -10.9,
+      "window_label": "7d",
+      "change_30d_pct": -20.5,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 696688,
+      "name": "Mew ex - 158/128",
+      "set": "ME: 30th Celebration",
+      "number": "158/128",
+      "tier": "Futuristic Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 24.83,
+        "date": "2026-12-22"
+      },
+      "change_pct": -10.7,
+      "window_label": "7d",
+      "change_30d_pct": -10.5,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     },
     {
       "id": 86282,
@@ -32,234 +272,14 @@
         "price": 226.67,
         "date": "2026-12-21"
       },
-      "change_pct": -27.5,
+      "change_pct": -10.5,
       "window_label": "7d",
-      "change_30d_pct": 68.3,
+      "change_30d_pct": 107.6,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 728528,
-      "name": "Kyogre (What's Your Favorite Stamp)",
-      "set": "Miscellaneous Cards & Products",
-      "number": "026/103",
-      "tier": "Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 32.71,
-        "date": "2026-12-21"
-      },
-      "change_pct": -20.8,
-      "window_label": "7d",
-      "change_30d_pct": 39.6,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 713258,
-      "name": "Espeon ex - 108 (30th Celebration)",
-      "set": "ME: Mega Evolution Promo",
-      "number": "108",
-      "tier": "Promo",
-      "variant": "Holofoil",
-      "last": {
-        "price": 22.54,
-        "date": "2026-12-21"
-      },
-      "change_pct": -19.5,
-      "window_label": "7d",
-      "change_30d_pct": -33.7,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 170888,
-      "name": "Banette GX (Full Art)",
-      "set": "SM - Celestial Storm",
-      "number": "157/168",
-      "tier": "Ultra Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 28.87,
-        "date": "2026-12-19"
-      },
-      "change_pct": 18.2,
-      "window_label": "7d",
-      "change_30d_pct": 41.1,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 712954,
-      "name": "Pikachu ex - 150/128",
-      "set": "ME: 30th Celebration",
-      "number": "150/128",
-      "tier": "Special Illustration Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 32.02,
-        "date": "2026-12-21"
-      },
-      "change_pct": -17.7,
-      "window_label": "7d",
-      "change_30d_pct": -16.7,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 84830,
-      "name": "Ditto",
-      "set": "Skyridge",
-      "number": "051/144",
-      "tier": "Common",
-      "variant": "",
-      "last": {
-        "price": 120.13,
-        "date": "2026-12-20"
-      },
-      "change_pct": 15.3,
-      "window_label": "7d",
-      "change_30d_pct": 21.2,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 86913,
-      "name": "Lugia EX (Team Plasma)",
-      "set": "Plasma Storm",
-      "number": "108/135",
-      "tier": "Ultra Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 164.52,
-        "date": "2026-12-19"
-      },
-      "change_pct": 13.2,
-      "window_label": "7d",
-      "change_30d_pct": 3.2,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 88029,
-      "name": "Pidgeot (59)",
-      "set": "Expedition",
-      "number": "059/165",
-      "tier": "Rare",
-      "variant": "",
-      "last": {
-        "price": 34.49,
-        "date": "2026-12-19"
-      },
-      "change_pct": 12.7,
-      "window_label": "7d",
-      "change_30d_pct": 17.6,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 717605,
-      "name": "Mew ex - 152/128",
-      "set": "ME: 30th Celebration",
-      "number": "152/128",
-      "tier": "Special Illustration Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 57.25,
-        "date": "2026-12-21"
-      },
-      "change_pct": -12.2,
-      "window_label": "7d",
-      "change_30d_pct": 3.1,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 716232,
-      "name": "Jirachi ex - 155/128",
-      "set": "ME: 30th Celebration",
-      "number": "155/128",
-      "tier": "Special Illustration Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 23.32,
-        "date": "2026-12-21"
-      },
-      "change_pct": -11.0,
-      "window_label": "7d",
-      "change_30d_pct": -13.8,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 696688,
-      "name": "Mew ex - 158/128",
-      "set": "ME: 30th Celebration",
-      "number": "158/128",
-      "tier": "Futuristic Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 27.13,
-        "date": "2026-12-21"
-      },
-      "change_pct": -10.8,
-      "window_label": "7d",
-      "change_30d_pct": -8.4,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 717610,
-      "name": "Gengar ex - 154/128",
-      "set": "ME: 30th Celebration",
-      "number": "154/128",
-      "tier": "Special Illustration Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 44.79,
-        "date": "2026-12-21"
-      },
-      "change_pct": -9.9,
-      "window_label": "7d",
-      "change_30d_pct": -1.9,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
       "id": 716210,
@@ -269,17 +289,37 @@
       "tier": "Classic Collection",
       "variant": "Holofoil",
       "last": {
-        "price": 56.86,
-        "date": "2026-12-21"
+        "price": 55.47,
+        "date": "2026-12-22"
       },
-      "change_pct": -9.8,
+      "change_pct": -9.9,
       "window_label": "7d",
-      "change_30d_pct": -8.1,
+      "change_30d_pct": -8.2,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 680481,
+      "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
+      "set": "ME: Mega Evolution Promo",
+      "number": "031",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 52.36,
+        "date": "2026-12-22"
+      },
+      "change_pct": 9.5,
+      "window_label": "7d",
+      "change_30d_pct": 3.9,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     },
     {
       "id": 696687,
@@ -289,57 +329,97 @@
       "tier": "Futuristic Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 20.32,
-        "date": "2026-12-21"
+        "price": 20.28,
+        "date": "2026-12-22"
       },
-      "change_pct": -9.6,
+      "change_pct": -9.5,
       "window_label": "7d",
-      "change_30d_pct": -16.6,
+      "change_30d_pct": -15.8,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
-      "id": 676093,
-      "name": "Team Rocket's Mewtwo ex - 281/217",
-      "set": "ME: Ascended Heroes",
-      "number": "281/217",
+      "id": 189760,
+      "name": "Eevee - 155/214 (Let's Play, Eevee!) (Cracked Ice Holo)",
+      "set": "Deck Exclusives",
+      "number": "155/214",
+      "tier": "Common",
+      "variant": "Holofoil",
+      "last": {
+        "price": 28.24,
+        "date": "2026-12-21"
+      },
+      "change_pct": -9.0,
+      "window_label": "7d",
+      "change_30d_pct": -1.7,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 497600,
+      "name": "Floragato - 197/193",
+      "set": "SV02: Paldea Evolved",
+      "number": "197/193",
+      "tier": "Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 22.01,
+        "date": "2026-12-21"
+      },
+      "change_pct": -8.9,
+      "window_label": "7d",
+      "change_30d_pct": 14.4,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 717610,
+      "name": "Gengar ex - 154/128",
+      "set": "ME: 30th Celebration",
+      "number": "154/128",
       "tier": "Special Illustration Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 195.38,
-        "date": "2026-12-21"
+        "price": 42.59,
+        "date": "2026-12-22"
       },
-      "change_pct": 9.3,
+      "change_pct": -8.9,
       "window_label": "7d",
-      "change_30d_pct": 22.8,
+      "change_30d_pct": -3.5,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
-      "id": 88752,
-      "name": "Riolu",
-      "set": "POP Series 6",
-      "number": "008/017",
-      "tier": "Uncommon",
+      "id": 157758,
+      "name": "Xurkitree GX (Full Art)",
+      "set": "SM - Ultra Prism",
+      "number": "142/156",
+      "tier": "Ultra Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 29.33,
-        "date": "2026-12-20"
+        "price": 23.74,
+        "date": "2026-12-22"
       },
-      "change_pct": 8.2,
+      "change_pct": 8.4,
       "window_label": "7d",
-      "change_30d_pct": 13.8,
+      "change_30d_pct": 21.0,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
       "id": 654523,
@@ -349,17 +429,37 @@
       "tier": "Special Illustration Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 49.91,
-        "date": "2026-12-20"
+        "price": 49.89,
+        "date": "2026-12-22"
       },
-      "change_pct": 8.1,
+      "change_pct": 7.4,
       "window_label": "7d",
       "change_30d_pct": 30.4,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 714386,
+      "name": "Lugia",
+      "set": "ME: 30th Celebration Classic Collection",
+      "number": "149/147",
+      "tier": "Classic Collection",
+      "variant": "Holofoil",
+      "last": {
+        "price": 110.37,
+        "date": "2026-12-22"
+      },
+      "change_pct": -7.3,
+      "window_label": "7d",
+      "change_30d_pct": -1.9,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     },
     {
       "id": 184487,
@@ -369,17 +469,97 @@
       "tier": "Promo",
       "variant": "Holofoil",
       "last": {
-        "price": 64.52,
-        "date": "2026-12-21"
+        "price": 64.01,
+        "date": "2026-12-22"
       },
-      "change_pct": 7.2,
+      "change_pct": 7.1,
       "window_label": "7d",
-      "change_30d_pct": 6.6,
+      "change_30d_pct": 6.4,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 108607,
+      "name": "Dialga (Full Art Promo)",
+      "set": "XY Promos",
+      "number": "XY77",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 66.08,
+        "date": "2026-12-21"
+      },
+      "change_pct": 7.0,
+      "window_label": "7d",
+      "change_30d_pct": 10.4,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 497680,
+      "name": "Chien-Pao ex - 261/193",
+      "set": "SV02: Paldea Evolved",
+      "number": "261/193",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 21.86,
+        "date": "2026-12-22"
+      },
+      "change_pct": -6.9,
+      "window_label": "7d",
+      "change_30d_pct": -10.6,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 727592,
+      "name": "Mega Golisopod ex - 135/103",
+      "set": "ME06: Delta Reign",
+      "number": "135/103",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 26.83,
+        "date": "2026-12-22"
+      },
+      "change_pct": -6.8,
+      "window_label": "7d",
+      "change_30d_pct": 2.2,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 477060,
+      "name": "Leafeon VSTAR",
+      "set": "SWSH: Crown Zenith: Galarian Gallery",
+      "number": "GG35/GG70",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 85.11,
+        "date": "2026-12-22"
+      },
+      "change_pct": 6.6,
+      "window_label": "7d",
+      "change_30d_pct": 10.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     },
     {
       "id": 131006,
@@ -399,7 +579,247 @@
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 685501,
+      "name": "Doublade - 067 [Staff]",
+      "set": "ME: Mega Evolution Promo",
+      "number": "067",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 20.78,
+        "date": "2026-12-21"
+      },
+      "change_pct": -6.4,
+      "window_label": "7d",
+      "change_30d_pct": -27.0,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 654522,
+      "name": "Acerola's Mischief - 183/132",
+      "set": "ME01: Mega Evolution",
+      "number": "183/132",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 22.72,
+        "date": "2026-12-22"
+      },
+      "change_pct": -6.3,
+      "window_label": "7d",
+      "change_30d_pct": 0.2,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 676081,
+      "name": "Mega Gengar ex - 269/217",
+      "set": "ME: Ascended Heroes",
+      "number": "269/217",
+      "tier": "Mega Attack Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 26.63,
+        "date": "2026-12-22"
+      },
+      "change_pct": -6.3,
+      "window_label": "7d",
+      "change_30d_pct": -1.7,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 713259,
+      "name": "Umbreon ex - 110 (30th Celebration)",
+      "set": "ME: Mega Evolution Promo",
+      "number": "110",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 43.38,
+        "date": "2026-12-22"
+      },
+      "change_pct": -6.3,
+      "window_label": "7d",
+      "change_30d_pct": -29.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 87061,
+      "name": "Magmortar",
+      "set": "Call of Legends",
+      "number": "16/95",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 23.63,
+        "date": "2026-12-20"
+      },
+      "change_pct": 6.0,
+      "window_label": "7d",
+      "change_30d_pct": 26.2,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 642288,
+      "name": "Hilda - 171/086",
+      "set": "SV: White Flare",
+      "number": "171/086",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 33.77,
+        "date": "2026-12-22"
+      },
+      "change_pct": -5.9,
+      "window_label": "7d",
+      "change_30d_pct": -13.0,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 101517,
+      "name": "Steven (Full Art)",
+      "set": "XY - Ancient Origins",
+      "number": "95/98",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 38.57,
+        "date": "2026-12-20"
+      },
+      "change_pct": -5.8,
+      "window_label": "7d",
+      "change_30d_pct": -5.2,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 226672,
+      "name": "Charizard - 19/113 (Cosmos Holo)",
+      "set": "Miscellaneous Cards & Products",
+      "number": "019/113",
+      "tier": "Promo",
+      "variant": "Holofoil",
+      "last": {
+        "price": 159.95,
+        "date": "2026-12-22"
+      },
+      "change_pct": 5.8,
+      "window_label": "7d",
+      "change_30d_pct": 12.8,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 165766,
+      "name": "Bonnie (Full Art)",
+      "set": "SM - Forbidden Light",
+      "number": "128/131",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 33.78,
+        "date": "2026-12-21"
+      },
+      "change_pct": -5.7,
+      "window_label": "7d",
+      "change_30d_pct": -9.0,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 642598,
+      "name": "Cobalion - 144/086",
+      "set": "SV: Black Bolt",
+      "number": "144/086",
+      "tier": "Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 21.96,
+        "date": "2026-12-22"
+      },
+      "change_pct": -5.6,
+      "window_label": "7d",
+      "change_30d_pct": -11.4,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 476046,
+      "name": "Galarian Moltres V - 097/198",
+      "set": "Prize Pack Series Cards",
+      "number": "097/198",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 41.56,
+        "date": "2026-12-20"
+      },
+      "change_pct": 5.5,
+      "window_label": "7d",
+      "change_30d_pct": 11.8,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 42404,
+      "name": "Gyarados",
+      "set": "Base Set",
+      "number": "006/102",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 52.65,
+        "date": "2026-12-22"
+      },
+      "change_pct": 5.1,
+      "window_label": "7d",
+      "change_30d_pct": -15.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     }
   ],
   "one_day": [
@@ -411,177 +831,77 @@
       "tier": "Promo",
       "variant": "Holofoil",
       "last": {
-        "price": 47.05,
-        "date": "2026-12-21"
+        "price": 52.36,
+        "date": "2026-12-22"
       },
-      "change_pct": 19.9,
+      "change_pct": 11.3,
       "window_label": "1d",
-      "change_30d_pct": -14.2,
+      "change_30d_pct": 3.9,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
-      "id": 599453,
-      "name": "Fighting Energy (2023)",
-      "set": "Professor Program Promos",
-      "number": "006",
-      "tier": "Promo",
+      "id": 83796,
+      "name": "Bellossom",
+      "set": "Aquapolis",
+      "number": "005/147",
+      "tier": "Rare",
+      "variant": "",
+      "last": {
+        "price": 30.65,
+        "date": "2026-12-22"
+      },
+      "change_pct": 7.2,
+      "window_label": "1d",
+      "change_30d_pct": 2.6,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 84166,
+      "name": "Chandelure (Secret)",
+      "set": "Next Destinies",
+      "number": "101/99",
+      "tier": "Secret Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 23.17,
-        "date": "2026-12-21"
+        "price": 203.46,
+        "date": "2026-12-22"
       },
-      "change_pct": 15.4,
+      "change_pct": 6.2,
       "window_label": "1d",
-      "change_30d_pct": -0.1,
+      "change_30d_pct": 15.2,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
-      "id": 713258,
-      "name": "Espeon ex - 108 (30th Celebration)",
-      "set": "ME: Mega Evolution Promo",
-      "number": "108",
-      "tier": "Promo",
-      "variant": "Holofoil",
-      "last": {
-        "price": 22.54,
-        "date": "2026-12-21"
-      },
-      "change_pct": 5.7,
-      "window_label": "1d",
-      "change_30d_pct": -33.7,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 716231,
-      "name": "Sylveon ex - 153/128",
+      "id": 717610,
+      "name": "Gengar ex - 154/128",
       "set": "ME: 30th Celebration",
-      "number": "153/128",
+      "number": "154/128",
       "tier": "Special Illustration Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 28.77,
-        "date": "2026-12-21"
+        "price": 42.59,
+        "date": "2026-12-22"
       },
-      "change_pct": -4.5,
+      "change_pct": -4.9,
       "window_label": "1d",
-      "change_30d_pct": -5.6,
+      "change_30d_pct": -3.5,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 716232,
-      "name": "Jirachi ex - 155/128",
-      "set": "ME: 30th Celebration",
-      "number": "155/128",
-      "tier": "Special Illustration Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 23.32,
-        "date": "2026-12-21"
-      },
-      "change_pct": -4.4,
-      "window_label": "1d",
-      "change_30d_pct": -13.8,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 717607,
-      "name": "Mew - R/RGB",
-      "set": "ME: 30th Celebration",
-      "number": "R/RGB",
-      "tier": "RGB Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 3799.84,
-        "date": "2026-12-21"
-      },
-      "change_pct": -4.1,
-      "window_label": "1d",
-      "change_30d_pct": -8.2,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 728062,
-      "name": "Mega Rayquaza ex - 141/103",
-      "set": "ME06: Delta Reign",
-      "number": "141/103",
-      "tier": "Mega Hyper Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 175.28,
-        "date": "2026-12-21"
-      },
-      "change_pct": -4.1,
-      "window_label": "1d",
-      "change_30d_pct": -17.5,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 90119,
-      "name": "Tyranitar",
-      "set": "Mysterious Treasures",
-      "number": "17/123",
-      "tier": "Holo Rare",
-      "variant": "Holofoil",
-      "last": {
-        "price": 81.97,
-        "date": "2026-12-21"
-      },
-      "change_pct": 4.0,
-      "window_label": "1d",
-      "change_30d_pct": 7.5,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
-    },
-    {
-      "id": 226672,
-      "name": "Charizard - 19/113 (Cosmos Holo)",
-      "set": "Miscellaneous Cards & Products",
-      "number": "019/113",
-      "tier": "Promo",
-      "variant": "Holofoil",
-      "last": {
-        "price": 161.74,
-        "date": "2026-12-21"
-      },
-      "change_pct": 3.5,
-      "window_label": "1d",
-      "change_30d_pct": 10.8,
-      "clean_change_pct": null,
-      "label": "UNCONFIRMED",
-      "label_note": "no sales checked in this window",
-      "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
     },
     {
       "id": 704876,
@@ -591,17 +911,117 @@
       "tier": "Special Illustration Rare",
       "variant": "Holofoil",
       "last": {
-        "price": 21.26,
-        "date": "2026-12-21"
+        "price": 22.29,
+        "date": "2026-12-22"
       },
-      "change_pct": -3.3,
+      "change_pct": 4.8,
       "window_label": "1d",
-      "change_30d_pct": -6.4,
+      "change_30d_pct": -6.0,
       "clean_change_pct": null,
       "label": "UNCONFIRMED",
       "label_note": "no sales checked in this window",
       "source": "TCGplayer market prices via tcgcsv.com",
-      "observed": "2026-12-21"
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 477061,
+      "name": "Glaceon VSTAR",
+      "set": "SWSH: Crown Zenith: Galarian Gallery",
+      "number": "GG40/GG70",
+      "tier": "Ultra Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 72.91,
+        "date": "2026-12-22"
+      },
+      "change_pct": 4.6,
+      "window_label": "1d",
+      "change_30d_pct": 16.7,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 728062,
+      "name": "Mega Rayquaza ex - 141/103",
+      "set": "ME06: Delta Reign",
+      "number": "141/103",
+      "tier": "Mega Hyper Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 168.19,
+        "date": "2026-12-22"
+      },
+      "change_pct": -4.0,
+      "window_label": "1d",
+      "change_30d_pct": -20.5,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 84615,
+      "name": "Dark Hypno",
+      "set": "EX Team Rocket Returns",
+      "number": "6/109",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 104.47,
+        "date": "2026-12-22"
+      },
+      "change_pct": 3.9,
+      "window_label": "1d",
+      "change_30d_pct": 42.1,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 716232,
+      "name": "Jirachi ex - 155/128",
+      "set": "ME: 30th Celebration",
+      "number": "155/128",
+      "tier": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 22.48,
+        "date": "2026-12-22"
+      },
+      "change_pct": -3.6,
+      "window_label": "1d",
+      "change_30d_pct": -16.3,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
+    },
+    {
+      "id": 83455,
+      "name": "Absol (Team Plasma)",
+      "set": "Plasma Freeze",
+      "number": "67/116",
+      "tier": "Holo Rare",
+      "variant": "Holofoil",
+      "last": {
+        "price": 23.47,
+        "date": "2026-12-22"
+      },
+      "change_pct": 3.5,
+      "window_label": "1d",
+      "change_30d_pct": 7.1,
+      "clean_change_pct": null,
+      "label": "UNCONFIRMED",
+      "label_note": "no sales checked in this window",
+      "source": "TCGplayer market prices via tcgcsv.com",
+      "observed": "2026-12-22"
     }
   ]
 }

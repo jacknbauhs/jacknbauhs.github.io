@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "daily": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "movers": [
       {
         "name": "Regigigas LV.X - DP30",
@@ -9,81 +9,81 @@
         "change_pct": 37.1,
         "label": "UNCONFIRMED",
         "price": 90.08,
-        "observed": "2026-12-21"
+        "observed": "2026-12-22"
       },
       {
-        "name": "Infernape LV.X - DP10",
-        "set": "Diamond and Pearl Promos",
-        "change_pct": -27.5,
+        "name": "Dark Hypno",
+        "set": "EX Team Rocket Returns",
+        "change_pct": 35.1,
         "label": "UNCONFIRMED",
-        "price": 226.67,
-        "observed": "2026-12-21"
+        "price": 104.47,
+        "observed": "2026-12-22"
+      },
+      {
+        "name": "Poliwrath (24)",
+        "set": "Expedition",
+        "change_pct": 33.9,
+        "label": "UNCONFIRMED",
+        "price": 120.99,
+        "observed": "2026-12-22"
+      },
+      {
+        "name": "Chandelure (Secret)",
+        "set": "Next Destinies",
+        "change_pct": 27.7,
+        "label": "UNCONFIRMED",
+        "price": 203.46,
+        "observed": "2026-12-22"
       },
       {
         "name": "Kyogre (What's Your Favorite Stamp)",
         "set": "Miscellaneous Cards & Products",
-        "change_pct": -20.8,
+        "change_pct": -21.4,
         "label": "UNCONFIRMED",
-        "price": 32.71,
-        "observed": "2026-12-21"
-      },
-      {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -19.5,
-        "label": "UNCONFIRMED",
-        "price": 22.54,
-        "observed": "2026-12-21"
-      },
-      {
-        "name": "Banette GX (Full Art)",
-        "set": "SM - Celestial Storm",
-        "change_pct": 18.2,
-        "label": "UNCONFIRMED",
-        "price": 28.87,
-        "observed": "2026-12-21"
+        "price": 31.95,
+        "observed": "2026-12-22"
       }
     ],
     "one_day_movers": [
       {
         "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 19.9,
+        "change_pct": 11.3,
         "label": "UNCONFIRMED",
-        "price": 47.05,
-        "observed": "2026-12-21"
+        "price": 52.36,
+        "observed": "2026-12-22"
       },
       {
-        "name": "Fighting Energy (2023)",
-        "set": "Professor Program Promos",
-        "change_pct": 15.4,
+        "name": "Bellossom",
+        "set": "Aquapolis",
+        "change_pct": 7.2,
         "label": "UNCONFIRMED",
-        "price": 23.17,
-        "observed": "2026-12-21"
+        "price": 30.65,
+        "observed": "2026-12-22"
       },
       {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 5.7,
+        "name": "Chandelure (Secret)",
+        "set": "Next Destinies",
+        "change_pct": 6.2,
         "label": "UNCONFIRMED",
-        "price": 22.54,
-        "observed": "2026-12-21"
+        "price": 203.46,
+        "observed": "2026-12-22"
       },
       {
-        "name": "Sylveon ex - 153/128",
+        "name": "Gengar ex - 154/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -4.5,
+        "change_pct": -4.9,
         "label": "UNCONFIRMED",
-        "price": 28.77,
-        "observed": "2026-12-21"
+        "price": 42.59,
+        "observed": "2026-12-22"
       },
       {
-        "name": "Jirachi ex - 155/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -4.4,
+        "name": "Gwynn - 119/084",
+        "set": "ME05: Pitch Black",
+        "change_pct": 4.8,
         "label": "UNCONFIRMED",
-        "price": 23.32,
-        "observed": "2026-12-21"
+        "price": 22.29,
+        "observed": "2026-12-22"
       }
     ],
     "calls_due": [],

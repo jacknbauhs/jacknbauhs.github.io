@@ -1,31 +1,31 @@
 {
  "kind": "market",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-21",
- "pulled": "2026-12-22",
+ "as_of": "2026-12-22",
+ "pulled": "2026-12-23",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 14 to Dec 21.",
- "dek": "TCGplayer's market price for Regigigas LV.X - DP30 rose 37.1% to $90.08 and Infernape LV.X - DP10 fell 27.5% to $226.67 between Dec 14 and Dec 21. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 15 to Dec 22.",
+ "dek": "TCGplayer's market price for Regigigas LV.X - DP30 rose 37.1% to $90.08 and Kyogre (What's Your Favorite Stamp) fell 21.4% to $31.95 between Dec 15 and Dec 22. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Thursday, Dec 24.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 14 to Dec 21, 2026, published Dec 22)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 15 to Dec 22, 2026, published Dec 23)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 14 to Dec 21",
+  "title": "The biggest moves on the board's 7-day list, prices Dec 15 to Dec 22",
   "value": "+37.1%",
   "note": "in 7 days · Regigigas LV.X - DP30"
  },
  "stats": [
   {
-   "value": "2 up · 3 down",
-   "label": "of the 5 moves on this File, the biggest of the 20 on the board's 7-day list"
+   "value": "4 up · 1 down",
+   "label": "of the 5 moves on this File, the biggest of the 41 on the board's 7-day list"
   },
   {
-   "value": "Dec 21",
+   "value": "Dec 22",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
@@ -39,7 +39,7 @@
    "prev": {
     "price": 65.71,
     "approx": false,
-    "date": "2026-12-14"
+    "date": "2026-12-15"
    },
    "last": {
     "price": 90.08,
@@ -51,24 +51,64 @@
    "link": "https://www.tcgplayer.com/product/88670"
   },
   {
-   "id": 86282,
-   "name": "Infernape LV.X - DP10",
-   "set": "Diamond and Pearl Promos",
+   "id": 84615,
+   "name": "Dark Hypno",
+   "set": "EX Team Rocket Returns",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 253.33,
+    "price": 74.41,
     "approx": false,
-    "date": "2026-12-14"
+    "date": "2026-12-15"
    },
    "last": {
-    "price": 226.67,
-    "date": "2026-12-21"
+    "price": 104.47,
+    "date": "2026-12-22"
    },
-   "change_pct": -27.5,
+   "change_pct": 35.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/86282"
+   "link": "https://www.tcgplayer.com/product/84615"
+  },
+  {
+   "id": 88271,
+   "name": "Poliwrath (24)",
+   "set": "Expedition",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 90.37,
+    "approx": false,
+    "date": "2026-12-15"
+   },
+   "last": {
+    "price": 120.99,
+    "date": "2026-12-21"
+   },
+   "change_pct": 33.9,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/88271"
+  },
+  {
+   "id": 84166,
+   "name": "Chandelure (Secret)",
+   "set": "Next Destinies",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 149.99,
+    "approx": false,
+    "date": "2026-12-15"
+   },
+   "last": {
+    "price": 203.46,
+    "date": "2026-12-22"
+   },
+   "change_pct": 27.7,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/84166"
   },
   {
    "id": 728528,
@@ -79,59 +119,19 @@
    "prev": {
     "price": 41.63,
     "approx": false,
-    "date": "2026-12-14"
+    "date": "2026-12-15"
    },
    "last": {
-    "price": 32.71,
-    "date": "2026-12-21"
+    "price": 31.95,
+    "date": "2026-12-22"
    },
-   "change_pct": -20.8,
+   "change_pct": -21.4,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/728528"
-  },
-  {
-   "id": 713258,
-   "name": "Espeon ex - 108 (30th Celebration)",
-   "set": "ME: Mega Evolution Promo",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 26.9,
-    "approx": false,
-    "date": "2026-12-14"
-   },
-   "last": {
-    "price": 22.54,
-    "date": "2026-12-21"
-   },
-   "change_pct": -19.5,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/713258"
-  },
-  {
-   "id": 170888,
-   "name": "Banette GX (Full Art)",
-   "set": "SM - Celestial Storm",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 24.42,
-    "approx": false,
-    "date": "2026-12-14"
-   },
-   "last": {
-    "price": 28.87,
-    "date": "2026-12-19"
-   },
-   "change_pct": 18.2,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/170888"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 14 against the same over the 3 days ending Dec 21; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 10 rises and 10 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 22, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 15 against the same over the 3 days ending Dec 22; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 23, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -149,32 +149,32 @@
     "why": "+37.1% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Infernape LV.X - DP10",
-    "date": "2026-12-21",
-    "price": 226.67,
+    "card": "Dark Hypno",
+    "date": "2026-12-22",
+    "price": 104.47,
     "label": "UNCONFIRMED",
-    "why": "−27.5% in 7 days; no sales checked in this window"
+    "why": "+35.1% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Poliwrath (24)",
+    "date": "2026-12-21",
+    "price": 120.99,
+    "label": "UNCONFIRMED",
+    "why": "+33.9% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Chandelure (Secret)",
+    "date": "2026-12-22",
+    "price": 203.46,
+    "label": "UNCONFIRMED",
+    "why": "+27.7% in 7 days; no sales checked in this window"
    },
    {
     "card": "Kyogre (What's Your Favorite Stamp)",
-    "date": "2026-12-21",
-    "price": 32.71,
+    "date": "2026-12-22",
+    "price": 31.95,
     "label": "UNCONFIRMED",
-    "why": "−20.8% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Espeon ex - 108 (30th Celebration)",
-    "date": "2026-12-21",
-    "price": 22.54,
-    "label": "UNCONFIRMED",
-    "why": "−19.5% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Banette GX (Full Art)",
-    "date": "2026-12-19",
-    "price": 28.87,
-    "label": "UNCONFIRMED",
-    "why": "+18.2% in 7 days; no sales checked in this window"
+    "why": "−21.4% in 7 days; no sales checked in this window"
    }
   ]
  },

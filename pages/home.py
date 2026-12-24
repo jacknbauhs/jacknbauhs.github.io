@@ -172,6 +172,8 @@ def build_rows(idx: dict, series: dict) -> tuple[date, list]:
             "i": c.get("image") or "", "tcg": c.get("tcgplayer") or "",
             "k": [None if v is None else float(f"{v:.4g}") for v in spark],
         })
+        if c.get("nick"):       # collector nicknames ("Moonbreon"): searched, never shown
+            rows[-1]["nk"] = " ".join(c["nick"])
     rows.sort(key=lambda r: -(r["p"] or 0))
     return as_of, rows
 

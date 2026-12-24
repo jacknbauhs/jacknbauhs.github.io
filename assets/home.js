@@ -58,7 +58,7 @@
         case "gt100": if (r.p == null || r.p < 100) return false; break;
       }
       if (terms.length) {
-        var hay = (r.t + " " + r.set + " " + r.n + " " + r.pr).toLowerCase();
+        var hay = (r.t + " " + r.set + " " + r.n + " " + r.pr + " " + (r.nk || "")).toLowerCase();
         for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false;
       }
       return true;

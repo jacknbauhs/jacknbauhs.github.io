@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "daily": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "movers": [
       {
         "name": "Dark Hypno",
@@ -9,7 +9,7 @@
         "change_pct": 40.4,
         "label": "UNCONFIRMED",
         "price": 104.47,
-        "observed": "2026-12-23"
+        "observed": "2026-12-24"
       },
       {
         "name": "Chandelure (Secret)",
@@ -17,57 +17,73 @@
         "change_pct": 35.6,
         "label": "UNCONFIRMED",
         "price": 203.46,
-        "observed": "2026-12-23"
+        "observed": "2026-12-24"
+      },
+      {
+        "name": "Sableye",
+        "set": "EX Deoxys",
+        "change_pct": -34.2,
+        "label": "UNCONFIRMED",
+        "price": 32.52,
+        "observed": "2026-12-24"
       },
       {
         "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 34.4,
+        "change_pct": 31.1,
         "label": "UNCONFIRMED",
-        "price": 111.94,
-        "observed": "2026-12-23"
+        "price": 103.78,
+        "observed": "2026-12-24"
       },
       {
-        "name": "Poliwrath (24)",
-        "set": "Expedition",
-        "change_pct": 33.9,
+        "name": "Sudowoodo",
+        "set": "Aquapolis",
+        "change_pct": 21.2,
         "label": "UNCONFIRMED",
-        "price": 120.99,
-        "observed": "2026-12-23"
-      },
-      {
-        "name": "Bulbasaur (Pokemon Day 2026)",
-        "set": "Miscellaneous Cards & Products",
-        "change_pct": 24.5,
-        "label": "UNCONFIRMED",
-        "price": 68.7,
-        "observed": "2026-12-23"
+        "price": 75.89,
+        "observed": "2026-12-24"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Gengar ex - 154/128",
+        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": -7.3,
+        "label": "UNCONFIRMED",
+        "price": 103.78,
+        "observed": "2026-12-24"
+      },
+      {
+        "name": "Rapidash - SWSH270 (Prerelease) [STAFF]",
+        "set": "SWSH: Sword & Shield Promo Cards",
+        "change_pct": 6.2,
+        "label": "UNCONFIRMED",
+        "price": 67.87,
+        "observed": "2026-12-24"
+      },
+      {
+        "name": "Pikachu ex - 149/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -6.4,
+        "change_pct": -5.9,
         "label": "UNCONFIRMED",
-        "price": 39.88,
-        "observed": "2026-12-23"
+        "price": 27.65,
+        "observed": "2026-12-24"
       },
       {
-        "name": "Ninetales",
-        "set": "Base Set",
-        "change_pct": -4.4,
+        "name": "Donphan (Prime)",
+        "set": "HeartGold SoulSilver",
+        "change_pct": 5.4,
         "label": "UNCONFIRMED",
-        "price": 28.85,
-        "observed": "2026-12-23"
+        "price": 48.34,
+        "observed": "2026-12-24"
       },
       {
-        "name": "Poliwrath",
-        "set": "EX Unseen Forces",
-        "change_pct": 3.3,
+        "name": "Gwynn - 119/084",
+        "set": "ME05: Pitch Black",
+        "change_pct": 5.2,
         "label": "UNCONFIRMED",
-        "price": 43.02,
-        "observed": "2026-12-23"
+        "price": 23.51,
+        "observed": "2026-12-24"
       }
     ],
     "calls_due": [],

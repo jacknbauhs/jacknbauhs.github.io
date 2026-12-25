@@ -1,31 +1,31 @@
 {
  "kind": "market",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-23",
- "pulled": "2026-12-24",
+ "as_of": "2026-12-24",
+ "pulled": "2026-12-25",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 16 to Dec 23.",
- "dek": "TCGplayer's market price for Dark Hypno rose 40.4% to $104.47 between Dec 16 and Dec 23. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 17 to Dec 24.",
+ "dek": "TCGplayer's market price for Dark Hypno rose 40.4% to $104.47 and Sableye fell 34.2% to $32.52 between Dec 17 and Dec 24. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Saturday, Dec 26.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 16 to Dec 23, 2026, published Dec 24)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 17 to Dec 24, 2026, published Dec 25)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 16 to Dec 23",
+  "title": "The biggest moves on the board's 7-day list, prices Dec 17 to Dec 24",
   "value": "+40.4%",
   "note": "in 7 days · Dark Hypno"
  },
  "stats": [
   {
-   "value": "5 up · 0 down",
-   "label": "of the 5 moves on this File, the biggest of the 43 on the board's 7-day list"
+   "value": "4 up · 1 down",
+   "label": "of the 5 moves on this File, the biggest of the 46 on the board's 7-day list"
   },
   {
-   "value": "Dec 23",
+   "value": "Dec 24",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
@@ -39,7 +39,7 @@
    "prev": {
     "price": 74.41,
     "approx": false,
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "last": {
     "price": 104.47,
@@ -59,7 +59,7 @@
    "prev": {
     "price": 149.99,
     "approx": false,
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "last": {
     "price": 203.46,
@@ -71,67 +71,67 @@
    "link": "https://www.tcgplayer.com/product/84166"
   },
   {
+   "id": 88848,
+   "name": "Sableye",
+   "set": "EX Deoxys",
+   "tier": "Raw · TCGplayer market price",
+   "window_label": "7d",
+   "prev": {
+    "price": 49.4,
+    "approx": false,
+    "date": "2026-12-17"
+   },
+   "last": {
+    "price": 32.52,
+    "date": "2026-12-23"
+   },
+   "change_pct": -34.2,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/88848"
+  },
+  {
    "id": 713261,
    "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
    "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 83.27,
+    "price": 85.4,
     "approx": false,
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "last": {
-    "price": 111.94,
-    "date": "2026-12-23"
+    "price": 103.78,
+    "date": "2026-12-24"
    },
-   "change_pct": 34.4,
+   "change_pct": 31.1,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/713261"
   },
   {
-   "id": 88271,
-   "name": "Poliwrath (24)",
-   "set": "Expedition",
-   "tier": "Raw · TCGplayer market price · Holofoil",
+   "id": 89591,
+   "name": "Sudowoodo",
+   "set": "Aquapolis",
+   "tier": "Raw · TCGplayer market price",
    "window_label": "7d",
    "prev": {
-    "price": 90.37,
+    "price": 62.62,
     "approx": false,
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "last": {
-    "price": 120.99,
-    "date": "2026-12-21"
+    "price": 75.89,
+    "date": "2026-12-22"
    },
-   "change_pct": 33.9,
+   "change_pct": 21.2,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/88271"
-  },
-  {
-   "id": 678169,
-   "name": "Bulbasaur (Pokemon Day 2026)",
-   "set": "Miscellaneous Cards & Products",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 55.55,
-    "approx": false,
-    "date": "2026-12-16"
-   },
-   "last": {
-    "price": 68.7,
-    "date": "2026-12-23"
-   },
-   "change_pct": 24.5,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/678169"
+   "link": "https://www.tcgplayer.com/product/89591"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 16 against the same over the 3 days ending Dec 23; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 24, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 17 against the same over the 3 days ending Dec 24; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 25, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -156,25 +156,25 @@
     "why": "+35.6% in 7 days; no sales checked in this window"
    },
    {
+    "card": "Sableye",
+    "date": "2026-12-23",
+    "price": 32.52,
+    "label": "UNCONFIRMED",
+    "why": "−34.2% in 7 days; no sales checked in this window"
+   },
+   {
     "card": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-    "date": "2026-12-23",
-    "price": 111.94,
+    "date": "2026-12-24",
+    "price": 103.78,
     "label": "UNCONFIRMED",
-    "why": "+34.4% in 7 days; no sales checked in this window"
+    "why": "+31.1% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Poliwrath (24)",
-    "date": "2026-12-21",
-    "price": 120.99,
+    "card": "Sudowoodo",
+    "date": "2026-12-22",
+    "price": 75.89,
     "label": "UNCONFIRMED",
-    "why": "+33.9% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Bulbasaur (Pokemon Day 2026)",
-    "date": "2026-12-23",
-    "price": 68.7,
-    "label": "UNCONFIRMED",
-    "why": "+24.5% in 7 days; no sales checked in this window"
+    "why": "+21.2% in 7 days; no sales checked in this window"
    }
   ]
  },

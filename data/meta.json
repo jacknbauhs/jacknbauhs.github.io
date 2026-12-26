@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T14:15:00+00:00",
+  "generated_at": "2026-12-26T14:15:00+00:00",
   "sources": [
     {
       "id": "tcgcsv",
       "name": "TCGplayer market prices via tcgcsv.com",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-25"
     },
     {
       "id": "sales",

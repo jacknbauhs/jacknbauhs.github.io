@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "daily": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "movers": [
-      {
-        "name": "Dark Hypno",
-        "set": "EX Team Rocket Returns",
-        "change_pct": 40.4,
-        "label": "UNCONFIRMED",
-        "price": 104.47,
-        "observed": "2026-12-24"
-      },
-      {
-        "name": "Chandelure (Secret)",
-        "set": "Next Destinies",
-        "change_pct": 35.6,
-        "label": "UNCONFIRMED",
-        "price": 203.46,
-        "observed": "2026-12-24"
-      },
       {
         "name": "Sableye",
         "set": "EX Deoxys",
-        "change_pct": -34.2,
+        "change_pct": -29.1,
         "label": "UNCONFIRMED",
         "price": 32.52,
-        "observed": "2026-12-24"
+        "observed": "2026-12-25"
+      },
+      {
+        "name": "Noctowl BREAK",
+        "set": "XY Promos",
+        "change_pct": 21.2,
+        "label": "UNCONFIRMED",
+        "price": 26.74,
+        "observed": "2026-12-25"
+      },
+      {
+        "name": "Ninetales",
+        "set": "Base Set",
+        "change_pct": -18.2,
+        "label": "UNCONFIRMED",
+        "price": 29.12,
+        "observed": "2026-12-25"
       },
       {
         "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 31.1,
+        "change_pct": 17.5,
         "label": "UNCONFIRMED",
-        "price": 103.78,
-        "observed": "2026-12-24"
+        "price": 102.94,
+        "observed": "2026-12-25"
       },
       {
-        "name": "Sudowoodo",
-        "set": "Aquapolis",
-        "change_pct": 21.2,
+        "name": "Gengar ex - 154/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -14.5,
         "label": "UNCONFIRMED",
-        "price": 75.89,
-        "observed": "2026-12-24"
+        "price": 40.12,
+        "observed": "2026-12-25"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": -7.3,
+        "name": "Blastoise",
+        "set": "Platinum",
+        "change_pct": 7.4,
         "label": "UNCONFIRMED",
-        "price": 103.78,
-        "observed": "2026-12-24"
+        "price": 136.99,
+        "observed": "2026-12-25"
+      },
+      {
+        "name": "M Diancie EX - XY44",
+        "set": "XY Promos",
+        "change_pct": -5.9,
+        "label": "UNCONFIRMED",
+        "price": 26.65,
+        "observed": "2026-12-25"
+      },
+      {
+        "name": "Kirlia - SWSH271 (Prerelease) [STAFF]",
+        "set": "SWSH: Sword & Shield Promo Cards",
+        "change_pct": 4.8,
+        "label": "UNCONFIRMED",
+        "price": 62.89,
+        "observed": "2026-12-25"
+      },
+      {
+        "name": "Brooklet Hill",
+        "set": "Hidden Fates: Shiny Vault",
+        "change_pct": 3.9,
+        "label": "UNCONFIRMED",
+        "price": 26.19,
+        "observed": "2026-12-25"
       },
       {
         "name": "Rapidash - SWSH270 (Prerelease) [STAFF]",
         "set": "SWSH: Sword & Shield Promo Cards",
-        "change_pct": 6.2,
+        "change_pct": 3.6,
         "label": "UNCONFIRMED",
-        "price": 67.87,
-        "observed": "2026-12-24"
-      },
-      {
-        "name": "Pikachu ex - 149/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -5.9,
-        "label": "UNCONFIRMED",
-        "price": 27.65,
-        "observed": "2026-12-24"
-      },
-      {
-        "name": "Donphan (Prime)",
-        "set": "HeartGold SoulSilver",
-        "change_pct": 5.4,
-        "label": "UNCONFIRMED",
-        "price": 48.34,
-        "observed": "2026-12-24"
-      },
-      {
-        "name": "Gwynn - 119/084",
-        "set": "ME05: Pitch Black",
-        "change_pct": 5.2,
-        "label": "UNCONFIRMED",
-        "price": 23.51,
-        "observed": "2026-12-24"
+        "price": 70.28,
+        "observed": "2026-12-25"
       }
     ],
     "calls_due": [],

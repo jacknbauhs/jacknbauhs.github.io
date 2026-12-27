@@ -1,137 +1,137 @@
 {
  "kind": "market",
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-25",
- "pulled": "2026-12-26",
+ "as_of": "2026-12-26",
+ "pulled": "2026-12-27",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 18 to Dec 25.",
- "dek": "TCGplayer's market price for Sableye fell 29.1% to $32.52 and Noctowl BREAK rose 21.2% to $26.74 between Dec 18 and Dec 25. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 19 to Dec 26.",
+ "dek": "TCGplayer's market price for N's Zekrom - 031 (Pokemon Center Exclusive) rose 38.6% to $57.47 between Dec 19 and Dec 26. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Tuesday, Dec 29.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 18 to Dec 25, 2026, published Dec 26)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 19 to Dec 26, 2026, published Dec 27)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 18 to Dec 25",
-  "value": "−29.1%",
-  "note": "in 7 days · Sableye"
+  "title": "The biggest moves on the board's 7-day list, prices Dec 19 to Dec 26",
+  "value": "+38.6%",
+  "note": "in 7 days · N's Zekrom - 031 (Pokemon Center Exclusive)"
  },
  "stats": [
   {
-   "value": "2 up · 3 down",
-   "label": "of the 5 moves on this File, the biggest of the 37 on the board's 7-day list"
+   "value": "5 up · 0 down",
+   "label": "of the 5 moves on this File, the biggest of the 27 on the board's 7-day list"
   },
   {
-   "value": "Dec 25",
+   "value": "Dec 26",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
   {
-   "id": 88848,
-   "name": "Sableye",
-   "set": "EX Deoxys",
-   "tier": "Raw · TCGplayer market price",
+   "id": 680481,
+   "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
+   "set": "ME: Mega Evolution Promo",
+   "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 45.84,
+    "price": 40.92,
     "approx": false,
-    "date": "2026-12-18"
+    "date": "2026-12-19"
    },
    "last": {
-    "price": 32.52,
-    "date": "2026-12-23"
+    "price": 57.47,
+    "date": "2026-12-26"
    },
-   "change_pct": -29.1,
+   "change_pct": 38.6,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/88848"
+   "link": "https://www.tcgplayer.com/product/680481"
   },
   {
-   "id": 114013,
-   "name": "Noctowl BREAK",
-   "set": "XY Promos",
+   "id": 199609,
+   "name": "Amoonguss - SM202 (Prerelease) [Staff]",
+   "set": "SM Promos",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 51.7,
+    "approx": false,
+    "date": "2026-12-19"
+   },
+   "last": {
+    "price": 70.45,
+    "date": "2026-12-25"
+   },
+   "change_pct": 36.3,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/199609"
+  },
+  {
+   "id": 83894,
+   "name": "Blastoise",
+   "set": "Platinum",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 120.71,
+    "approx": false,
+    "date": "2026-12-19"
+   },
+   "last": {
+    "price": 136.99,
+    "date": "2026-12-25"
+   },
+   "change_pct": 13.5,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/83894"
+  },
+  {
+   "id": 451886,
+   "name": "Kirlia - SWSH271 (Prerelease) [STAFF]",
+   "set": "SWSH: Sword & Shield Promo Cards",
+   "tier": "Raw · TCGplayer market price · Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 55.65,
+    "approx": false,
+    "date": "2026-12-19"
+   },
+   "last": {
+    "price": 62.89,
+    "date": "2026-12-25"
+   },
+   "change_pct": 13.0,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/451886"
+  },
+  {
+   "id": 713258,
+   "name": "Espeon ex - 108 (30th Celebration)",
+   "set": "ME: Mega Evolution Promo",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
     "price": 22.07,
     "approx": false,
-    "date": "2026-12-18"
+    "date": "2026-12-19"
    },
    "last": {
-    "price": 26.74,
-    "date": "2026-12-23"
+    "price": 26.81,
+    "date": "2026-12-26"
    },
-   "change_pct": 21.2,
+   "change_pct": 12.6,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/114013"
-  },
-  {
-   "id": 42352,
-   "name": "Ninetales",
-   "set": "Base Set",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 35.5,
-    "approx": false,
-    "date": "2026-12-18"
-   },
-   "last": {
-    "price": 29.12,
-    "date": "2026-12-25"
-   },
-   "change_pct": -18.2,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/42352"
-  },
-  {
-   "id": 713261,
-   "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
-   "set": "ME: Mega Evolution Promo",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 88.32,
-    "approx": false,
-    "date": "2026-12-18"
-   },
-   "last": {
-    "price": 102.94,
-    "date": "2026-12-25"
-   },
-   "change_pct": 17.5,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/713261"
-  },
-  {
-   "id": 717610,
-   "name": "Gengar ex - 154/128",
-   "set": "ME: 30th Celebration",
-   "tier": "Raw · TCGplayer market price · Holofoil",
-   "window_label": "7d",
-   "prev": {
-    "price": 46.91,
-    "approx": false,
-    "date": "2026-12-18"
-   },
-   "last": {
-    "price": 40.12,
-    "date": "2026-12-25"
-   },
-   "change_pct": -14.5,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/717610"
+   "link": "https://www.tcgplayer.com/product/713258"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 18 against the same over the 3 days ending Dec 25; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 26, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 19 against the same over the 3 days ending Dec 26; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 27, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,39 +142,39 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
-    "card": "Sableye",
-    "date": "2026-12-23",
-    "price": 32.52,
+    "card": "N's Zekrom - 031 (Pokemon Center Exclusive)",
+    "date": "2026-12-26",
+    "price": 57.47,
     "label": "UNCONFIRMED",
-    "why": "−29.1% in 7 days; no sales checked in this window"
+    "why": "+38.6% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Noctowl BREAK",
-    "date": "2026-12-23",
-    "price": 26.74,
-    "label": "UNCONFIRMED",
-    "why": "+21.2% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Ninetales",
+    "card": "Amoonguss - SM202 (Prerelease) [Staff]",
     "date": "2026-12-25",
-    "price": 29.12,
+    "price": 70.45,
     "label": "UNCONFIRMED",
-    "why": "−18.2% in 7 days; no sales checked in this window"
+    "why": "+36.3% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
+    "card": "Blastoise",
     "date": "2026-12-25",
-    "price": 102.94,
+    "price": 136.99,
     "label": "UNCONFIRMED",
-    "why": "+17.5% in 7 days; no sales checked in this window"
+    "why": "+13.5% in 7 days; no sales checked in this window"
    },
    {
-    "card": "Gengar ex - 154/128",
+    "card": "Kirlia - SWSH271 (Prerelease) [STAFF]",
     "date": "2026-12-25",
-    "price": 40.12,
+    "price": 62.89,
     "label": "UNCONFIRMED",
-    "why": "−14.5% in 7 days; no sales checked in this window"
+    "why": "+13.0% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Espeon ex - 108 (30th Celebration)",
+    "date": "2026-12-26",
+    "price": 26.81,
+    "label": "UNCONFIRMED",
+    "why": "+12.6% in 7 days; no sales checked in this window"
    }
   ]
  },

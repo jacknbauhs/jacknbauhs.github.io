@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "daily": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "movers": [
       {
-        "name": "Sableye",
-        "set": "EX Deoxys",
-        "change_pct": -29.1,
-        "label": "UNCONFIRMED",
-        "price": 32.52,
-        "observed": "2026-12-25"
-      },
-      {
-        "name": "Noctowl BREAK",
-        "set": "XY Promos",
-        "change_pct": 21.2,
-        "label": "UNCONFIRMED",
-        "price": 26.74,
-        "observed": "2026-12-25"
-      },
-      {
-        "name": "Ninetales",
-        "set": "Base Set",
-        "change_pct": -18.2,
-        "label": "UNCONFIRMED",
-        "price": 29.12,
-        "observed": "2026-12-25"
-      },
-      {
-        "name": "Nidorina - 101 (30th Celebration) (Pokemon Center Exclusive)",
+        "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 17.5,
+        "change_pct": 38.6,
         "label": "UNCONFIRMED",
-        "price": 102.94,
-        "observed": "2026-12-25"
+        "price": 57.47,
+        "observed": "2026-12-26"
       },
       {
-        "name": "Gengar ex - 154/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": -14.5,
+        "name": "Amoonguss - SM202 (Prerelease) [Staff]",
+        "set": "SM Promos",
+        "change_pct": 36.3,
         "label": "UNCONFIRMED",
-        "price": 40.12,
-        "observed": "2026-12-25"
-      }
-    ],
-    "one_day_movers": [
+        "price": 70.45,
+        "observed": "2026-12-26"
+      },
       {
         "name": "Blastoise",
         "set": "Platinum",
-        "change_pct": 7.4,
+        "change_pct": 13.5,
         "label": "UNCONFIRMED",
         "price": 136.99,
-        "observed": "2026-12-25"
-      },
-      {
-        "name": "M Diancie EX - XY44",
-        "set": "XY Promos",
-        "change_pct": -5.9,
-        "label": "UNCONFIRMED",
-        "price": 26.65,
-        "observed": "2026-12-25"
+        "observed": "2026-12-26"
       },
       {
         "name": "Kirlia - SWSH271 (Prerelease) [STAFF]",
         "set": "SWSH: Sword & Shield Promo Cards",
-        "change_pct": 4.8,
+        "change_pct": 13.0,
         "label": "UNCONFIRMED",
         "price": 62.89,
-        "observed": "2026-12-25"
+        "observed": "2026-12-26"
       },
       {
-        "name": "Brooklet Hill",
-        "set": "Hidden Fates: Shiny Vault",
-        "change_pct": 3.9,
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 12.6,
         "label": "UNCONFIRMED",
-        "price": 26.19,
-        "observed": "2026-12-25"
+        "price": 26.81,
+        "observed": "2026-12-26"
+      }
+    ],
+    "one_day_movers": [
+      {
+        "name": "Pikachu ex - 149/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 9.2,
+        "label": "UNCONFIRMED",
+        "price": 30.55,
+        "observed": "2026-12-26"
       },
       {
-        "name": "Rapidash - SWSH270 (Prerelease) [STAFF]",
-        "set": "SWSH: Sword & Shield Promo Cards",
-        "change_pct": 3.6,
+        "name": "Radiant Charizard - 020/159",
+        "set": "Prize Pack Series Cards",
+        "change_pct": -8.7,
         "label": "UNCONFIRMED",
-        "price": 70.28,
-        "observed": "2026-12-25"
+        "price": 285.63,
+        "observed": "2026-12-26"
+      },
+      {
+        "name": "Espeon ex - 108 (30th Celebration)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 7.9,
+        "label": "UNCONFIRMED",
+        "price": 26.81,
+        "observed": "2026-12-26"
+      },
+      {
+        "name": "Gengar ex - 154/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 5.7,
+        "label": "UNCONFIRMED",
+        "price": 42.39,
+        "observed": "2026-12-26"
+      },
+      {
+        "name": "Wartortle - 171/165",
+        "set": "SV: Scarlet & Violet 151",
+        "change_pct": 4.8,
+        "label": "UNCONFIRMED",
+        "price": 50.04,
+        "observed": "2026-12-26"
       }
     ],
     "calls_due": [],

@@ -1,15 +1,23 @@
 {
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "daily": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "movers": [
+      {
+        "name": "Infernape LV.X - DP10",
+        "set": "Diamond and Pearl Promos",
+        "change_pct": 50.6,
+        "label": "UNCONFIRMED",
+        "price": 350.0,
+        "observed": "2026-12-27"
+      },
       {
         "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 38.6,
+        "change_pct": 46.4,
         "label": "UNCONFIRMED",
-        "price": 57.47,
-        "observed": "2026-12-26"
+        "price": 57.79,
+        "observed": "2026-12-27"
       },
       {
         "name": "Amoonguss - SM202 (Prerelease) [Staff]",
@@ -17,73 +25,57 @@
         "change_pct": 36.3,
         "label": "UNCONFIRMED",
         "price": 70.45,
-        "observed": "2026-12-26"
-      },
-      {
-        "name": "Blastoise",
-        "set": "Platinum",
-        "change_pct": 13.5,
-        "label": "UNCONFIRMED",
-        "price": 136.99,
-        "observed": "2026-12-26"
-      },
-      {
-        "name": "Kirlia - SWSH271 (Prerelease) [STAFF]",
-        "set": "SWSH: Sword & Shield Promo Cards",
-        "change_pct": 13.0,
-        "label": "UNCONFIRMED",
-        "price": 62.89,
-        "observed": "2026-12-26"
+        "observed": "2026-12-27"
       },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 12.6,
+        "change_pct": 23.8,
         "label": "UNCONFIRMED",
-        "price": 26.81,
-        "observed": "2026-12-26"
+        "price": 27.2,
+        "observed": "2026-12-27"
+      },
+      {
+        "name": "Mew ex - 205/165",
+        "set": "SV: Scarlet & Violet 151",
+        "change_pct": 14.2,
+        "label": "UNCONFIRMED",
+        "price": 25.38,
+        "observed": "2026-12-27"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Pikachu ex - 149/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 9.2,
+        "name": "Ninetales",
+        "set": "Base Set",
+        "change_pct": 34.2,
         "label": "UNCONFIRMED",
-        "price": 30.55,
-        "observed": "2026-12-26"
+        "price": 39.11,
+        "observed": "2026-12-27"
       },
       {
-        "name": "Radiant Charizard - 020/159",
-        "set": "Prize Pack Series Cards",
-        "change_pct": -8.7,
+        "name": "Infernape LV.X - DP10",
+        "set": "Diamond and Pearl Promos",
+        "change_pct": 26.5,
         "label": "UNCONFIRMED",
-        "price": 285.63,
-        "observed": "2026-12-26"
-      },
-      {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 7.9,
-        "label": "UNCONFIRMED",
-        "price": 26.81,
-        "observed": "2026-12-26"
+        "price": 350.0,
+        "observed": "2026-12-27"
       },
       {
         "name": "Gengar ex - 154/128",
         "set": "ME: 30th Celebration",
-        "change_pct": 5.7,
+        "change_pct": 5.4,
         "label": "UNCONFIRMED",
-        "price": 42.39,
-        "observed": "2026-12-26"
+        "price": 44.7,
+        "observed": "2026-12-27"
       },
       {
-        "name": "Wartortle - 171/165",
-        "set": "SV: Scarlet & Violet 151",
-        "change_pct": 4.8,
+        "name": "Charizard",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": 3.6,
         "label": "UNCONFIRMED",
-        "price": 50.04,
-        "observed": "2026-12-26"
+        "price": 124.21,
+        "observed": "2026-12-27"
       }
     ],
     "calls_due": [],
@@ -93,7 +85,7 @@
     }
   },
   "weekly": {
-    "week_of": "2026-12-14",
+    "week_of": "2026-12-21",
     "flags_headline": {
       "value": null,
       "label": "no sales checked last week"

@@ -1,94 +1,102 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "daily": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "movers": [
-      {
-        "name": "Infernape LV.X - DP10",
-        "set": "Diamond and Pearl Promos",
-        "change_pct": 50.6,
-        "label": "UNCONFIRMED",
-        "price": 350.0,
-        "observed": "2026-12-27"
-      },
-      {
-        "name": "N's Zekrom - 031 (Pokemon Center Exclusive)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 46.4,
-        "label": "UNCONFIRMED",
-        "price": 57.79,
-        "observed": "2026-12-27"
-      },
-      {
-        "name": "Amoonguss - SM202 (Prerelease) [Staff]",
-        "set": "SM Promos",
-        "change_pct": 36.3,
-        "label": "UNCONFIRMED",
-        "price": 70.45,
-        "observed": "2026-12-27"
-      },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 23.8,
+        "change_pct": 25.6,
         "label": "UNCONFIRMED",
-        "price": 27.2,
-        "observed": "2026-12-27"
+        "price": 29.38,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Ursaring",
+        "set": "EX Unseen Forces",
+        "change_pct": -13.7,
+        "label": "UNCONFIRMED",
+        "price": 28.14,
+        "observed": "2026-12-28"
       },
       {
         "name": "Mew ex - 205/165",
         "set": "SV: Scarlet & Violet 151",
-        "change_pct": 14.2,
+        "change_pct": 13.6,
         "label": "UNCONFIRMED",
-        "price": 25.38,
-        "observed": "2026-12-27"
+        "price": 25.21,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Landorus - 131/086",
+        "set": "SV: Black Bolt",
+        "change_pct": -13.6,
+        "label": "UNCONFIRMED",
+        "price": 21.36,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Mewtwo",
+        "set": "Base Set",
+        "change_pct": 12.3,
+        "label": "UNCONFIRMED",
+        "price": 91.53,
+        "observed": "2026-12-28"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Ninetales",
-        "set": "Base Set",
-        "change_pct": 34.2,
+        "name": "Lapras - HGSS14",
+        "set": "HGSS Promos",
+        "change_pct": 11.4,
         "label": "UNCONFIRMED",
-        "price": 39.11,
-        "observed": "2026-12-27"
-      },
-      {
-        "name": "Infernape LV.X - DP10",
-        "set": "Diamond and Pearl Promos",
-        "change_pct": 26.5,
-        "label": "UNCONFIRMED",
-        "price": 350.0,
-        "observed": "2026-12-27"
-      },
-      {
-        "name": "Gengar ex - 154/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 5.4,
-        "label": "UNCONFIRMED",
-        "price": 44.7,
-        "observed": "2026-12-27"
+        "price": 44.39,
+        "observed": "2026-12-28"
       },
       {
         "name": "Charizard",
         "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 3.6,
+        "change_pct": 8.5,
         "label": "UNCONFIRMED",
-        "price": 124.21,
-        "observed": "2026-12-27"
+        "price": 134.71,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Mimikyu - SM29",
+        "set": "SM Promos",
+        "change_pct": 5.8,
+        "label": "UNCONFIRMED",
+        "price": 34.92,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Gengar 094/165 (Cosmos Holo)",
+        "set": "Miscellaneous Cards & Products",
+        "change_pct": 5.1,
+        "label": "UNCONFIRMED",
+        "price": 23.02,
+        "observed": "2026-12-28"
+      },
+      {
+        "name": "Mega Dragonite ex - 271/217",
+        "set": "ME: Ascended Heroes",
+        "change_pct": -5.1,
+        "label": "UNCONFIRMED",
+        "price": 20.74,
+        "observed": "2026-12-28"
       }
     ],
     "calls_due": [],
     "flags_headline": {
-      "value": null,
-      "label": "no sales checked last week"
+      "value": 0.0,
+      "label": "of sold dollar volume flagged, week of Dec 21"
     }
   },
   "weekly": {
     "week_of": "2026-12-21",
     "flags_headline": {
-      "value": null,
-      "label": "no sales checked last week"
+      "value": 0.0,
+      "label": "of sold dollar volume flagged, week of Dec 21"
     },
     "flagged_cards": 0,
     "rip_ev": []

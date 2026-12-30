@@ -34,7 +34,7 @@ SITE = "https://board.jacknbauhs.com"
 INDEX = ROOT / "data" / "market" / "index.json"
 OUT = ROOT / "pokemon"
 OG = f"{SITE}/assets/og.png"
-STATIC_PAGES = ("", "how.html", "calls.html", "pokemon/")
+STATIC_PAGES = ("", "graded.html", "how.html", "calls.html", "pokemon/")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,160}$")
 ASSET_V = "2026-12-22zr"
 
@@ -116,7 +116,7 @@ def display_name(c: dict) -> str:
     return str(c.get("title") or c.get("name") or "Card")
 
 
-APP_V = "2026-12-22zu"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
+APP_V = "2026-12-30a"   # the app pages' assets (assets/home.css, chart.js, card.js); pages/home.py has its own
 ON = ' class="on"'
 
 
@@ -129,7 +129,7 @@ def app_top() -> str:
             'fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
             '<input name="q" type="search" placeholder="Search cards" autocomplete="off" aria-label="Search cards"></form>'
             '<nav class="tabs" aria-label="Views"><a href="/">Market</a><a href="/#sets">Sets</a><a href="/#movers">Movers</a>'
-            '<a href="/research.html#rip-ev">Rip EV</a></nav></header>')
+            '<a href="/graded.html">Graded</a><a href="/research.html#rip-ev">Rip EV</a></nav></header>')
 
 
 def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
@@ -212,6 +212,7 @@ def card_page(c: dict, ch: dict, same_set: list | None = None) -> str:
 <script id="card-data" type="application/json">{data}</script>
 <script src="/assets/chart.js?v={APP_V}" defer></script>
 <script src="/assets/card.js?v={APP_V}" defer></script>
+<script src="/assets/gradedtab.js?v={APP_V}" defer></script>
 </body>
 </html>
 """

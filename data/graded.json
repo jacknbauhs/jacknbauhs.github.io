@@ -1,0 +1,313 @@
+{
+  "as_of": "2026-12-30",
+  "source": "CardVolume",
+  "window_days": 30,
+  "min_sales": 5,
+  "cards": 17,
+  "total": 490472536,
+  "items": [
+    {
+      "pokemon": "Pikachu",
+      "value": 130258726,
+      "cards": [
+        {
+          "id": 518861,
+          "name": "Pikachu with Grey Felt Hat",
+          "set": "Scarlet & Violet Black Star Promos",
+          "number": "085/225",
+          "value": 116827216,
+          "price": 2335.47,
+          "count": 50023,
+          "counted_on": "2026-09-26",
+          "sales": 19,
+          "thin": false,
+          "last_sale": "2026-11-27",
+          "change_pct": -5.6,
+          "url": "https://cardvolume.com/pokemon/black-star-promos/pikachu-with-grey-felt-hat-085/"
+        },
+        {
+          "id": 590027,
+          "name": "Pikachu ex",
+          "set": "Surging Sparks",
+          "number": "238/191",
+          "value": 7340200,
+          "price": 700.0,
+          "count": 10486,
+          "counted_on": "2026-09-26",
+          "sales": 18,
+          "thin": false,
+          "last_sale": "2026-11-22",
+          "change_pct": -9.7,
+          "url": "https://cardvolume.com/pokemon/surging-sparks/pikachu-ex-238-191/"
+        },
+        {
+          "id": 478103,
+          "name": "Pikachu",
+          "set": "Crown Zenith",
+          "number": "160/159",
+          "value": 6091310,
+          "price": 185.0,
+          "count": 32926,
+          "counted_on": "2026-09-27",
+          "sales": 5,
+          "thin": false,
+          "last_sale": "2026-12-28",
+          "change_pct": -2.6,
+          "url": "https://cardvolume.com/pokemon/crown-zenith/pikachu-160-159/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Charizard",
+      "value": 112549156,
+      "cards": [
+        {
+          "id": 662184,
+          "name": "Mega Charizard X ex",
+          "set": "Mega Evolution—Phantasmal Flames",
+          "number": "125/94",
+          "value": 37309775,
+          "price": 1175.0,
+          "count": 31753,
+          "counted_on": "2026-09-16",
+          "sales": 20,
+          "thin": false,
+          "last_sale": "2026-11-25",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/phantasmal-flames/mega-charizard-x-ex-125/"
+        },
+        {
+          "id": null,
+          "name": "Charizard ex",
+          "set": "Scarlet & Violet 151",
+          "number": "199/165",
+          "value": 31526000,
+          "price": 1100.0,
+          "count": 28660,
+          "counted_on": "2026-09-27",
+          "sales": 5,
+          "thin": false,
+          "last_sale": "2026-12-27",
+          "change_pct": -1.2,
+          "url": "https://cardvolume.com/pokemon/151/charizard-ex-199-165/"
+        },
+        {
+          "id": 263873,
+          "name": "Charizard V",
+          "set": "Brilliant Stars",
+          "number": "154/172",
+          "value": 11203140,
+          "price": 677.5,
+          "count": 16536,
+          "counted_on": "2026-09-27",
+          "sales": 14,
+          "thin": false,
+          "last_sale": "2026-11-26",
+          "change_pct": -1.0,
+          "url": "https://cardvolume.com/pokemon/brilliant-stars/charizard-v-154-172/"
+        },
+        {
+          "id": 285396,
+          "name": "Charizard VSTAR",
+          "set": "SWSH Black Star Promos",
+          "number": "SWSH262/307",
+          "value": 10572360,
+          "price": 1140.0,
+          "count": 9274,
+          "counted_on": "2026-09-20",
+          "sales": 5,
+          "thin": false,
+          "last_sale": "2026-11-23",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/swsh-black-star-promos/charizard-vstar-swsh262/"
+        },
+        {
+          "id": 535090,
+          "name": "Charizard ex",
+          "set": "Paldean Fates",
+          "number": "234/91",
+          "value": 10217600,
+          "price": 620.0,
+          "count": 16480,
+          "counted_on": "2026-09-26",
+          "sales": 17,
+          "thin": false,
+          "last_sale": "2026-11-26",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/paldean-fates/charizard-ex-234-091/"
+        },
+        {
+          "id": null,
+          "name": "Charizard ex",
+          "set": "Obsidian Flames",
+          "number": "223/197",
+          "value": 7437625,
+          "price": 575.0,
+          "count": 12935,
+          "counted_on": "2026-09-26",
+          "sales": 11,
+          "thin": false,
+          "last_sale": "2026-11-27",
+          "change_pct": -11.5,
+          "url": "https://cardvolume.com/pokemon/obsidian-flames/charizard-ex-223-197/"
+        },
+        {
+          "id": 223754,
+          "name": "Charizard V",
+          "set": "SWSH Black Star Promos",
+          "number": "SWSH050/307",
+          "value": 4282656,
+          "price": 84.0,
+          "count": 50984,
+          "counted_on": "2026-09-27",
+          "sales": 17,
+          "thin": false,
+          "last_sale": "2026-11-26",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/swsh-black-star-promos/charizard-v-swsh050/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Umbreon",
+      "value": 100214450,
+      "cards": [
+        {
+          "id": null,
+          "name": "Umbreon VMAX",
+          "set": "Evolving Skies",
+          "number": "215/203",
+          "value": 74913300,
+          "price": 3450.0,
+          "count": 21714,
+          "counted_on": "2026-09-26",
+          "sales": 21,
+          "thin": false,
+          "last_sale": "2026-11-26",
+          "change_pct": -2.8,
+          "url": "https://cardvolume.com/pokemon/evolving-skies/umbreon-vmax-215-203/"
+        },
+        {
+          "id": 610516,
+          "name": "Umbreon ex",
+          "set": "Prismatic Evolutions",
+          "number": "161/131",
+          "value": 25301150,
+          "price": 4025.0,
+          "count": 6286,
+          "counted_on": "2026-09-26",
+          "sales": 18,
+          "thin": false,
+          "last_sale": "2026-11-23",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/prismatic-evolutions/umbreon-ex-161-131/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Mew",
+      "value": 34921063,
+      "cards": [
+        {
+          "id": null,
+          "name": "Mew ex",
+          "set": "Paldean Fates",
+          "number": "232/91",
+          "value": 34921063,
+          "price": 2099.0,
+          "count": 16637,
+          "counted_on": "2026-09-16",
+          "sales": 21,
+          "thin": false,
+          "last_sale": "2026-11-25",
+          "change_pct": -22.9,
+          "url": "https://cardvolume.com/pokemon/paldean-fates/mew-ex-232-091/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Gengar",
+      "value": 30484988,
+      "cards": [
+        {
+          "id": 253266,
+          "name": "Gengar VMAX",
+          "set": "Fusion Strike",
+          "number": "271/264",
+          "value": 30484988,
+          "price": 2107.5,
+          "count": 14465,
+          "counted_on": "2026-09-27",
+          "sales": 4,
+          "thin": true,
+          "last_sale": "2026-11-02",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/fusion-strike/gengar-vmax-271-264/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Giratina",
+      "value": 27778950,
+      "cards": [
+        {
+          "id": 284137,
+          "name": "Giratina V",
+          "set": "Lost Origin",
+          "number": "186/196",
+          "value": 27778950,
+          "price": 2850.0,
+          "count": 9747,
+          "counted_on": "2026-09-27",
+          "sales": 15,
+          "thin": false,
+          "last_sale": "2026-11-23",
+          "change_pct": null,
+          "url": "https://cardvolume.com/pokemon/lost-origin/giratina-v-186-196/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Rayquaza",
+      "value": 27379595,
+      "cards": [
+        {
+          "id": null,
+          "name": "Rayquaza VMAX",
+          "set": "Evolving Skies",
+          "number": "218/203",
+          "value": 27379595,
+          "price": 1807.95,
+          "count": 15144,
+          "counted_on": "2026-09-27",
+          "sales": 5,
+          "thin": false,
+          "last_sale": "2026-12-28",
+          "change_pct": 1.5,
+          "url": "https://cardvolume.com/pokemon/evolving-skies/rayquaza-vmax-218-203/"
+        }
+      ]
+    },
+    {
+      "pokemon": "Lugia",
+      "value": 26885609,
+      "cards": [
+        {
+          "id": null,
+          "name": "Lugia V",
+          "set": "Silver Tempest",
+          "number": "186/195",
+          "value": 26885609,
+          "price": 1049.85,
+          "count": 25609,
+          "counted_on": "2026-09-16",
+          "sales": 18,
+          "thin": false,
+          "last_sale": "2026-11-24",
+          "change_pct": -13.0,
+          "url": "https://cardvolume.com/pokemon/silver-tempest/lugia-v-186-195/"
+        }
+      ]
+    }
+  ]
+}

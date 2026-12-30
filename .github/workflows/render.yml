@@ -45,11 +45,13 @@ jobs:
         run: python pages/build.py
       - name: Build the homepage
         run: python pages/home.py
+      - name: Build the Graded tab
+        run: python pages/graded.py
       - name: Commit what changed
         run: |
           git config user.name "board-render"
           git config user.email "board-render@users.noreply.github.com"
-          git add share/out assets/og.png index.html research.html card.html 404.html calls.html how.html pokemon sitemap.xml
+          git add share/out assets/og.png index.html graded.html research.html card.html 404.html calls.html how.html pokemon sitemap.xml
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

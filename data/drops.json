@@ -1,10 +1,12 @@
 {
-  "as_of": "2026-09-28",
+  "as_of": "2026-12-31",
   "items": [
-    {"date": "2026-09-30", "date_precision": "day", "game": "Pokémon", "name": "Mega Forces Tins", "detail": "Three tin designs, retail wave."},
-    {"date": "2026-10-02", "date_precision": "day", "game": "Pokémon", "name": "30th Celebration Booster Bundle", "detail": "Ships after the Sep 16 set launch."},
-    {"date": "2026-10-01", "date_precision": "month", "game": "One Piece", "name": "EB-05 Heroines Edition vol. 2", "detail": "Extra booster, English and Japanese. Day not announced."},
-    {"date": "2026-11-06", "date_precision": "day", "game": "Pokémon", "name": "Delta Reign", "detail": "Sixth Mega Evolution set, led by Mega Rayquaza ex. Preorders are up."}
+    {"date": "2027-01-01", "date_precision": "day", "game": "Pokémon", "name": "Prize Pack Series Ten", "detail": "At participating Pokémon Leagues. Full set list is out."},
+    {"date": "2027-01-15", "date_precision": "day", "game": "Pokémon", "name": "Pokémon TCG Valentine's Box", "detail": "Cards with new heart holofoils."},
+    {"date": "2027-02-06", "date_precision": "day", "game": "Pokémon", "name": "Flowing Fists", "detail": "Set release. Prereleases run Jan 23 to Jan 31."},
+    {"date": "2027-03-06", "date_precision": "day", "game": "Pokémon", "name": "Mega Evolution Stacking Tins", "detail": "The next wave of Stacking Tins."},
+    {"date": "2027-03-06", "date_precision": "day", "game": "Pokémon", "name": "Mega Lucario Z ex Premium Collection", "detail": "Premium collection box."},
+    {"date": "2027-04-03", "date_precision": "day", "game": "Pokémon", "name": "Special set, name not announced", "detail": "A special English set that ends the Mega Evolution series, as reported by PokéBeach."}
   ],
-  "source": "PokeGuardian and PokéCottage (Delta Reign), opboxindex (EB-05), retailer calendars (Mega Forces Tins), checked Sep 28, 2026"
+  "source": "PokéBeach's articles of Dec 14 to Dec 29, 2026, checked Dec 31, 2026"
 }

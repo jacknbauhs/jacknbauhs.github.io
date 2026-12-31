@@ -8,7 +8,7 @@
 
 [![3 calls on the record, dated the day they went public. All checked. Misses stay up.](https://board.jacknbauhs.com/share/out/site/tile-calls.png)](https://board.jacknbauhs.com)
 
-[![Next drop: Mega Forces Tins (Pokémon), Sep 30. Three tin designs, retail wave.](https://board.jacknbauhs.com/share/out/site/tile-drop.png)](https://board.jacknbauhs.com)
+[![Next drop: Prize Pack Series Ten (Pokémon), Jan 1. At participating Pokémon Leagues. Full set list is out.](https://board.jacknbauhs.com/share/out/site/tile-drop.png)](https://board.jacknbauhs.com)
 
 ## Weekly movers, for the website (4:5; links to the live showcase)
 

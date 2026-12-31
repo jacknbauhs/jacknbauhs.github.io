@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "source": "CardVolume",
   "window_days": 30,
   "min_sales": 5,
   "cards": 17,
-  "total": 490472536,
+  "total": 490472431,
   "items": [
     {
       "pokemon": "Pikachu",
-      "value": 130258726,
+      "value": 130258621,
       "cards": [
         {
           "id": 518861,
@@ -30,14 +30,14 @@
           "name": "Pikachu ex",
           "set": "Surging Sparks",
           "number": "238/191",
-          "value": 7340200,
-          "price": 700.0,
+          "value": 7340095,
+          "price": 699.99,
           "count": 10486,
           "counted_on": "2026-09-26",
-          "sales": 18,
-          "thin": false,
-          "last_sale": "2026-11-22",
-          "change_pct": -9.7,
+          "sales": 3,
+          "thin": true,
+          "last_sale": "2026-12-28",
+          "change_pct": null,
           "url": "https://cardvolume.com/pokemon/surging-sparks/pikachu-ex-238-191/"
         },
         {
@@ -77,7 +77,7 @@
           "url": "https://cardvolume.com/pokemon/phantasmal-flames/mega-charizard-x-ex-125/"
         },
         {
-          "id": null,
+          "id": 517045,
           "name": "Charizard ex",
           "set": "Scarlet & Violet 151",
           "number": "199/165",
@@ -137,7 +137,7 @@
           "url": "https://cardvolume.com/pokemon/paldean-fates/charizard-ex-234-091/"
         },
         {
-          "id": null,
+          "id": 509980,
           "name": "Charizard ex",
           "set": "Obsidian Flames",
           "number": "223/197",
@@ -173,7 +173,7 @@
       "value": 100214450,
       "cards": [
         {
-          "id": null,
+          "id": 246723,
           "name": "Umbreon VMAX",
           "set": "Evolving Skies",
           "number": "215/203",
@@ -209,7 +209,7 @@
       "value": 34921063,
       "cards": [
         {
-          "id": null,
+          "id": 534919,
           "name": "Mew ex",
           "set": "Paldean Fates",
           "number": "232/91",
@@ -272,7 +272,7 @@
       "value": 27379595,
       "cards": [
         {
-          "id": null,
+          "id": 246733,
           "name": "Rayquaza VMAX",
           "set": "Evolving Skies",
           "number": "218/203",
@@ -293,7 +293,7 @@
       "value": 26885609,
       "cards": [
         {
-          "id": null,
+          "id": 451834,
           "name": "Lugia V",
           "set": "Silver Tempest",
           "number": "186/195",

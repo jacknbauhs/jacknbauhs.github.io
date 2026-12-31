@@ -1,31 +1,15 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "daily": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "movers": [
-      {
-        "name": "Infernape LV.X - DP10",
-        "set": "Diamond and Pearl Promos",
-        "change_pct": 54.4,
-        "label": "UNCONFIRMED",
-        "price": 350.0,
-        "observed": "2026-12-29"
-      },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 30.3,
+        "change_pct": 30.0,
         "label": "UNCONFIRMED",
-        "price": 30.07,
-        "observed": "2026-12-29"
-      },
-      {
-        "name": "Galarian Moltres V - 097/198",
-        "set": "Prize Pack Series Cards",
-        "change_pct": 25.8,
-        "label": "UNCONFIRMED",
-        "price": 52.3,
-        "observed": "2026-12-29"
+        "price": 29.3,
+        "observed": "2026-12-30"
       },
       {
         "name": "Mr. Mime GX (Full Art)",
@@ -33,7 +17,7 @@
         "change_pct": 25.1,
         "label": "UNCONFIRMED",
         "price": 43.0,
-        "observed": "2026-12-29"
+        "observed": "2026-12-30"
       },
       {
         "name": "Arcanine - 22/214 (Cosmos Holo)",
@@ -41,17 +25,65 @@
         "change_pct": 17.3,
         "label": "UNCONFIRMED",
         "price": 36.04,
-        "observed": "2026-12-29"
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Jirachi ex - 155/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 15.2,
+        "label": "UNCONFIRMED",
+        "price": 25.45,
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Umbreon (32)",
+        "set": "Neo Discovery",
+        "change_pct": 14.0,
+        "label": "UNCONFIRMED",
+        "price": 151.7,
+        "observed": "2026-12-30"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Mega Gardevoir ex - 178/132",
-        "set": "ME01: Mega Evolution",
-        "change_pct": -5.6,
+        "name": "Alolan Vulpix VSTAR - 034/195",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 19.2,
         "label": "UNCONFIRMED",
-        "price": 132.75,
-        "observed": "2026-12-29"
+        "price": 27.9,
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Umbreon VMAX",
+        "set": "SWSH07: Evolving Skies",
+        "change_pct": 7.2,
+        "label": "UNCONFIRMED",
+        "price": 29.5,
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Lugia",
+        "set": "SM - Team Up",
+        "change_pct": 4.4,
+        "label": "UNCONFIRMED",
+        "price": 36.87,
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Kyogre - 117 (Pokemon Center Exclusive)",
+        "set": "ME: Mega Evolution Promo",
+        "change_pct": 4.3,
+        "label": "UNCONFIRMED",
+        "price": 61.7,
+        "observed": "2026-12-30"
+      },
+      {
+        "name": "Galarian Articuno V - 058/198",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 4.1,
+        "label": "UNCONFIRMED",
+        "price": 27.3,
+        "observed": "2026-12-30"
       }
     ],
     "calls_due": [],

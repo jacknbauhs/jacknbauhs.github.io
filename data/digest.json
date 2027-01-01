@@ -1,89 +1,89 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "daily": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "movers": [
+      {
+        "name": "Lapras (10)",
+        "set": "Fossil",
+        "change_pct": -22.0,
+        "label": "UNCONFIRMED",
+        "price": 38.39,
+        "observed": "2026-12-31"
+      },
       {
         "name": "Espeon ex - 108 (30th Celebration)",
         "set": "ME: Mega Evolution Promo",
-        "change_pct": 30.0,
+        "change_pct": 22.0,
         "label": "UNCONFIRMED",
-        "price": 29.3,
-        "observed": "2026-12-30"
+        "price": 28.1,
+        "observed": "2026-12-31"
       },
       {
-        "name": "Mr. Mime GX (Full Art)",
-        "set": "SM - Celestial Storm",
-        "change_pct": 25.1,
+        "name": "Lugia EX",
+        "set": "XY - Ancient Origins",
+        "change_pct": 20.9,
         "label": "UNCONFIRMED",
-        "price": 43.0,
-        "observed": "2026-12-30"
+        "price": 39.6,
+        "observed": "2026-12-31"
       },
       {
-        "name": "Arcanine - 22/214 (Cosmos Holo)",
-        "set": "Blister Exclusives",
-        "change_pct": 17.3,
+        "name": "Alolan Vulpix VSTAR - 034/195",
+        "set": "Prize Pack Series Cards",
+        "change_pct": 20.7,
         "label": "UNCONFIRMED",
-        "price": 36.04,
-        "observed": "2026-12-30"
+        "price": 27.9,
+        "observed": "2026-12-31"
       },
       {
         "name": "Jirachi ex - 155/128",
         "set": "ME: 30th Celebration",
-        "change_pct": 15.2,
+        "change_pct": 15.4,
         "label": "UNCONFIRMED",
-        "price": 25.45,
-        "observed": "2026-12-30"
-      },
-      {
-        "name": "Umbreon (32)",
-        "set": "Neo Discovery",
-        "change_pct": 14.0,
-        "label": "UNCONFIRMED",
-        "price": 151.7,
-        "observed": "2026-12-30"
+        "price": 24.54,
+        "observed": "2026-12-31"
       }
     ],
     "one_day_movers": [
       {
-        "name": "Alolan Vulpix VSTAR - 034/195",
-        "set": "Prize Pack Series Cards",
-        "change_pct": 19.2,
+        "name": "Sylveon ex - 153/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -15.2,
         "label": "UNCONFIRMED",
-        "price": 27.9,
-        "observed": "2026-12-30"
+        "price": 25.99,
+        "observed": "2026-12-31"
       },
       {
-        "name": "Umbreon VMAX",
-        "set": "SWSH07: Evolving Skies",
-        "change_pct": 7.2,
+        "name": "Celebi Prism Star",
+        "set": "SM - Lost Thunder",
+        "change_pct": 12.1,
         "label": "UNCONFIRMED",
-        "price": 29.5,
-        "observed": "2026-12-30"
+        "price": 39.2,
+        "observed": "2026-12-31"
+      },
+      {
+        "name": "Mew ex - 158/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": -11.1,
+        "label": "UNCONFIRMED",
+        "price": 25.86,
+        "observed": "2026-12-31"
+      },
+      {
+        "name": "Mewtwo",
+        "set": "Base Set",
+        "change_pct": -9.6,
+        "label": "UNCONFIRMED",
+        "price": 82.5,
+        "observed": "2026-12-31"
       },
       {
         "name": "Lugia",
-        "set": "SM - Team Up",
-        "change_pct": 4.4,
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": 6.7,
         "label": "UNCONFIRMED",
-        "price": 36.87,
-        "observed": "2026-12-30"
-      },
-      {
-        "name": "Kyogre - 117 (Pokemon Center Exclusive)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 4.3,
-        "label": "UNCONFIRMED",
-        "price": 61.7,
-        "observed": "2026-12-30"
-      },
-      {
-        "name": "Galarian Articuno V - 058/198",
-        "set": "Prize Pack Series Cards",
-        "change_pct": 4.1,
-        "label": "UNCONFIRMED",
-        "price": 27.3,
-        "observed": "2026-12-30"
+        "price": 130.36,
+        "observed": "2026-12-31"
       }
     ],
     "calls_due": [],

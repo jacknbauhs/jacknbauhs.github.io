@@ -1,35 +1,55 @@
 {
  "kind": "market",
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "slot": null,
  "stance": null,
- "as_of": "2026-12-30",
- "pulled": "2026-12-31",
+ "as_of": "2026-12-31",
+ "pulled": "2027-01-01",
  "title": "The week on TCGplayer",
- "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 23 to Dec 30.",
- "dek": "TCGplayer's market price for Espeon ex - 108 (30th Celebration) rose 30.0% to $29.30 between Dec 23 and Dec 30. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
+ "headline": "The 5 biggest moves on the board's 7-day list, prices Dec 24 to Dec 31.",
+ "dek": "TCGplayer's market price for Lapras (10) fell 22.0% to $38.39 and Espeon ex - 108 (30th Celebration) rose 22.0% to $28.10 between Dec 24 and Dec 31. None of the 5 has a checked sale behind the move: unconfirmed means Mission Control checked no sale in the window, not that anything is wrong.",
  "why_now": "Mission Control writes this File every morning from the nightly TCGplayer pull, so the board has a fresh File on the mornings no hand-written one is up (Tue, Thu and Sat are its days).",
  "risk": "A market price is TCGplayer's average of recent completed sales of the same card, condition and printing, so one sale can move a thin card. The list's rule keeps out the moves nothing backs, not every thin one. This is not a read on whether these prices are high or low.",
- "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is today.",
+ "what_to_watch": "Whether these moves hold on tomorrow's pull. A card drops off the list by moving less than 5% in a week, more than 60% with no checked sale, without its lowest listing moving the same way, or below $20. The next hand-written File day is Saturday, Jan 2.",
  "featured": null,
  "cards": [],
- "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 23 to Dec 30, 2026, published Dec 31)",
+ "source": "TCGplayer market prices via tcgcsv.com, the board's 7-day list (prices Dec 24 to Dec 31, 2026, published Jan 1)",
  "hero": {
-  "title": "The biggest moves on the board's 7-day list, prices Dec 23 to Dec 30",
-  "value": "+30.0%",
-  "note": "in 7 days · Espeon ex - 108 (30th Celebration)"
+  "title": "The biggest moves on the board's 7-day list, prices Dec 24 to Dec 31",
+  "value": "−22.0%",
+  "note": "in 7 days · Lapras (10)"
  },
  "stats": [
   {
-   "value": "5 up · 0 down",
-   "label": "of the 5 moves on this File, the biggest of the 31 on the board's 7-day list"
+   "value": "4 up · 1 down",
+   "label": "of the 5 moves on this File, the biggest of the 30 on the board's 7-day list"
   },
   {
-   "value": "Dec 30",
+   "value": "Dec 31",
    "label": "the newest TCGplayer prices; this File is rewritten every morning after the nightly pull"
   }
  ],
  "rows": [
+  {
+   "id": 44419,
+   "name": "Lapras (10)",
+   "set": "Fossil",
+   "tier": "Raw · TCGplayer market price · Unlimited Holofoil",
+   "window_label": "7d",
+   "prev": {
+    "price": 49.23,
+    "approx": false,
+    "date": "2026-12-24"
+   },
+   "last": {
+    "price": 38.39,
+    "date": "2026-12-29"
+   },
+   "change_pct": -22.0,
+   "label": "UNCONFIRMED",
+   "note": "7 days, no sales checked in this window",
+   "link": "https://www.tcgplayer.com/product/44419"
+  },
   {
    "id": 713258,
    "name": "Espeon ex - 108 (30th Celebration)",
@@ -37,58 +57,58 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 22.6,
+    "price": 24.02,
     "approx": false,
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    "last": {
-    "price": 29.3,
-    "date": "2026-12-30"
+    "price": 28.1,
+    "date": "2026-12-31"
    },
-   "change_pct": 30.0,
+   "change_pct": 22.0,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/713258"
   },
   {
-   "id": 170876,
-   "name": "Mr. Mime GX (Full Art)",
-   "set": "SM - Celestial Storm",
+   "id": 101490,
+   "name": "Lugia EX",
+   "set": "XY - Ancient Origins",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 34.36,
+    "price": 32.58,
     "approx": false,
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    "last": {
-    "price": 43.0,
-    "date": "2026-12-28"
+    "price": 39.6,
+    "date": "2026-12-31"
    },
-   "change_pct": 25.1,
+   "change_pct": 20.9,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/170876"
+   "link": "https://www.tcgplayer.com/product/101490"
   },
   {
-   "id": 243855,
-   "name": "Arcanine - 22/214 (Cosmos Holo)",
-   "set": "Blister Exclusives",
+   "id": 513770,
+   "name": "Alolan Vulpix VSTAR - 034/195",
+   "set": "Prize Pack Series Cards",
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 30.73,
+    "price": 23.12,
     "approx": false,
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    "last": {
-    "price": 36.04,
-    "date": "2026-12-28"
+    "price": 27.9,
+    "date": "2026-12-30"
    },
-   "change_pct": 17.3,
+   "change_pct": 20.7,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/243855"
+   "link": "https://www.tcgplayer.com/product/513770"
   },
   {
    "id": 716232,
@@ -97,41 +117,21 @@
    "tier": "Raw · TCGplayer market price · Holofoil",
    "window_label": "7d",
    "prev": {
-    "price": 22.48,
+    "price": 22.06,
     "approx": false,
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    "last": {
-    "price": 25.45,
-    "date": "2026-12-30"
+    "price": 24.54,
+    "date": "2026-12-31"
    },
-   "change_pct": 15.2,
+   "change_pct": 15.4,
    "label": "UNCONFIRMED",
    "note": "7 days, no sales checked in this window",
    "link": "https://www.tcgplayer.com/product/716232"
-  },
-  {
-   "id": 90142,
-   "name": "Umbreon (32)",
-   "set": "Neo Discovery",
-   "tier": "Raw · TCGplayer market price · Unlimited",
-   "window_label": "7d",
-   "prev": {
-    "price": 133.02,
-    "approx": false,
-    "date": "2026-12-23"
-   },
-   "last": {
-    "price": 151.7,
-    "date": "2026-12-28"
-   },
-   "change_pct": 14.0,
-   "label": "UNCONFIRMED",
-   "note": "7 days, no sales checked in this window",
-   "link": "https://www.tcgplayer.com/product/90142"
   }
  ],
- "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 23 against the same over the 3 days ending Dec 30; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Dec 31, 2026 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
+ "foot": "Market price: TCGplayer's average of recent completed sales of the same card, condition and printing (help.tcgplayer.com). Change: the median of the market price over the 3 days ending Dec 24 against the same over the 3 days ending Dec 31; the start-of-week price is that first median, the end-of-week price the latest reading. The list: up to 25 rises and 25 falls, Pokémon cards worth $20 or more that moved 5% or more in a week; with no checked sales, a move shows only if it's 60% or less, the lowest listing moved the same way by at least a quarter as much, the price changed in the last 2 days, and the card trades (its price changed on 3 or more of the last 14 days). A card not on it may have moved less, more, or in a way the rule leaves out. Unconfirmed: no sale checked by Mission Control's Sale Integrity Layer in that window. Written by Mission Control from the Jan 1, 2027 pull; a hand-written File takes its place when one goes up (Tue, Thu and Sat are its days). Not advice.",
  "flags": {
   "headline": {
    "value": 5,
@@ -142,39 +142,39 @@
   "stat": "No sale checked behind 5 of the 5. Not a read on whether these prices are high or low.",
   "items": [
    {
+    "card": "Lapras (10)",
+    "date": "2026-12-29",
+    "price": 38.39,
+    "label": "UNCONFIRMED",
+    "why": "−22.0% in 7 days; no sales checked in this window"
+   },
+   {
     "card": "Espeon ex - 108 (30th Celebration)",
+    "date": "2026-12-31",
+    "price": 28.1,
+    "label": "UNCONFIRMED",
+    "why": "+22.0% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Lugia EX",
+    "date": "2026-12-31",
+    "price": 39.6,
+    "label": "UNCONFIRMED",
+    "why": "+20.9% in 7 days; no sales checked in this window"
+   },
+   {
+    "card": "Alolan Vulpix VSTAR - 034/195",
     "date": "2026-12-30",
-    "price": 29.3,
+    "price": 27.9,
     "label": "UNCONFIRMED",
-    "why": "+30.0% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Mr. Mime GX (Full Art)",
-    "date": "2026-12-28",
-    "price": 43.0,
-    "label": "UNCONFIRMED",
-    "why": "+25.1% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Arcanine - 22/214 (Cosmos Holo)",
-    "date": "2026-12-28",
-    "price": 36.04,
-    "label": "UNCONFIRMED",
-    "why": "+17.3% in 7 days; no sales checked in this window"
+    "why": "+20.7% in 7 days; no sales checked in this window"
    },
    {
     "card": "Jirachi ex - 155/128",
-    "date": "2026-12-30",
-    "price": 25.45,
+    "date": "2026-12-31",
+    "price": 24.54,
     "label": "UNCONFIRMED",
-    "why": "+15.2% in 7 days; no sales checked in this window"
-   },
-   {
-    "card": "Umbreon (32)",
-    "date": "2026-12-28",
-    "price": 151.7,
-    "label": "UNCONFIRMED",
-    "why": "+14.0% in 7 days; no sales checked in this window"
+    "why": "+15.4% in 7 days; no sales checked in this window"
    }
   ]
  },

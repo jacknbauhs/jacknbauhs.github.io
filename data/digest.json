@@ -1,31 +1,23 @@
 {
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "daily": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "movers": [
       {
-        "name": "Lapras (10)",
-        "set": "Fossil",
-        "change_pct": -22.0,
+        "name": "Mr. Mime GX (Full Art)",
+        "set": "SM - Celestial Storm",
+        "change_pct": 25.4,
         "label": "UNCONFIRMED",
-        "price": 38.39,
-        "observed": "2026-12-31"
-      },
-      {
-        "name": "Espeon ex - 108 (30th Celebration)",
-        "set": "ME: Mega Evolution Promo",
-        "change_pct": 22.0,
-        "label": "UNCONFIRMED",
-        "price": 28.1,
-        "observed": "2026-12-31"
+        "price": 42.89,
+        "observed": "2027-01-01"
       },
       {
         "name": "Lugia EX",
         "set": "XY - Ancient Origins",
-        "change_pct": 20.9,
+        "change_pct": 20.7,
         "label": "UNCONFIRMED",
         "price": 39.6,
-        "observed": "2026-12-31"
+        "observed": "2027-01-01"
       },
       {
         "name": "Alolan Vulpix VSTAR - 034/195",
@@ -33,57 +25,65 @@
         "change_pct": 20.7,
         "label": "UNCONFIRMED",
         "price": 27.9,
-        "observed": "2026-12-31"
+        "observed": "2027-01-01"
       },
       {
-        "name": "Jirachi ex - 155/128",
-        "set": "ME: 30th Celebration",
-        "change_pct": 15.4,
+        "name": "Lugia",
+        "set": "ME: 30th Celebration Classic Collection",
+        "change_pct": 18.4,
         "label": "UNCONFIRMED",
-        "price": 24.54,
-        "observed": "2026-12-31"
+        "price": 132.79,
+        "observed": "2027-01-01"
+      },
+      {
+        "name": "Pikachu ex - 150/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 17.7,
+        "label": "UNCONFIRMED",
+        "price": 40.35,
+        "observed": "2027-01-01"
       }
     ],
     "one_day_movers": [
       {
         "name": "Sylveon ex - 153/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -15.2,
+        "change_pct": 12.4,
         "label": "UNCONFIRMED",
-        "price": 25.99,
-        "observed": "2026-12-31"
+        "price": 29.2,
+        "observed": "2027-01-01"
       },
       {
-        "name": "Celebi Prism Star",
-        "set": "SM - Lost Thunder",
-        "change_pct": 12.1,
+        "name": "Mew",
+        "set": "SWSH: Crown Zenith: Galarian Gallery",
+        "change_pct": -7.9,
         "label": "UNCONFIRMED",
-        "price": 39.2,
-        "observed": "2026-12-31"
+        "price": 67.13,
+        "observed": "2027-01-01"
+      },
+      {
+        "name": "Mewtwo ex - 151/128",
+        "set": "ME: 30th Celebration",
+        "change_pct": 7.0,
+        "label": "UNCONFIRMED",
+        "price": 31.79,
+        "observed": "2027-01-01"
+      },
+      {
+        "name": "Mega Rayquaza ex - 138/103",
+        "set": "ME06: Delta Reign",
+        "change_pct": 6.5,
+        "label": "UNCONFIRMED",
+        "price": 259.06,
+        "observed": "2027-01-01"
       },
       {
         "name": "Mew ex - 158/128",
         "set": "ME: 30th Celebration",
-        "change_pct": -11.1,
+        "change_pct": 5.4,
         "label": "UNCONFIRMED",
-        "price": 25.86,
-        "observed": "2026-12-31"
-      },
-      {
-        "name": "Mewtwo",
-        "set": "Base Set",
-        "change_pct": -9.6,
-        "label": "UNCONFIRMED",
-        "price": 82.5,
-        "observed": "2026-12-31"
-      },
-      {
-        "name": "Lugia",
-        "set": "ME: 30th Celebration Classic Collection",
-        "change_pct": 6.7,
-        "label": "UNCONFIRMED",
-        "price": 130.36,
-        "observed": "2026-12-31"
+        "price": 27.26,
+        "observed": "2027-01-01"
       }
     ],
     "calls_due": [],
